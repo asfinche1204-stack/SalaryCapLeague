@@ -4,7 +4,7 @@ League app prototype for the Premier GM League. Single-file static site, no buil
 
 - `index.html` is the landing page with the interactive walkthrough.
 - `app.html` is the whole app (fonts and data are inside it).
-- `og.png` is the link-preview image.
+- `og.jpg` is the link-preview image.
 - `render.yaml` lets Render deploy it as a static site.
 
 ## Deploy on Render
