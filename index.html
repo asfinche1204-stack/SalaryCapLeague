@@ -114,7 +114,7 @@ footer{text-align:center;padding:26px 18px 40px;font:500 12px var(--mono);letter
       <ol class="steps" id="steps"></ol>
       <div class="glass stage">
         <div class="bar"><span class="rec">Live app</span><span id="where"></span><a href="app.html" id="full">Open full screen →</a></div>
-        <iframe id="demo" name="pgm-demo" src="app.html#live" title="Cap Room live demo" loading="lazy"></iframe>
+        <iframe id="demo" name="pgm-demo" src="app.html#live" title="Cap Room live demo"></iframe>
         <div class="cap"><div><h3 id="ct"></h3><p id="cp"></p><ul id="cl"></ul></div><div class="ctl"><button id="prev">← Previous</button><button id="next">Next play →</button><button id="auto" aria-pressed="true">Auto-play on</button></div></div>
       </div>
     </div>
@@ -156,13 +156,15 @@ $('steps').innerHTML=STEPS.map((s,i)=>`<li><button data-i="${i}"><i>${i+1}</i><s
 function show(i,user){cur=(i+STEPS.length)%STEPS.length;const s=STEPS[cur];if(user)setAuto(false);
   document.querySelectorAll('#steps button').forEach((b,k)=>{b.classList.remove('on','auto');if(k===cur){void b.offsetWidth;b.classList.add('on');if(auto)b.classList.add('auto');if(user&&b.scrollIntoView&&innerWidth<=900)b.scrollIntoView({inline:'center',block:'nearest'})}});
   $('where').textContent='Play '+(cur+1)+' of '+STEPS.length+' · '+s[1];$('ct').textContent=s[1];$('cp').textContent=s[3];$('cl').innerHTML=s[4].map(t=>`<li>${t}</li>`).join('');$('full').href='app.html#'+s[0];
-  try{fr.contentWindow.location.hash='#'+s[0]}catch(e){fr.src='app.html#'+s[0]}
+  if(ready()){try{fr.contentWindow.location.hash='#'+s[0]}catch(e){fr.src='app.html#'+s[0]}}else if(user)fr.src='app.html#'+s[0];
   clearTimeout(tm);if(auto)tm=setTimeout(()=>show(cur+1),10000)}
 function setAuto(v){auto=v;$('auto').textContent=auto?'Auto-play on':'Auto-play off';$('auto').setAttribute('aria-pressed',auto);clearTimeout(tm)}
 $('steps').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i,true)});
 $('prev').onclick=()=>show(cur-1,true);$('next').onclick=()=>show(cur+1,true);$('auto').onclick=()=>{setAuto(!auto);show(cur)};
 fr.addEventListener('pointerenter',()=>{if(auto){setAuto(false);show(cur)}});
-fr.addEventListener('load',()=>{try{fr.contentWindow.location.hash='#'+STEPS[cur][0]}catch(e){}});
+function ready(){try{return /app\.html$/.test(fr.contentWindow.location.pathname)&&fr.contentDocument.readyState==='complete'}catch(e){return false}}
+fr.addEventListener('load',()=>{if(ready()){try{if(fr.contentWindow.location.hash!=='#'+STEPS[cur][0])fr.contentWindow.location.hash='#'+STEPS[cur][0]}catch(e){}}else fr.src='app.html#'+STEPS[cur][0]});
+setTimeout(()=>{if(!ready())fr.src='app.html#'+STEPS[cur][0]},6000);
 show(0);
 /* ---------- scene: stadium at sunset. Static layers are painted once; lights, crowd flashes, palms and confetti animate. ---------- */
 (function(){const c=document.getElementById('scene');if(!c||!c.getContext)return;const x=c.getContext('2d'),bg=document.createElement('canvas'),b=bg.getContext('2d'),gr=document.createElement('canvas');
