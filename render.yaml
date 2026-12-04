@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: caproom
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: .
