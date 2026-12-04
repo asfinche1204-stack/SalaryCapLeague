@@ -208,6 +208,26 @@ main>.gap,main>.head,main>.cols>.stack>.gap{text-shadow:0 1px 12px rgba(10,3,24,
 @media(max-width:700px){.veil{background:linear-gradient(180deg,rgba(14,5,30,.8),rgba(14,5,30,.62) 45%,rgba(14,5,30,.74))}main>.head{align-items:flex-start}main>.head .pts{font-size:30px!important}}
 html{background:#140a2a}
 .scroll td:first-child,.scroll td:nth-child(2){white-space:nowrap}.scroll td .dealrow span{white-space:nowrap}
+
+/* lineup board */
+.prow{grid-template-columns:40px 36px minmax(0,1fr) auto}
+.lrw,.lhead{display:grid;grid-template-columns:108px minmax(0,1fr) 56px 56px auto;gap:10px;align-items:center}
+.lhead{padding:0 12px 2px;font:600 10.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#e2d6f6;position:relative;z-index:1}.lhead span:nth-child(3),.lhead span:nth-child(4){text-align:right}
+.lrw{padding:9px 12px;margin-top:6px;border-radius:4px 14px 4px 14px;background:linear-gradient(90deg,rgba(28,11,52,.94),rgba(28,11,52,.8));border:1px solid var(--edge);border-left:4px solid var(--t,rgba(255,255,255,.28));cursor:pointer;position:relative;z-index:1;transition:transform .15s,border-color .15s,opacity .15s}
+.lrw:hover{transform:translateX(3px)}.lrw.t1{--t:var(--gold)}.lrw.t2{--t:var(--ice)}.lrw.sel{box-shadow:0 0 0 2px var(--flare);border-color:var(--flare)}.lrw.ok{border-color:var(--up);box-shadow:0 0 0 1px var(--up)}.lrw.no{opacity:.38}
+.sl{display:grid;justify-items:center;gap:1px;padding:7px 4px;border-radius:8px;background:rgba(255,255,255,.09);font:800 11px/1.1 var(--disp);font-stretch:112%;letter-spacing:.04em;text-align:center}.sl small{font:600 8.5px var(--mono);color:#e2d6f6;letter-spacing:.02em}
+.sl.QB{color:#ff8fbb}.sl.RB{color:var(--up)}.sl.WR{color:var(--ice)}.sl.TE{color:var(--gold)}.sl.BN,.sl.TX{color:#c8badf;background:rgba(255,255,255,.05)}
+.sl.FX{background:linear-gradient(90deg,rgba(74,222,155,.3),rgba(34,227,255,.3),rgba(255,194,75,.3))}.sl.SF{background:linear-gradient(90deg,rgba(255,93,158,.34),rgba(74,222,155,.28),rgba(34,227,255,.28),rgba(255,194,75,.3))}
+.who{min-width:0}.who b{font-size:15px}.who small{display:block;overflow-wrap:anywhere}.upg{display:inline-block;margin-top:4px;font:600 10.5px var(--mono);color:#1a0420;background:var(--gold);border-radius:5px;padding:1px 7px}
+.pj,.pt{text-align:right}.pj{font-size:14px;color:#e2d6f6}.pt{font:800 17px var(--disp);font-stretch:118%}.ac{display:flex;gap:6px}
+.lrw.tot{cursor:default;background:rgba(255,255,255,.1);border-left-color:var(--flare)}.lrw.tot:hover,.lrw.empty:hover{transform:none}.lrw.tot .pj{color:var(--chalk);font-weight:700;font-size:16px}.lrw.empty{cursor:default;border-style:dashed}
+.sum3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:14px 18px;align-items:center}.sum3 b{display:block;font:900 clamp(24px,3vw,36px)/1.05 var(--disp);font-stretch:128%}.sum3 small{display:block}
+.field{padding:16px 12px}
+@media(max-width:640px){.lrw,.lhead{grid-template-columns:66px minmax(0,1fr) 40px 44px;gap:8px}.ac,.lhead span:nth-child(5),.lrw>span:nth-child(5){display:none}.sl{font-size:9px;padding:6px 2px}.sl small{font-size:7px}.who b{font-size:14px}.pt{font-size:15px}.sum3{grid-template-columns:repeat(2,minmax(0,1fr))}.sum3 .go{grid-column:1/-1}.lrw{padding:8px}}
+
+.sl small{display:flex;gap:3px;justify-content:center}.sl small i{font:800 9px var(--mono);font-style:normal;width:13px;height:13px;border-radius:3px;display:grid;place-items:center;color:#0a0b1c}.sl i.WR{background:var(--ice)}.sl i.RB{background:var(--up)}.sl i.TE{background:var(--gold)}.sl i.QB{background:#ff8fbb}
+.inj{font:700 9.5px var(--mono);letter-spacing:.06em;color:#fff;background:var(--down);border-radius:4px;padding:1px 5px;margin-left:4px;vertical-align:middle}
+@media(max-width:640px){.sl small i{width:11px;height:11px;font-size:7.5px}.sl small{gap:2px}}
 .card u{cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px;color:var(--chalk)}
 
 body{overflow-x:hidden}h2{overflow-wrap:anywhere}.head>*,.dealrow>*,.rank>*,.mrow>*,.kv>*{min-width:0}.kv>span:last-child{text-align:right}
@@ -290,7 +310,12 @@ const chg=p=>(p.price-p.open)/p.open,cls=n=>n>=0?'up':'down';
 
 /* ---------- live simulation (stands in for the stats feed) ---------- */
 let ME=0,END=0,scrub=null,G=.12,paused=false,selM=0,feed=[];
-{const SLP=[139.83,155.94,151.38,144.8,121.06,127.31,145.16,110.81];T.forEach((t,i)=>{const st=starters(i),f=SLP[i]/sum(st,p=>p.proj);st.forEach(p=>p.proj*=f)})}
+{const SLP=[139.83,155.94,151.38,144.8,121.06,127.31,145.16,110.81];T.forEach((t,i)=>{const f=SLP[i]/sum(starters(i),p=>p.proj);roster(i).forEach(p=>p.proj*=f)})}
+/* Week 13 lineup, projections and game notes for Alan's team, from his Sleeper team page */
+{const W13={'Josh Allen':[21.34,'Sun 4:25 PM @ NE',''],'Christian McCaffrey':[18.46,'Sun 1:00 PM @ NYG','','SF'],'James Cook':[17.86,'Sun 4:25 PM @ NE','QUES'],'Jakobi Meyers':[8.53,'Sun 1:00 PM @ CHI','QUES','JAX'],'Chris Godwin':[6.4,'Sun 1:00 PM vs LAC',''],'Malik Nabers':[12.21,'Sun 1:00 PM vs SF','QUES'],'Sam LaPorta':[10.31,'Sun 1:00 PM @ ATL','','DET'],'Josh Jacobs':[11.54,'Sun 1:00 PM @ NO','QUES'],'Jadarian Price':[8.13,'Mon 8:15 PM vs DAL','QUES','SEA'],'Michael Penix Jr.':[16.76,'Sun 1:00 PM vs DET','QUES'],'Jake Bates':[8.4,'Sun 1:00 PM @ ATL',''],'Carson Beck':[0,'Sun 4:05 PM vs PHI','OUT','ARI'],'Lamar Jackson':[0,'Bye week','IR','BAL'],'Justin Fields':[0,'Final, W 17-10 @ LAR','','KC']},
+  ord=['Josh Allen','Christian McCaffrey','James Cook','Jakobi Meyers','Chris Godwin','Malik Nabers','Sam LaPorta','Josh Jacobs','Jadarian Price','Michael Penix Jr.','Jake Bates'],by=n=>P.find(q=>q.name===n&&q.team===0);
+  Object.entries(W13).forEach(([n,v])=>{const q=by(n);q.proj=v[0];q.gm=v[1];q.tag=v[2];if(v[3])q.tm=v[3];q.real=1});
+  const t=T[0],ids=ord.map(n=>by(n).id),all=t.lineup.filter(x=>x!=null).concat(t.bench);t.lineup=ids;t.bench=all.filter(i=>!ids.includes(i))}
 const M=[[0,7],[3,6],[5,4],[1,2]].map(([a,b])=>({a,b,h:[],ev:[]}));
 function wp(m){const ra=(1-G)*sum(starters(m.a),p=>p.proj),rb=(1-G)*sum(starters(m.b),p=>p.proj);
   const d=score(m.a)+ra-score(m.b)-rb,sd=5+30*(1-G);return 1/(1+Math.exp(-1.7*d/sd))}
@@ -325,6 +350,7 @@ function swap(a,b){const t=T[ME],la=loc(a),lb=loc(b);if(la.k!=='L'&&lb.k!=='L')r
   if(!fits(a,lb)||!fits(b,la))return P[a].name+' and '+P[b].name+' cannot trade places: one of them is not eligible for that slot.';
   const put=(id,l,old)=>{if(l.k==='L')t.lineup[l.i]=id;else{const arr=l.k==='B'?t.bench:t.taxi;arr[arr.indexOf(old)]=id}};
   put(a,lb,b);put(b,la,a);return'Swapped '+P[a].name+' and '+P[b].name+'.'}
+function canSwap(a,b){const la=loc(a),lb=loc(b);return a!==b&&(la.k==='L'||lb.k==='L')&&fits(a,lb)&&fits(b,la)}
 function pull(id){const t=T[P[id].team],i=t.lineup.indexOf(id);if(i>=0)t.lineup[i]=null;t.bench=t.bench.filter(x=>x!==id);t.taxi=t.taxi.filter(x=>x!==id)}
 function fill(ti){const t=T[ti];t.lineup.forEach((x,i)=>{if(x==null){const c=t.bench.filter(b=>ELIG[SLOTS[i]].includes(P[b].pos)).sort((a,b)=>P[b].proj-P[a].proj)[0];
   if(c!=null){t.lineup[i]=c;t.bench=t.bench.filter(b=>b!==c)}}})}
@@ -347,7 +373,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if
   if(a==='fair'||a==='fleece'){o[a]++;return views.trades()}
   if(a==='posf'){posF=el.dataset.v;return views.exchange()}
 });
-document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.card[data-act]'))e.target.click()});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.lrw[data-act]'))e.target.click()});
 
 /* ---------- views ---------- */
 const CW=()=>innerWidth<640?400:720;
@@ -373,8 +399,8 @@ function chart(m){const W=CW(),H=250,y=w=>18+(1-w)*(H-56),x=g=>g*W,h=m.h,last=h[
   <text x="4" y="${y(0)+2}" fill="${B.c}" font-size="11" font-family="Geist Mono,monospace" letter-spacing="1.5">${B.ab} 100%</text></svg>`}
 const views={
 live(){const m=M[selM],w=wp(m),A=T[m.a],B=T[m.b],L=w>=.5?A:B;
-  const side=ti=>`<section class="glass"><div class="head"><div class="dealrow">${crest(ti,30)}<h3>${T[ti].n}</h3></div><span class="pts">${f1(score(ti))}</span></div><div style="margin-top:12px">${T[ti].lineup.map((id,i)=>{if(id==null)return`<div class="prow"><span class="slot">${SLOTS[i]}</span><span></span><span class="mute">Empty slot</span><span></span></div>`;const p=P[id];
-    return`<div class="prow" data-p="${id}" style="cursor:pointer"><span class="slot">${SLOTS[i]}</span><span class="pos ${p.pos}">${p.pos}</span><span><b>${p.name}</b> <small>${p.tm}</small><span class="pbar"><b style="width:${Math.min(100,p.pts/(p.proj*1.25)*100).toFixed(0)}%;background:${T[ti].c}"></b></span></span><span class="pts">${f1(p.pts)}</span></div>`}).join('')}</div></section>`;
+  const side=ti=>`<section class="glass"><div class="head"><div class="dealrow">${crest(ti,30)}<h3>${T[ti].n}</h3></div><span class="pts">${f1(score(ti))}</span></div><div style="margin-top:12px">${T[ti].lineup.map((id,i)=>{if(id==null)return`<div class="prow"><span class="slot">${({FX:'FLEX',SF:'SFLX'})[SLOTS[i]]||SLOTS[i]}</span><span></span><span class="mute">Empty slot</span><span></span></div>`;const p=P[id];
+    return`<div class="prow" data-p="${id}" style="cursor:pointer"><span class="slot">${({FX:'FLEX',SF:'SFLX'})[SLOTS[i]]||SLOTS[i]}</span><span class="pos ${p.pos}">${p.pos}</span><span><b>${p.name}</b> <small>${p.tm}</small><span class="pbar"><b style="width:${Math.min(100,p.pts/(p.proj*1.25)*100).toFixed(0)}%;background:${T[ti].c}"></b></span></span><span class="pts">${f1(p.pts)}</span></div>`}).join('')}</div></section>`;
   V.innerHTML=`<div class="cols"><section class="glass hero" style="--a:${A.c};--b:${B.c}">
     <div class="head"><span class="eyebrow">Week 13 · simulated from Sleeper projections</span><span class="pill live" id="hclk">${clock()}</span></div>
     <div class="board"><div class="side" style="--c:${A.c}"><div class="id">${crest(m.a,56)}<div><div class="tn">${A.n}</div><small>${A.own} · ${A.rec}</small></div></div><div class="sc" id="sa" style="--c:${A.c}">${f1(score(m.a))}</div></div>
@@ -387,14 +413,23 @@ live(){const m=M[selM],w=wp(m),A=T[m.a],B=T[m.b],L=w>=.5?A:B;
   <div class="cols even">${side(m.a)}${side(m.b)}</div>
   <p class="note">These are this week's real matchups. The scores are a simulation built on Sleeper's projections, and it restarts shortly after the final whistle. With the live stats feed connected, this tape runs on real plays and sends a phone alert on every swing.</p>`},
 team(){const t=T[ME],pay=payroll(ME),dd=deadSum(ME),rm=room(ME),arc=251.3,u=Math.min(1,(pay-dd)/CAP),d=Math.min(1-u,dd/CAP);
-  const card=(id,slot)=>{const p=P[id];return(cutAsk===id?`<div class="cutbox"><span>Cutting <b>${p.name}</b> would cost <b>${$(p.sal*.5)}</b> this season${p.yrs>1?', <b>'+$(p.sal*.35)+'</b> next season':''}${p.yrs>2?' and <b>'+$(p.sal*.25)+'</b> for each season after':''}. Cuts closed before Week 13, so this is a preview.</span><span class="chips"><button class="go" disabled>Cuts are closed</button><button data-act="cutno">Close</button></span></div>`:'')+
-    `<div class="card t${p.val>=85?1:p.val>=70?2:3} ${selP===id?'sel':''}" data-pos="${p.pos}" tabindex="0" data-act="pick" data-id="${id}"><div class="top"><span class="slot">${slot}</span><span class="pos ${p.pos}">${p.pos}</span></div><div class="nm">${p.name}</div><small><u data-p="${p.id}" data-act="card">card</u> · ${p.tm?p.tm+' · ':''}${p.tx?'off cap · ':''}${$(p.sal)} · ${p.yrs} yr${p.yrs>1?'s':''}</small>
-    <span class="pbar"><b style="width:${Math.min(100,p.pts/(p.proj*1.25)*100).toFixed(0)}%;background:${t.c}"></b></span>
-    <div class="bot"><span class="pts">${f1(p.pts)}</span><span class="num ${cls(chg(p))}" style="font-size:12px">${f1(p.price)} ${pc(chg(p))}</span><button class="sm" data-act="cut" data-id="${id}">Cut</button></div></div>`};
-  V.innerHTML=`<div class="head"><div class="dealrow">${crest(ME,64)}<div><span class="eyebrow">${t.own} · ${t.rec} · ${t.o} · contracts from the league sheet</span><h2>${t.n}</h2></div></div><span class="pts" style="font-size:40px">${f1(score(ME))} <small>pts</small></span></div>
-  <p class="note" aria-live="polite">${msg||'Tap a player, then tap another to swap them. Slot rules are enforced.'}</p>
-  <div class="cols"><div class="stack"><div class="field"><div class="squad">${t.lineup.map((id,i)=>id==null?`<div class="card empty">${SLOTS[i]} · empty</div>`:card(id,SLOTS[i])).join('')}</div></div>
-    <section class="glass gap"><h3>Bench and taxi squad</h3><div class="squad">${t.bench.map(id=>card(id,'BENCH')).join('')}${t.taxi.map(id=>card(id,'TAXI')).join('')}</div></section></div>
+  const SN={QB:['QB',''],RB:['RB',''],WR:['WR',''],TE:['TE',''],K:['K',''],FX:['FLEX','<i class="WR">W</i><i class="RB">R</i><i class="TE">T</i>'],SF:['SUPER FLEX','<i class="WR">W</i><i class="RB">R</i><i class="TE">T</i><i class="QB">Q</i>'],BN:['BENCH',''],TX:['TAXI','']};
+  const st=starters(ME),pj=sum(st,p=>p.proj),sc=score(ME),m=M.find(x=>x.a===ME||x.b===ME),opp=m.a===ME?m.b:m.a,w=m.a===ME?wp(m):1-wp(m),opj=sum(starters(opp),p=>p.proj);
+  const plays=p=>SLOTS.filter((x,k,a)=>a.indexOf(x)===k&&ELIG[x].includes(p.pos)).map(x=>SN[x][0]).join(', ');
+  const upg=id=>{const p=P[id];let best=null;t.lineup.forEach((sid,k)=>{if(sid!=null&&ELIG[SLOTS[k]].includes(p.pos)&&(best==null||P[sid].proj<P[best].proj))best=sid});return best!=null&&p.proj-P[best].proj>.5?`<span class="upg">+${f1(p.proj-P[best].proj)} over ${P[best].name.split(' ').slice(-1)[0]}</span>`:''};
+  const row=(id,slot)=>{const p=P[id],bench=slot==='BN'||slot==='TX',state=selP==null?'':selP===id?'sel':canSwap(selP,id)?'ok':'no';
+    return (cutAsk===id?`<div class="cutbox"><span>Cutting <b>${p.name}</b> would cost <b>${$(p.sal*.5)}</b> this season${p.yrs>1?', <b>'+$(p.sal*.35)+'</b> next season':''}${p.yrs>2?' and <b>'+$(p.sal*.25)+'</b> for each season after':''}. Cuts closed before Week 13, so this is a preview.</span><span class="chips"><button class="go" disabled>Cuts are closed</button><button data-act="cutno">Close</button></span></div>`:'')+`<div class="lrw t${p.val>=85?1:p.val>=70?2:3} ${state}" tabindex="0" data-act="pick" data-id="${id}"><span class="sl ${slot}"><b>${SN[slot][0]}</b>${SN[slot][1]?`<small>${SN[slot][1]}</small>`:''}</span>
+    <span class="who"><b>${p.name}</b> <span class="pos ${p.pos}">${p.pos}</span>${p.tag?`<span class="inj">${p.tag}</span>`:''}<small>${p.tm?p.tm+' · ':''}${p.gm?p.gm+' · ':''}${$(p.sal)} · ${p.yrs} yr${p.yrs>1?'s':''}${p.tx?' · off cap':''}${bench&&!p.gm?' · can play '+plays(p):''}</small>${bench&&!p.tx?upg(id):''}</span>
+    <span class="pj num">${p.real?'':'~'}${p.real?p.proj.toFixed(2):f1(p.proj)}</span><span class="pt num">${f1(p.pts)}</span><span class="ac"><button class="sm" data-act="card" data-p="${id}">Card</button><button class="sm" data-act="cut" data-id="${id}">Cut</button></span></div>`};
+  const lhead=l=>`<div class="lhead"><span>Slot</span><span>${l}</span><span>Proj</span><span>Sim pts</span><span></span></div>`,bn=t.bench.slice().sort((a,b)=>P[b].proj-P[a].proj);
+  V.innerHTML=`<div class="head"><div class="dealrow">${crest(ME,64)}<div><span class="eyebrow">${t.own} · ${t.rec} · ${t.o} · contracts from the league sheet</span><h2>${t.n}</h2></div></div></div>
+  <section class="glass sum3"><div><small>Projected this week</small><b>${f1(pj)}</b></div><div><small>Simulated score</small><b>${f1(sc)}</b></div><div><small>Against ${T[opp].n}</small><b>${(w*100).toFixed(0)}%</b><small>win odds · they project ${f1(opj)}</small></div><button class="go" data-act="optim">Set best lineup</button></section>
+  <p class="note" aria-live="polite">${msg||'Tap a player, then tap who he swaps with. Green rows are legal moves for the player you picked.'}</p>
+  <div class="cols"><div class="stack"><section class="field">${lhead('Starting lineup')}${t.lineup.map((id,k)=>id==null?`<div class="lrw empty"><span class="sl ${SLOTS[k]}"><b>${SN[SLOTS[k]][0]}</b>${SN[SLOTS[k]][1]?`<small>${SN[SLOTS[k]][1]}</small>`:''}</span><span class="who mute">Empty slot</span><span></span><span></span><span></span></div>`:row(id,SLOTS[k])).join('')}
+      <div class="lrw tot"><span></span><span class="who"><b>Lineup total</b><small>${st.length} of ${SLOTS.length} slots filled</small></span><span class="pj num">${f1(pj)}</span><span class="pt num">${f1(sc)}</span><span></span></div></section>
+    <section class="glass"><div class="head"><h3>Bench</h3><small>Highest projection first</small></div><div style="margin-top:8px">${lhead('Player')}${bn.map(id=>row(id,'BN')).join('')||'<small>No bench players.</small>'}</div></section>
+    ${t.taxi.length?`<section class="glass"><div class="head"><h3>Taxi squad</h3><small>Off the cap on the league sheet</small></div><div style="margin-top:8px">${t.taxi.map(id=>row(id,'TX')).join('')}</div></section>`:''}
+    <small>Projections without a mark are Sleeper's for this week. A ~ marks an estimate, used where Sleeper's number is not loaded yet. Sim pts come from the Live screen's simulation, not real games.</small></div>
   <aside class="stack"><section class="glass"><h3>Cap sheet</h3><div class="gauge"><svg width="220" height="130" viewBox="0 0 200 118"><path d="M20 100A80 80 0 0 1 180 100" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="14" stroke-linecap="round"/>
       <path d="M20 100A80 80 0 0 1 180 100" fill="none" stroke="var(--flare)" stroke-width="14" stroke-linecap="round" stroke-dasharray="${(u*arc).toFixed(1)} ${arc}"/>
       <path d="M20 100A80 80 0 0 1 180 100" fill="none" stroke="var(--down)" stroke-width="14" stroke-dasharray="0 ${(u*arc).toFixed(1)} ${(d*arc).toFixed(1)} ${arc}"/></svg>
@@ -604,7 +639,7 @@ document.addEventListener('keydown',e=>{if((e.key==='k'&&(e.metaKey||e.ctrlKey))
 const EX={gate:showGate,pal(){pal.hidden=false;palq.value='';palList();palq.focus()},palgo(el){palGo(el.dataset.v)},
   me(el,id){ME=id;runT=id;tr={p:id===4?1:4,give:[],get:[]};selP=cutAsk=null;msg='';try{localStorage.setItem('pgm-team',id)}catch(x){}gateEl.hidden=true;theme();go()},
   snd(el){snd=!snd;el.textContent=snd?'Sound on':'Sound off';beep()},closeP(){drawer.classList.remove('open')},
-  cash(el){tr.cash=(tr.cash||0)+ +el.dataset.v;sent='';views.trades()},toTrade(el,id){const p=P[id];if(p.team===ME){if(!tr.give.includes(id))tr.give.push(id)}else tr={p:p.team,give:[],get:[id]};sent='';drawer.classList.remove('open');location.hash==='#trades'?views.trades():location.hash='#trades'},
+  cash(el){tr.cash=(tr.cash||0)+ +el.dataset.v;sent='';views.trades()},optim(){const t=T[ME],pool=t.lineup.filter(x=>x!=null).concat(t.bench).sort((a,b)=>P[b].proj-P[a].proj),nl=SLOTS.map(()=>null);[0,1,2,3,4,5,6,10,7,8,9].forEach(k=>{const q=pool.findIndex(id=>ELIG[SLOTS[k]].includes(P[id].pos));if(q>=0)nl[k]=pool.splice(q,1)[0]});t.lineup=nl;t.bench=pool;selP=null;msg='Lineup set to the highest projected total: '+f1(sum(starters(ME),p=>p.proj))+' points.';views.team()},toTrade(el,id){const p=P[id];if(p.team===ME){if(!tr.give.includes(id))tr.give.push(id)}else tr={p:p.team,give:[],get:[id]};sent='';drawer.classList.remove('open');location.hash==='#trades'?views.trades():location.hash='#trades'},
   focus(el,id){focus=focus===id?null:id;views.arena()},pk(el,id){pk[id]=el.dataset.v==='L'?null:el.dataset.v;renderLab()},run:runLab,runT(el,id){runT=id;views.ledger()}};
 
 /* ---------- boot ---------- */
