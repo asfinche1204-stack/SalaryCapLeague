@@ -251,7 +251,7 @@ main.in{animation:none}main.in>*{animation:rise .55s cubic-bezier(.2,.8,.2,1) bo
  nav a{display:grid;justify-items:center;gap:3px;padding:6px 0 3px;font-size:8px;letter-spacing:.02em;font-stretch:100%;font-weight:700;border-radius:10px;color:#b3a3cf}
  nav a.on{transform:none;background:none;box-shadow:none;color:#fff}nav a svg{width:21px;height:21px}nav a .l{display:none}nav a .s{display:block}
  nav a.on svg{color:var(--flare);filter:drop-shadow(0 0 8px var(--flare))}nav a.on::before{content:"";position:absolute;top:-6px;left:28%;right:28%;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--flare),var(--sun))}
- main{padding-bottom:30px}.foot{padding-bottom:92px}.foot a{margin-left:0}#toasts{bottom:82px}.bar{padding-bottom:10px}.ib{width:34px;height:34px}
+ main{padding-bottom:30px}.foot{padding-bottom:92px}.foot a{margin-left:0}#toasts{bottom:82px}header .bar{padding-bottom:10px}.ib{width:34px;height:34px}
 }
 @media(max-width:700px){header .bar{gap:8px 6px}header .bar .brand{flex:1 0 auto;order:0}header .bar .ib{order:1;width:32px;height:32px}header .bar .grow{display:none}header .bar #clock,header .bar #meb{order:2}}
 
@@ -353,6 +353,11 @@ body[data-game="down"] .veil{filter:brightness(.82) saturate(.8)}.veil{transitio
 @media(max-width:700px){header .bar .ib{width:30px;height:30px}header .bar{gap:8px 5px}}
 .tape #tape{display:flex;width:max-content;padding:0;animation:none}.tape #tape>div{flex:none;display:block;padding:7px 0;animation:tape2 38s linear infinite;-webkit-backface-visibility:hidden;backface-visibility:hidden}@keyframes tape2{to{transform:translate3d(-100%,0,0)}}
 .tps{display:none}@media(max-width:700px){.tpl{display:none}.tps{display:inline}.gap+.chips,.gap .chips{gap:6px}button[data-act="partner"]{flex:1 1 40%;text-align:center;padding:9px 6px}}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.lgt td:first-child,.lgt th:first-child{position:sticky;left:0;z-index:1;background:#24113f;box-shadow:8px 0 12px -8px rgba(0,0,0,.6)}.lgt tr.me td:first-child{background:#3a1650}
+@media(max-width:700px){.lgt td:first-child b,.lgt td:first-child br{display:none}.lgt td:first-child small{font:700 13px var(--body);color:#fff}.lgt td:first-child .dealrow{gap:8px}.lgt td,.lgt th{padding-left:8px;padding-right:8px}}
+.cell .bar{padding:0;margin:0;gap:0;flex-wrap:nowrap;max-width:none;height:6px}.cell .bar b,.cell .bar u{display:block;height:100%;flex:none}
+.kv{gap:14px}.kv>span:first-child{flex:0 0 auto;max-width:55%}.kv .num{min-width:0;white-space:normal;text-align:right;overflow-wrap:anywhere}
 .card u{cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px;color:var(--chalk)}
 
 body{overflow-x:hidden}h2{overflow-wrap:anywhere}.head>*,.dealrow>*,.rank>*,.mrow>*,.kv>*{min-width:0}.kv>span:last-child{text-align:right}
@@ -643,7 +648,7 @@ newsroom(){const st=stand(),n=i=>T[i].n,rich=T.map((t,i)=>i).sort((a,b)=>room(b)
 ledger(){const yr=(ti,k)=>k?sum(roster(ti).filter(p=>p.yrs>k),p=>p.sal):payroll(ti);
   const cell=(v,dead=0)=>`<div class="cell"><span>${$(v)}</span><span class="bar"><b style="width:${(v-dead)/CAP*100}%"></b><u style="width:${dead/CAP*100}%"></u></span></div>`;
   V.innerHTML=`<div class="gap"><span class="eyebrow">Replaces the league spreadsheet</span><h2>League ledger</h2></div>
-  <section class="glass"><div class="scroll"><table><tr><th>Team</th><th class="n">Contract-years</th><th class="n">2026 payroll</th><th class="n">Dead money</th><th class="n">Cap room</th><th class="n">2027</th><th class="n">2028</th><th class="n">2029</th></tr>
+  <section class="glass"><div class="scroll"><table class="lgt"><tr><th>Team</th><th class="n">Contract-years</th><th class="n">2026 payroll</th><th class="n">Dead money</th><th class="n">Cap room</th><th class="n">2027</th><th class="n">2028</th><th class="n">2029</th></tr>
     ${T.map((t,i)=>`<tr class="${i===ME?'me':''}"><td><div class="dealrow">${crest(i,26)}<span><b>${t.n}</b><br><small>${t.own}</small></span></div></td><td class="n ${t.cy<50?'down':''}">${t.cy}${t.cy<50?' · short':''}</td><td class="n">${cell(yr(i,0),deadSum(i))}</td><td class="n down">${$(deadSum(i))}</td><td class="n ${room(i)<10?'down':'up'}"><b>${$(room(i))}</b></td><td class="n">${cell(yr(i,1))}</td><td class="n">${cell(yr(i,2))}</td><td class="n">${cell(yr(i,3))}</td></tr>`).join('')}</table></div></section>
   <div class="cols"><section class="glass gap"><h3>Largest contracts</h3><div class="scroll"><table><tr><th>Player</th><th>Team</th><th class="n">Salary</th><th class="n">Years left</th><th class="n">Cut today costs</th></tr>
     ${P.filter(p=>p.team>=0).sort((a,b)=>b.sal-a.sal).slice(0,14).map(p=>`<tr class="${p.team===ME?'me':''}" data-p="${p.id}" style="cursor:pointer"><td><span class="pos ${p.pos}">${p.pos}</span> <b>${p.name}</b></td><td><span style="color:${T[p.team].c}">●</span> <small>${T[p.team].n}</small></td><td class="n">${$(p.sal)}</td><td class="n">${p.yrs}</td><td class="n down">${$(p.sal*.5)}</td></tr>`).join('')}</table></div></section>
