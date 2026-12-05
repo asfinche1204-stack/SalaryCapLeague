@@ -371,6 +371,41 @@ module.exports = function (app, ctx) {
     } catch (e) { await c.query('rollback'); await loadSet(); throw e; } finally { c.release(); }
     wkCache.clear(); await ensurePlayoffs().catch(() => { }); res.json(out);
   }));
+  app.post('/api/admin/reconcile-sleeper', wrap(async (req, res) => { // bring the contract table in line with the Sleeper rosters, using Sleeper's transaction history
+    const me = needCommish(req), apply = !!req.body.apply, LID = SET.sleeper_league, get = p => fetch(SAPI + '/league/' + LID + p, { signal: AbortSignal.timeout(20000) }).then(r => { if (!r.ok) throw fail(502, 'Sleeper answered ' + r.status); return r.json(); });
+    const [ros, pl] = await Promise.all([get('/rosters'), players()]), os = await owners(), oid = rid => (os.find(o => o.roster_id === rid) || {}).id, nm = id => os.find(o => o.id === id).name, tx = [];
+    for (let w = 0; w <= 18; w++) (await get('/transactions/' + w).catch(() => [])).forEach(t => { if (t.status === 'complete') tx.push(t); });
+    tx.sort((a, b) => a.status_updated - b.status_updated);
+    const pn = sid => (pl.m[sid] || {}).n || 'Player ' + sid, day = t => new Date(t.status_updated).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'America/New_York' });
+    const c = await pool.connect(), plan = [];
+    try {
+      await c.query('begin');
+      const cs = (await c.query("select c.*,o.name owner from contracts c join owners o on o.id=c.owner_id where c.status='active'")).rows; cs.forEach(x => { x.salary = +x.salary; });
+      const same = (x, sid) => x.sid === sid || nrm(x.player) === nrm(pn(sid)), need = [];
+      for (const r of ros) { const o = oid(r.roster_id); for (const sid of r.players || []) { if (!pl.m[sid]) continue; if (!cs.some(x => x.owner_id === o && same(x, sid))) need.push({ o, sid, r }); } }
+      for (const n of need.filter(n => { n.t = tx.filter(t => t.adds && t.adds[n.sid] === n.r.roster_id).pop(); return n.t && n.t.type === 'trade'; })) { // traded players keep their contract
+        const x = cs.find(v => same(v, n.sid) && v.owner_id !== n.o); if (!x) { plan.push({ kind: 'manual', text: `${nm(n.o)} got ${pn(n.sid)} in a trade on ${day(n.t)}, but no contract was found to move` }); continue; }
+        plan.push({ kind: 'move', text: `Move ${x.player} (${money(x.salary)}, ${x.years} yr) from ${nm(x.owner_id)} to ${nm(n.o)}: traded ${day(n.t)}` });
+        if (apply) { await c.query('update contracts set owner_id=$1,sid=$2,updated_at=now() where id=$3', [n.o, n.sid, x.id]); await log(c, me.id, 'trade', `From Sleeper: ${x.player} moved from ${nm(x.owner_id)} to ${nm(n.o)} (trade of ${day(n.t)})`, { contract: x.id }); } x.owner_id = n.o; n.done = true;
+      }
+      for (const r of ros) { const o = oid(r.roster_id), have = new Set((r.players || []).map(sid => nrm(pn(sid)))); // contracts for players no longer on the roster
+        for (const x of cs.filter(v => v.owner_id === o && !have.has(nrm(v.player)) && !(r.players || []).includes(v.sid))) {
+          const t = tx.filter(t => t.drops && Object.keys(t.drops).some(sid => t.drops[sid] === r.roster_id && nrm(pn(sid)) === nrm(x.player))).pop();
+          if (!t) { plan.push({ kind: 'manual', text: `${nm(o)} has a contract for ${x.player} (${money(x.salary)}, ${x.years} yr) but he is not on the Sleeper roster and Sleeper shows no drop this season` }); continue; }
+          const dead = x.taxi ? 0 : r2(x.salary * .5), next = !x.taxi && x.years > 1 ? r2(x.salary * .35) : 0;
+          plan.push({ kind: 'cut', text: `Cut ${x.player} from ${nm(o)} (${money(x.salary)}, ${x.years} yr): dropped ${day(t)}${t.type === 'commissioner' ? ' by the commissioner' : ''}. Dead money ${money(dead)} this season${next ? ' and ' + money(next) + ' next' : ''}` });
+          if (apply) await cutContract(c, x, me.id, ` (from Sleeper, dropped ${day(t)})`); x.status = 'cut';
+        } }
+      for (const n of need.filter(v => !v.done)) { // pickups that never reached the sheet
+        const p = pl.m[n.sid]; if (!n.t) { plan.push({ kind: 'manual', text: `${nm(n.o)} has ${p.n} on the Sleeper roster with no contract, and Sleeper shows no pickup this season` }); continue; }
+        const bid = Math.max(SET.waiver_min, +(n.t.settings && n.t.settings.waiver_bid) || 0);
+        plan.push({ kind: 'sign', text: `Sign ${p.n} (${p.pos}) to ${nm(n.o)} at ${money(bid)} for 1 year: ${n.t.type === 'waiver' ? 'waiver claim' : 'free agent pickup'} on ${day(n.t)}` });
+        if (apply) { await c.query("insert into contracts(player,pos,nfl,owner_id,salary,years,acquired,sid,kind,start_season) values($1,$2,$3,$4,$5,1,'Waiver',$6,'fa',$7)", [p.n, p.pos, p.tm, n.o, bid, n.sid, SET.season]); await log(c, me.id, 'signing', `From Sleeper: ${nm(n.o)} signed ${p.n} for ${money(bid)} (${n.t.type === 'waiver' ? 'waiver claim' : 'pickup'} of ${day(n.t)})`); }
+      }
+      const rooms = {}; if (apply) for (const o of os) rooms[o.name] = await ctx.capRoom(c, o.id);
+      await c.query(apply ? 'commit' : 'rollback'); wkCache.clear(); res.json({ applied: apply, plan, rooms });
+    } catch (e) { await c.query('rollback'); throw e; } finally { c.release(); }
+  }));
   app.post('/api/admin/rollover', wrap(async (req, res) => { // July 1: every deal loses a year, expired deals leave, a new season opens
     const me = needCommish(req); if (+req.body.from !== +SET.season) throw fail(400, 'Confirm the season you are closing: ' + SET.season);
     const c = await pool.connect(), next = +SET.season + 1, out = {};
