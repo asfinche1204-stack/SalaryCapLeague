@@ -31,7 +31,8 @@ module.exports = function (app, ctx) {
     if (PL && Date.now() - PL.at < 432e5) return PL;
     let all; try { const r = await fetch(SAPI + '/players/nfl', { signal: AbortSignal.timeout(90000) }); if (!r.ok) throw 0; all = await r.json(); } catch (e) { if (PL) return PL; throw fail(503, 'The player list is not loading right now'); }
     const m = {}, by = {};
-    for (const id in all) { const p = all[id]; if (!['QB', 'RB', 'WR', 'TE', 'K'].includes(p.position)) continue; const x = { n: p.full_name || ((p.first_name || '') + ' ' + (p.last_name || '')).trim(), pos: p.position, tm: p.team || '', exp: p.years_exp, rank: p.search_rank || 9e6, act: !!p.active }; m[id] = x; (by[nrm(x.n)] = by[nrm(x.n)] || []).push(id); }
+    const OK = ['QB', 'RB', 'WR', 'TE', 'K'];
+    for (const id in all) { const p = all[id], pos = OK.includes(p.position) ? p.position : (p.fantasy_positions || []).find(v => OK.includes(v)); if (!pos) continue; const x = { n: p.full_name || ((p.first_name || '') + ' ' + (p.last_name || '')).trim(), pos, tm: p.team || '', exp: p.years_exp, rank: p.search_rank || 9e6, act: !!p.active }; m[id] = x; (by[nrm(x.n)] = by[nrm(x.n)] || []).push(id); }
     return PL = { at: Date.now(), m, by };
   }
   async function nflState() { const st = await sget(SAPI + '/state/nfl', 6e4); const same = String(st.season) === String(SET.season), inS = same && st.season_type === 'regular'; return { season: +SET.season, inSeason: inS, week: inS ? Math.max(1, Math.min(17, +st.week || 1)) : 0, over: +st.season > +SET.season || (same && st.season_type === 'post'), raw: st }; }
