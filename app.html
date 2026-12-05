@@ -1191,9 +1191,9 @@ document.addEventListener('change',e=>{if(e.target.id==='pzab'){const v=e.target
 var LTW=0;
 function ltrData(w){const k=w-1,ix=T.map((_,i)=>i),raw=LIVE.on&&LIVE.raw?LIVE.raw.matchups[w]:null,by={};if(raw)raw.forEach(x=>{const ti=RID.indexOf(x.roster_id);if(ti>=0)by[ti]=x});
   const nm=s=>(LIVE.pl&&LIVE.pl[s]||[s])[0],ps=s=>(LIVE.pl&&LIVE.pl[s]||[0,'?'])[1];
-  const tm=ix.map(ti=>{const x=by[ti],o={ti,score:S[ti][k],opp:OPP[k][ti]};if(x&&x.players_points){const pp=x.players_points,st=(x.starters||[]).filter(s=>s&&s!=='0'),best=st.slice().sort((a,b)=>(pp[b]||0)-(pp[a]||0))[0],pool=(x.players||[]).slice().sort((a,b)=>(pp[b]||0)-(pp[a]||0));let opt=0;
+  const tm=ix.map(ti=>{const x=by[ti],o={ti,score:S[ti][k],opp:OPP[k][ti]};if(x&&x.players_points){const pp=x.players_points,st=(x.starters||[]).filter(s=>s&&s!=='0'),best=st.slice().sort((a,b)=>(pp[b]||0)-(pp[a]||0))[0],tx=new Set(((LIVE.ros||[]).find(r=>r.roster_id===x.roster_id)||{}).taxi||[]),pool=(x.players||[]).filter(q=>!tx.has(q)||st.includes(q)).sort((a,b)=>(pp[b]||0)-(pp[a]||0));let opt=0;
       [0,1,2,3,4,5,6,10,7,8,9].forEach(sl=>{const q=pool.findIndex(s=>ELIG[SLOTS[sl]].includes(ps(s)));if(q>=0)opt+=+pp[pool.splice(q,1)[0]]||0});o.top=best?{n:nm(best),p:+pp[best]||0}:null;o.left=Math.max(0,+(opt-o.score).toFixed(2));
-      const bn=(x.players||[]).filter(s=>!st.includes(s)).sort((a,b)=>(pp[b]||0)-(pp[a]||0))[0];o.bench=bn&&pp[bn]>0?{n:nm(bn),p:+pp[bn]}:null}return o});
+      const bn=(x.players||[]).filter(s=>!st.includes(s)&&!tx.has(s)).sort((a,b)=>(pp[b]||0)-(pp[a]||0))[0];o.bench=bn&&pp[bn]>0?{n:nm(bn),p:+pp[bn]}:null}return o});
   const games=a2pairs(k).map(([a,b])=>{const x=S[a][k],y=S[b][k],wn=x>=y?a:b,ls=x>=y?b:a;return{wn,ls,ws:Math.max(x,y),lss:Math.min(x,y),m:Math.abs(x-y)}}).sort((p,q)=>p.m-q.m);
   const pw=ww=>{const ap=ix.map(i=>{let c=0;for(let j=0;j<ww;j++)ix.forEach(o=>{if(o!==i&&S[i][j]>S[o][j])c++});return c/(7*ww)}),l3=ix.map(i=>sum(S[i].slice(Math.max(0,ww-3),ww),v=>v)/Math.min(3,ww)),mx=Math.max(...l3);return ix.map(i=>.5*ap[i]+.3*a2rec(i,ww)/ww+.2*l3[i]/mx)},
   p1=pw(w),p0=w>1?pw(w-1):p1,rank=a=>ix.slice().sort((x,y)=>a[y]-a[x]),r1=rank(p1),r0=rank(p0),od=a2odw(),o1=od[k],o0=k?od[k-1]:ix.map(()=>.5);
