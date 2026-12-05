@@ -143,7 +143,7 @@ app.put('/api/me/profile', wrap(async (req, res) => { // shared shield, motto an
 
 /* ---------- league data ---------- */
 app.get('/api/league', wrap(async (req, res) => {
-  const [o, c, d] = await Promise.all([q('select id,name,team,roster_id,profile,cap_adjust::float from owners order by id'), q("select id,player,pos,nfl,owner_id,salary::float,years,taxi,acquired,sid,kind,start_season,next_salary::float from contracts where status='active' order by owner_id,salary desc"), q('select id,owner_id,player,amount::float,season from dead_money where season=$1 order by id', [S.season])]);
+  const [o, c, d] = await Promise.all([q('select id,name,team,roster_id,profile,cap_adjust::float from owners order by id'), q("select id,player,pos,nfl,owner_id,salary::float,years,taxi,ir,acquired,sid,kind,start_season,next_salary::float from contracts where status='active' order by owner_id,salary desc"), q('select id,owner_id,player,amount::float,season from dead_money where season=$1 order by id', [S.season])]);
   res.json({ cap: CAP, owners: o.rows, contracts: c.rows, dead: d.rows });
 }));
 app.get('/api/transactions', wrap(async (req, res) => {
