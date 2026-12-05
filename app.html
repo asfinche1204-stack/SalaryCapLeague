@@ -253,6 +253,42 @@ main.in{animation:none}main.in>*{animation:rise .55s cubic-bezier(.2,.8,.2,1) bo
  main{padding-bottom:30px}.foot{padding-bottom:92px}.foot a{margin-left:0}#toasts{bottom:82px}.bar{padding-bottom:10px}.ib{width:34px;height:34px}
 }
 @media(max-width:700px){header .bar{gap:8px 6px}header .bar .brand{flex:1 0 auto;order:0}header .bar .ib{order:1;width:32px;height:32px}header .bar .grow{display:none}header .bar #clock,header .bar #meb{order:2}}
+
+/* arena 2 */
+.atabs{display:flex;flex-wrap:wrap;gap:6px;padding:5px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid var(--edge);width:fit-content;max-width:100%}
+.atabs button{border-radius:12px;border-color:transparent;background:none;font:800 12px var(--disp);font-stretch:125%;letter-spacing:.06em;text-transform:uppercase;padding:9px 16px}.atabs button.on{background:linear-gradient(90deg,var(--flare),var(--sun));color:#1a0420;box-shadow:0 8px 22px -8px var(--flare)}
+.rpc{display:flex;align-items:center;gap:12px;flex:1 1 300px;max-width:520px}.rpc input{flex:1;min-width:0;accent-color:var(--flare);height:28px}.rpc b{min-width:68px;text-align:right}
+.rp{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;margin-top:14px;align-items:start}@media(max-width:900px){.rp{grid-template-columns:minmax(0,1fr)}}
+.rpt{position:relative}.rpt .cut{position:absolute;left:0;right:0;top:175px;border-top:1.5px dashed var(--gold);opacity:.7}
+.rpr{position:absolute;left:0;right:0;top:0;height:40px;display:grid;grid-template-columns:46px 24px minmax(0,1fr) 44px 62px minmax(40px,90px) 40px;gap:8px;align-items:center;padding:0 10px;border-radius:10px;background:rgba(255,255,255,.045);transition:transform .7s cubic-bezier(.3,.9,.3,1),background .4s;font-size:13.5px}
+.rpr b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rpr.in4{background:rgba(255,194,75,.09)}.rpr.me{box-shadow:inset 3px 0 0 var(--flare)}.rpr .num{text-align:right}.rpr .rk{text-align:left;font-weight:700}.rpr .rk em{font-style:normal;font-size:9.5px;margin-left:3px}
+.rpo{height:6px;border-radius:6px;background:rgba(255,255,255,.1);overflow:hidden}.rpo i{display:block;height:100%;border-radius:6px;transition:width .7s}
+.rpg{display:grid;gap:7px;align-content:start;min-width:0}.rg{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.045);font-size:13px}.rg .tm{display:flex;align-items:center;gap:6px;min-width:0}.rg .tm b,.rg .tm span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lkt td,.mx td,.mx th{white-space:nowrap}.lkt tr.me td:first-child{box-shadow:inset 3px 0 0 var(--flare)}
+.dv{display:block;position:relative;height:10px;min-width:120px;border-radius:9px;background:linear-gradient(90deg,rgba(255,93,115,.14),rgba(255,255,255,.06) 50%,rgba(74,222,155,.14))}.dv::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:rgba(255,255,255,.5)}.dv i{position:absolute;top:0;bottom:0;border-radius:9px}.dv .pos{left:50%;background:var(--up)}.dv .neg{right:50%;background:var(--down)}
+.callout{margin:12px 0;padding:12px 14px;border-radius:4px 14px 4px 14px;font-size:14px;line-height:1.5;background:linear-gradient(90deg,rgba(255,46,147,.14),rgba(255,138,60,.08));border-left:3px solid var(--flare)}
+.mx{font-size:13px}.mx th{text-align:center;padding:6px 4px}.mx th small{display:block;font-size:8px;letter-spacing:.1em;opacity:.7}.mx tbody th{text-align:left}.mx td{text-align:center;padding:9px 4px;border:2px solid transparent;border-radius:8px;background-clip:padding-box}.mx td small{display:block;font-size:9.5px;color:#d9cfee}.mx td.self{outline:1.5px solid var(--gold);outline-offset:-3px;font-weight:700}.mx tbody tr:hover th{color:#fff}
+.bbw{display:grid;gap:6px;margin-top:12px}.bbr{display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr) 128px;gap:14px;align-items:center;padding:6px 10px;border-radius:10px;background:rgba(255,255,255,.04)}.bbr.me{box-shadow:inset 3px 0 0 var(--flare)}.bbr.ax{background:none;padding-top:0;padding-bottom:14px}.bbr .dealrow b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bb{position:relative;height:26px;display:block}.bb::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px solid rgba(255,255,255,.14)}.bb .rng{position:absolute;top:7px;height:12px;border-radius:9px;opacity:.22}.bb .dot{position:absolute;top:50%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;opacity:.85;box-shadow:0 0 0 1.5px rgba(10,4,24,.8)}.bb .dot:hover{transform:scale(1.6);opacity:1}.bb .mu{position:absolute;top:2px;bottom:2px;width:2.5px;margin-left:-1px;border-radius:2px;background:#fff;box-shadow:0 0 8px #fff}.bb em{position:absolute;top:2px;transform:translateX(-50%);font:500 10px var(--mono);font-style:normal;color:var(--mute)}
+.bbr .tg{text-align:right;font-size:12.5px;font-family:var(--body)}.bbr .tg small{display:block;font-family:var(--mono);font-size:10px}
+@media(max-width:700px){.bbr{grid-template-columns:minmax(0,1fr) 104px;gap:4px 10px}.bbr .bb{grid-column:1/-1;grid-row:2}.bbr.ax{display:none}.rpr{grid-template-columns:40px 22px minmax(0,1fr) 38px minmax(30px,56px) 36px;gap:6px;padding:0 8px;font-size:12.5px}.rpr .pf{display:none}.atabs{width:100%}.atabs button{flex:1 1 40%;padding:9px 8px;font-size:10.5px}}
+.brk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.9fr);gap:16px;align-items:center;margin-top:14px}@media(max-width:860px){.brk{grid-template-columns:minmax(0,1fr)}}.bk{display:grid;gap:12px;min-width:0}
+.gm{display:grid;gap:6px;padding:12px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid var(--edge);min-width:0}.gm.champ{border-color:transparent;background:linear-gradient(180deg,rgba(60,26,20,.9),rgba(30,12,40,.9)) padding-box,linear-gradient(120deg,var(--gold),var(--flare)) border-box}.gm.champ b{font-size:16px;display:block}
+.br{display:grid;grid-template-columns:20px 22px minmax(0,1fr) auto;gap:8px;align-items:center;padding:7px 8px;border-radius:9px;font-size:13.5px;color:#cfc4e4}.br b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}.br.fav{background:rgba(255,255,255,.08);color:#fff}.br.fav .num{color:var(--gold)}.br .sd{font:700 10px var(--mono);color:var(--mute)}
+.fnl{display:grid;gap:5px;margin-top:16px}.fnr{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:12px;align-items:center;padding:6px 10px;border-radius:10px;background:rgba(255,255,255,.04);font-size:13px}.fnr.eyebrow{background:none;font-size:10px}.fnr.me{box-shadow:inset 3px 0 0 var(--flare)}.fnr .dealrow b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fn{display:grid;grid-template-columns:minmax(0,1fr) 34px;gap:6px;align-items:center}.fn::before{content:"";grid-area:1/1;height:7px;border-radius:7px;background:rgba(255,255,255,.09)}.fn i{grid-area:1/1;height:7px;border-radius:7px;min-width:2px}.fn em{font-style:normal;text-align:right;font-size:12px}
+@media(max-width:700px){.fnr{grid-template-columns:minmax(0,1fr) repeat(3,minmax(0,.6fr));gap:6px;padding:6px}.fn{grid-template-columns:minmax(0,1fr)}.fn::before,.fn i{display:none}}
+.shw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}@media(max-width:700px){.shw{grid-template-columns:minmax(0,1fr)}}
+.shs{display:grid;justify-items:center;gap:5px;text-align:center;padding:18px 12px 14px;border-radius:16px;background:radial-gradient(circle at 50% 34px,color-mix(in srgb,var(--c) 26%,transparent),transparent 60%),rgba(255,255,255,.04);border:1px solid var(--edge);overflow:hidden;min-width:0}.shs small{max-width:100%}
+.ring{position:relative;display:grid;place-items:center;width:56px;height:56px}.ring::before,.ring::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--c);opacity:0;animation:rip 2.4s ease-out infinite}.ring::after{animation-delay:1.2s}@keyframes rip{from{transform:scale(.7);opacity:.8}to{transform:scale(3.4);opacity:0}}
+.shn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%;margin-top:8px}.shn span{display:grid;gap:2px}.shn em{font-style:normal;font-size:14px;font-weight:700}.shn small{font-size:10.5px}
+.rip{display:grid;gap:5px}.ripr{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,2fr) 48px;gap:14px;align-items:center;padding:7px 10px;border-radius:10px;background:rgba(255,255,255,.04);font-size:13px}.ripr.eyebrow{background:none;font-size:9.5px}.ripr.hot{background:rgba(255,255,255,.1)}.ripr .num{text-align:right;font-weight:700}.ripr .dealrow b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.trk{position:relative;height:16px;display:block}.trk::before{content:"";position:absolute;left:0;right:0;top:7px;height:2px;border-radius:2px;background:rgba(255,255,255,.14)}.trk i{position:absolute;top:50%}.trk .ln{height:4px;margin-top:-2px;border-radius:4px}.trk .b4{width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;border:1.5px solid #fff;background:#1a0b33}.trk .af{width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;box-shadow:0 0 10px currentColor;animation:afin .8s cubic-bezier(.2,.8,.2,1) both}@keyframes afin{from{transform:scale(0)}}
+.lgd{display:flex;flex-wrap:wrap;gap:6px 16px;margin:12px 0 6px;font-size:12px;color:#d9cfee}.lgd span{display:inline-flex;align-items:center;gap:6px}.lgd i{width:10px;height:10px;border-radius:50%}.lgd .hol{border:1.4px dashed #cfc4e4}
+.gal{width:100%;height:auto;display:block}.gal .st{cursor:pointer;transition:r .2s,opacity .2s;transform-box:fill-box;transform-origin:center}.gal .st:hover{stroke:#fff;stroke-width:2;stroke-dasharray:none}.gal .tw{animation:twk 3.2s ease-in-out infinite}@keyframes twk{50%{opacity:.55}}
+.cwn{display:grid;gap:6px}.cwr{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(5,minmax(0,1fr)) minmax(0,1.4fr);gap:10px;align-items:end;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.04)}.cwr.eyebrow{background:none;font-size:10px;align-items:center}.cwr.me{box-shadow:inset 3px 0 0 var(--flare)}.cwr .dealrow{align-self:center}.cwr .dealrow b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cwr>span:last-child{align-self:center}
+.cwb{display:grid;grid-template-rows:54px auto;gap:3px;justify-items:center}.cwb i{align-self:end;width:100%;max-width:54px;border-radius:5px 5px 2px 2px}.cwb em{font-style:normal;font-size:11px;color:#d9cfee}
+@media (prefers-reduced-motion:reduce){.ring::before,.ring::after,.gal .tw,.trk .af{animation:none}.rpr,.rpo i{transition:none}}
 .card u{cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px;color:var(--chalk)}
 
 body{overflow-x:hidden}h2{overflow-wrap:anywhere}.head>*,.dealrow>*,.rank>*,.mrow>*,.kv>*{min-width:0}.kv>span:last-child{text-align:right}
@@ -541,22 +577,23 @@ function go(){const r=route();document.querySelectorAll('#nav a').forEach(a=>{co
 /* ---------- season so far (sample, simulated once so every chart agrees) ---------- */
 const gs=()=>{let u=0;for(let i=0;i<6;i++)u+=R();return(u-3)/.707},nrm=()=>{let u=0;for(let i=0;i<6;i++)u+=Math.random();return(u-3)/.707};
 const RID=[6,1,2,3,8,4,7,5],SL=["1,1,135.96;2,4,177.26;3,1,168;4,4,154;5,3,115.92;6,2,119.72;7,3,166.98;8,2,123.24","1,2,127;2,3,125.34;3,1,146.48;4,4,145.9;5,2,128.24;6,1,138.32;7,4,136.56;8,3,100.88","1,3,133.68;2,2,182.74;3,1,197.7;4,3,124.12;5,1,110.32;6,2,124.7;7,4,169.06;8,4,134.16","1,4,148;2,1,158.14;3,1,194.34;4,2,133.64;5,2,91.6;6,3,143.7;7,3,170.18;8,4,150.08","1,4,159;2,2,207.2;3,1,195.56;4,1,107.56;5,3,107.9;6,4,153.9;7,2,119.3;8,3,112.82","1,3,111.82;2,3,134.54;3,1,131.28;4,2,123.78;5,4,92.46;6,4,151.6;7,1,150.18;8,2,116.86","1,2,149.18;2,4,122.12;3,1,160.3;4,3,128.38;5,4,113.74;6,3,111.92;7,2,173.7;8,1,129.14","1,1,140.78;2,4,139.36;3,1,205.2;4,4,129.44;5,3,172.34;6,2,96.66;7,3,137.62;8,2,153.22","1,2,144.14;2,3,150.42;3,1,140.12;4,4,140.5;5,2,60.82;6,1,101.86;7,4,137.94;8,3,175.82","1,3,150.38;2,2,172.3;3,1,134.84;4,3,165.44;5,1,120.64;6,2,131.32;7,4,180.4;8,4,157.92","1,4,102.62;2,1,152.42;3,1,107.5;4,2,117.2;5,2,118.4;6,3,92.06;7,3,165.66;8,4,163.54","1,4,161.04;2,2,154.14;3,1,126.98;4,1,178.34;5,3,131.3;6,4,95.04;7,2,158.24;8,3,165.06"].map(w=>w.split(';').map(x=>x.split(',').map(Number)));
-const WK=12,S=T.map(()=>[]),RK=[],W14=[[3,4],[1,6],[5,0],[2,7]];
-{const W=T.map(()=>0),PF=T.map(()=>0),PA=T.map(()=>0);
- SL.forEach(wk=>{const by={};wk.forEach(([r,m,pt])=>{(by[m]=by[m]||[]).push([RID.indexOf(r),pt])});
-  Object.values(by).forEach(([a,b])=>{S[a[0]].push(a[1]);S[b[0]].push(b[1]);PF[a[0]]+=a[1];PF[b[0]]+=b[1];PA[a[0]]+=b[1];PA[b[0]]+=a[1];a[1]>=b[1]?W[a[0]]++:W[b[0]]++});
-  RK.push(T.map((_,i)=>i).sort((x,y)=>W[y]-W[x]||PF[y]-PF[x]))});
- T.forEach((t,i)=>{t.w=W[i];t.pf=PF[i];t.pa=PA[i];t.rec=W[i]+'-'+(WK-W[i])})}
+let WK=12,FUT=[[[3,4],[1,6],[5,0],[2,7]]];const S=T.map(()=>[]),RK=[],OPP=[];
+function buildSeason(){S.forEach(a=>a.length=0);RK.length=0;OPP.length=0;const W=T.map(()=>0),PF=T.map(()=>0),PA=T.map(()=>0);
+ SL.forEach(wk=>{const by={},op=T.map(()=>null);wk.forEach(([r,m,pt])=>{(by[m]=by[m]||[]).push([RID.indexOf(r),pt])});
+  Object.values(by).forEach(([a,b])=>{if(!b)return;op[a[0]]=b[0];op[b[0]]=a[0];S[a[0]].push(a[1]);S[b[0]].push(b[1]);PF[a[0]]+=a[1];PF[b[0]]+=b[1];PA[a[0]]+=b[1];PA[b[0]]+=a[1];a[1]>=b[1]?W[a[0]]++:W[b[0]]++});
+  OPP.push(op);RK.push(T.map((_,i)=>i).sort((x,y)=>W[y]-W[x]||PF[y]-PF[x]))});
+ WK=SL.length;T.forEach((t,i)=>{t.w=W[i];t.pf=PF[i];t.pa=PA[i];t.rec=W[i]+'-'+(WK-W[i])})}
+buildSeason();
 const stand=()=>RK[WK-1];
 
 /* ---------- 10,000 seasons ---------- */
 let pk=[null,null,null,null],running=false,BOOM=[],snd=false,AC=null,focus=null,runT=0;
-const blank=()=>({po:T.map(()=>0),one:T.map(()=>0),ti:T.map(()=>0),n:0});
-function simulate(n,acc){const avg=T.map(t=>t.pf/WK),pw=M.map((m,i)=>pk[i]==='A'?1:pk[i]==='B'?0:wp(m)),g=(a,b)=>avg[a]+nrm()*18>=avg[b]+nrm()*18?a:b,g2=(a,b)=>avg[a]*2+nrm()*25>=avg[b]*2+nrm()*25?a:b;
+const blank=()=>({po:T.map(()=>0),one:T.map(()=>0),ti:T.map(()=>0),fi:T.map(()=>0),n:0});
+function simulate(n,acc,adj){const avg=T.map((t,i)=>t.pf/WK+(adj?adj[i]:0)),pw=M.map((m,i)=>pk[i]==='A'?1:pk[i]==='B'?0:wp(m)),g=(a,b)=>avg[a]+nrm()*18>=avg[b]+nrm()*18?a:b,g2=(a,b)=>avg[a]*2+nrm()*25>=avg[b]*2+nrm()*25?a:b;
   for(let k=0;k<n;k++){const W=T.map(t=>t.w),PF=T.map(t=>t.pf);
     M.forEach((m,i)=>{Math.random()<pw[i]?W[m.a]++:W[m.b]++;PF[m.a]+=avg[m.a]+nrm()*8;PF[m.b]+=avg[m.b]+nrm()*8});
-    W14.forEach(([a,b])=>{const x=avg[a]+nrm()*20,y=avg[b]+nrm()*20;PF[a]+=x;PF[b]+=y;x>=y?W[a]++:W[b]++});
-    const o=T.map((_,i)=>i).sort((x,y)=>W[y]-W[x]||PF[y]-PF[x]);for(let i=0;i<4;i++)acc.po[o[i]]++;acc.one[o[0]]++;acc.ti[g2(g(o[0],o[3]),g(o[1],o[2]))]++}
+    FUT.forEach(wk=>wk.forEach(([a,b])=>{const x=avg[a]+nrm()*20,y=avg[b]+nrm()*20;PF[a]+=x;PF[b]+=y;x>=y?W[a]++:W[b]++}));
+    const o=T.map((_,i)=>i).sort((x,y)=>W[y]-W[x]||PF[y]-PF[x]);for(let i=0;i<4;i++)acc.po[o[i]]++;acc.one[o[0]]++;{const fa=g(o[0],o[3]),fb=g(o[1],o[2]);acc.fi[fa]++;acc.fi[fb]++;acc.ti[g2(fa,fb)]++}}
   acc.n+=n;return acc}
 const BASE=simulate(4000,blank());let ODDS=BASE;
 function paintLab(){T.forEach((_,i)=>{const g=id=>document.getElementById(id+i);if(!g('lb'))return;const po=ODDS.po[i]/ODDS.n*100,d=po-BASE.po[i]/BASE.n*100;
@@ -567,7 +604,7 @@ function renderLab(){const el=document.getElementById('lab');if(!el)return;const
   el.innerHTML=`<div class="head"><h3>Scenario machine</h3><span class="eyebrow" id="labn"></span></div><small>Pick this week's winners, or leave a game on its live odds, then re-run it 10,000 times from the real standings. Week 14 ends the regular season. The top four play a one-week semifinal in Week 15 and a two-week final. The title pays $250.</small>
   ${M.map((m,i)=>`<div class="seg"><button class="${pk[i]==='A'?'on':''}" style="--c:${T[m.a].c}" data-act="pk" data-id="${i}" data-v="A">${T[m.a].n}</button><button class="${pk[i]==null?'on':''}" data-act="pk" data-id="${i}" data-v="L">Live ${(wp(m)*100).toFixed(0)}%</button><button class="${pk[i]==='B'?'on':''}" style="--c:${T[m.b].c}" data-act="pk" data-id="${i}" data-v="B">${T[m.b].n}</button></div>`).join('')}
   <button class="go" id="labb" data-act="run" style="margin:14px 0 10px;width:100%"></button>
-  <div class="lrow eyebrow"><span></span><span></span><span>Playoff</span><span>Seed 1</span><span>Title</span></div>
+  <div class="lrow eyebrow"><span></span><span></span><span>Top 4</span><span>No. 1</span><span>Title</span></div>
   ${ord.map(i=>`<div class="lrow">${crest(i,20)}<span><b>${T[i].n}</b> <small id="ld${i}"></small><div class="lbar"><b id="lb${i}" style="background:${T[i].c};width:0"></b></div></span><span class="num" id="lp${i}"></span><span class="num" id="lo${i}"></span><span class="num" id="lt${i}"></span></div>`).join('')}`;
   requestAnimationFrame(paintLab)}
 function runLab(){if(running)return;running=true;const acc=blank();(function step(){simulate(1000,acc);ODDS=acc;if(acc.n>=10000)running=false;paintLab();if(running)setTimeout(step,90)})()}
@@ -575,11 +612,11 @@ function runLab(){if(running)return;running=true;const acc=blank();(function ste
 /* ---------- arena: 3D terrain, orrery, climb, DNA ---------- */
 let yaw=-.5,AT=0,drag=null,tHover=null,oHover=null,SP=[],OP=[];const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function fit(c){const d=window.devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);return[x,w,h]}
-function drawTerr(){const c=document.getElementById('terr');if(!c)return;const[x,w,h]=fit(c),ord=stand(),cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(.6),sp=Math.sin(.6);
+function drawTerr(){const c=document.getElementById('terr');if(!c)return;const[x,w,h]=fit(c),LIM=rwk(),ord=RK[LIM-1],cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(.6),sp=Math.sin(.6);
   if(!drag&&!still&&!tHover)yaw=-.45+.3*Math.sin(AT*.35);
   const pr=(X,Y,Z)=>{const rx=X*cy-Z*sy,rz=X*sy+Z*cy,d=rz*cp-Y*sp,k=3.4/(3.4+d);return[rx*k,-(Y*cp+rz*sp)*k]};
-  const sm=(ti,i)=>{const a=S[ti];let s=0,n=0;for(let j=-1;j<=1;j++)if(a[i+j]!=null){s+=a[i+j];n++}return s/n},hg=v=>Math.max(.02,Math.min(1,(v-85)/100))*1.05;
-  const rid=ord.map((ti,k)=>{const z=(k/7-.5)*1.6,pts=[];for(let i=0;i<=(WK-1)*6;i++){const f=i/6,a=Math.floor(f),b=Math.min(WK-1,a+1),u=(1-Math.cos((f-a)*Math.PI))/2;pts.push([(f/(WK-1)-.5)*2.3,hg(sm(ti,a)*(1-u)+sm(ti,b)*u),z,f])}return{ti,pts}});
+  const sm=(ti,i)=>{const a=S[ti];let s=0,n=0;for(let j=-1;j<=1;j++)if(a[i+j]!=null&&i+j<LIM){s+=a[i+j];n++}return s/n},hg=v=>Math.max(.02,Math.min(1,(v-85)/100))*1.05;
+  const rid=ord.map((ti,k)=>{const z=(k/7-.5)*1.6,pts=[];for(let i=0;i<=(LIM-1)*6;i++){const f=i/6,a=Math.floor(f),b=Math.min(LIM-1,a+1),u=(1-Math.cos((f-a)*Math.PI))/2;pts.push([(f/(WK-1)-.5)*2.3,hg(sm(ti,a)*(1-u)+sm(ti,b)*u),z,f])}return{ti,pts}});
   let a=9,b=-9,d=9,e=-9;rid.forEach(r=>r.pts.forEach(p=>[[p[0],p[1],p[2]],[p[0],0,p[2]]].forEach(q=>{const s=pr(...q);a=Math.min(a,s[0]);b=Math.max(b,s[0]);d=Math.min(d,s[1]);e=Math.max(e,s[1])})));
   const sc=Math.min((w-110)/(b-a),(h-60)/(e-d)),ox=w/2-(a+b)/2*sc,oy=h/2-(d+e)/2*sc-6,P2=(X,Y,Z)=>{const s=pr(X,Y,Z);return[ox+s[0]*sc,oy+s[1]*sc]};
   x.font='10px Geist Mono,monospace';x.textAlign='center';x.lineWidth=1;{const q=[[-1.15,-.86],[1.15,-.86],[1.15,.86],[-1.15,.86]].map(v=>P2(v[0],0,v[1]));x.beginPath();q.forEach((v,i)=>i?x.lineTo(...v):x.moveTo(...v));x.closePath();x.fillStyle='rgba(255,255,255,.035)';x.fill();x.strokeStyle='rgba(255,255,255,.16)';x.stroke()}const LB=[];
@@ -681,6 +718,124 @@ const EX={gate:showGate,pal(){pal.hidden=false;palq.value='';palList();palq.focu
   snd(el){snd=!snd;el.innerHTML=snd?ICN.sndon:ICN.sndoff;el.setAttribute('aria-pressed',snd);toast(snd?'Sound on':'Sound off');beep()},closeP(){closeDrawer()},
   cash(el){tr.cash=(tr.cash||0)+ +el.dataset.v;sent='';views.trades()},optim(){const t=T[ME],pool=t.lineup.filter(x=>x!=null).concat(t.bench).sort((a,b)=>P[b].proj-P[a].proj),nl=SLOTS.map(()=>null);[0,1,2,3,4,5,6,10,7,8,9].forEach(k=>{const q=pool.findIndex(id=>ELIG[SLOTS[k]].includes(P[id].pos));if(q>=0)nl[k]=pool.splice(q,1)[0]});t.lineup=nl;t.bench=pool;selP=null;msg='Lineup set to the highest projected total: '+f1(sum(starters(ME),p=>p.proj))+' points.';views.team()},toTrade(el,id){const p=P[id];if(p.team===ME){if(!tr.give.includes(id))tr.give.push(id)}else tr={p:p.team,give:[],get:[id]};sent='';closeDrawer();location.hash==='#trades'?views.trades():location.hash='#trades'},
   focus(el,id){focus=focus===id?null:id;views.arena()},pk(el,id){pk[id]=el.dataset.v==='L'?null:el.dataset.v;renderLab()},run:runLab,runT(el,id){runT=id;views.ledger()}};
+
+/* ---------- arena 2: replay, luck, grudges, boom/bust, bracket, shockwave, galaxy, windows ---------- */
+var atab='season',rw=0,rpT=null,ODW=null,shk=0,NOWSIM=null,NOWAT=0;const shkC={};
+function rwk(){return typeof WK==='number'&&atab==='season'&&rw&&rw<=WK?rw:WK}
+const a2phi=z=>{const t=1/(1+.2316419*Math.abs(z)),d=.3989423*Math.exp(-z*z/2),p=d*t*(.3193815+t*(-.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return z>0?1-p:p};
+const a2seed=(seed,fn)=>{const o=Math.random;let s=seed;Math.random=()=>(s=(s*16807)%2147483647)/2147483647;try{return fn()}finally{Math.random=o}};
+const a2won=(i,k)=>{const o=OPP[k][i];return o==null?false:S[i][k]>S[o][k]||(S[i][k]===S[o][k]&&i<o)};
+const a2rec=(i,w)=>{let n=0;for(let k=0;k<w;k++)if(a2won(i,k))n++;return n};
+const a2pairs=k=>{const seen=new Set,pr=[];OPP[k].forEach((o,i)=>{if(o!=null&&!seen.has(i)){seen.add(i);seen.add(o);pr.push([i,o])}});return pr};
+const a2fut=()=>[M.map(m=>[m.a,m.b])].concat(FUT);
+const a2own=i=>T[i].own||T[i].n;
+function a2odw(){if(ODW&&ODW.k===WK+'|'+S[0].join())return ODW;const out=[];a2seed(4242,()=>{for(let w=1;w<=WK;w++){const n=500,po=T.map(()=>0),PF0=T.map((_,i)=>sum(S[i].slice(0,w),v=>v)),lm=sum(PF0,v=>v)/8/w,est=PF0.map(v=>lm+(v/w-lm)*w/(w+4)),W0=T.map((_,i)=>a2rec(i,w)),fut=[];
+    for(let k=w;k<WK;k++)fut.push(a2pairs(k));a2fut().forEach(p=>fut.push(p));
+    for(let q=0;q<n;q++){const W=W0.slice(),PF=PF0.slice();fut.forEach(pr=>pr.forEach(([a,b])=>{const x=est[a]+nrm()*24,y=est[b]+nrm()*24;PF[a]+=x;PF[b]+=y;x>=y?W[a]++:W[b]++}));
+      const o=T.map((_,i)=>i).sort((x,y)=>W[y]-W[x]||PF[y]-PF[x]);for(let i=0;i<4;i++)po[o[i]]++}
+    out.push(po.map(v=>v/n))}});ODW=out;ODW.k=WK+'|'+S[0].join();return ODW}
+
+/* 1. season replay */
+function a2replay(){return`<section class="glass"><div class="head"><h3>Season replay</h3><div class="rpc"><button class="ib" data-act="rplay" id="rpb" aria-label="Play the season">${rpT?ICN.pause:ICN.play}</button><input type="range" id="rwr" min="1" max="${WK}" value="${rw}" aria-label="Week"><b class="num" id="rwl"></b></div></div>
+  <small>Press play to run the season week by week. The table, the terrain and the climb below all move together. Playoff odds are re-simulated from each week's standings.</small>
+  <div class="rp"><div class="rpt" id="rpt" style="height:${8*44}px"><i class="cut"></i>${T.map((t,i)=>`<div class="rpr${i===ME?' me':''}" id="rr${i}"><span class="num rk" id="rk${i}"></span>${crest(i,22)}<b>${t.n}</b><span class="num" id="rc${i}"></span><span class="num mute pf" id="rf${i}"></span><span class="rpo"><i id="ro${i}" style="background:${t.c}"></i></span><span class="num" id="rn${i}"></span></div>`).join('')}</div>
+  <div class="rpg" id="rpg"></div></div></section>`}
+function a2paint(){const g=id=>document.getElementById(id);if(!g('rpt')){if(rpT){clearInterval(rpT);rpT=null}return}const od=a2odw(),o=RK[rw-1],prev=rw>1?RK[rw-2]:o;g('rwl').textContent='Week '+rw;g('rwr').value=rw;
+  T.forEach((t,i)=>{const r=o.indexOf(i),w=a2rec(i,rw),mv=prev.indexOf(i)-r,row=g('rr'+i);row.style.transform=`translateY(${r*44}px)`;row.classList.toggle('in4',r<4);
+    g('rk'+i).innerHTML=(r+1)+(mv?`<em class="${mv>0?'up':'down'}">${mv>0?'▲':'▼'}${Math.abs(mv)}</em>`:'');g('rc'+i).textContent=w+'-'+(rw-w);g('rf'+i).textContent=f1(sum(S[i].slice(0,rw),v=>v));g('ro'+i).style.width=od[rw-1][i]*100+'%';g('rn'+i).textContent=(od[rw-1][i]*100).toFixed(0)+'%'});
+  g('rpg').innerHTML=`<span class="eyebrow">Week ${rw} results</span>`+a2pairs(rw-1).map(([a,b])=>{const x=S[a][rw-1],y=S[b][rw-1],wn=x>=y?a:b,ls=x>=y?b:a;return`<div class="rg"><span class="tm">${crest(wn,18)}<b>${T[wn].n}</b></span><span class="num">${f1(Math.max(x,y))}</span><span class="tm mute">${crest(ls,18)}<span>${T[ls].n}</span></span><span class="num mute">${f1(Math.min(x,y))}</span></div>`}).join('')+`<span class="eyebrow" style="margin-top:6px">Odds bar = chance to make the top four</span>`;
+  const bc=g('bcur');if(bc&&WK>1){const X=46+(rw-1)*(760-104)/(WK-1);bc.setAttribute('x1',X);bc.setAttribute('x2',X)}}
+
+/* 2. luck index and schedule swap */
+function a2luck(){const ap=T.map((_,i)=>{let w=0,n=0;for(let k=0;k<WK;k++)T.forEach((_,j)=>{if(j!==i){n++;if(S[i][k]>S[j][k])w++}});return{w,n}}),
+  rows=T.map((t,i)=>({i,ap:ap[i],ex:ap[i].w/ap[i].n*WK,lk:t.w-ap[i].w/ap[i].n*WK})).sort((a,b)=>b.lk-a.lk),mx=Math.max(...rows.map(r=>Math.abs(r.lk)),1);
+  const sw=T.map((_,i)=>T.map((_,j)=>{let w=0;for(let k=0;k<WK;k++){const o=OPP[k][j],os=o===i?S[j][k]:S[o][k];if(S[i][k]>os||(i===j&&a2won(i,k)&&S[i][k]===os))w++}return i===j?T[i].w:w}));
+  let rob={d:-9},ride={d:-9};sw.forEach((r,i)=>r.forEach((v,j)=>{if(i===j)return;if(v-T[i].w>rob.d)rob={d:v-T[i].w,i,j,v};if(T[i].w-v>ride.d)ride={d:T[i].w-v,i,j,v}}));
+  return`<section class="glass"><div class="head"><h3>Luck index</h3><small>All-play record is what each team would have if it played all seven others every week. Luck is real wins minus the wins that record deserves.</small></div>
+  <div class="scroll" style="margin-top:10px"><table class="lkt" style="min-width:540px"><thead><tr><th>Team</th><th>Record</th><th>All-play</th><th>Deserved</th><th style="text-align:center">Unlucky · Lucky</th><th style="text-align:right">Luck</th></tr></thead><tbody>
+  ${rows.map(r=>`<tr class="${r.i===ME?'me':''}"><td><span class="dealrow">${crest(r.i,20)}<b>${T[r.i].n}</b></span></td><td class="num">${T[r.i].rec}</td><td class="num">${r.ap.w}-${r.ap.n-r.ap.w}</td><td class="num">${r.ex.toFixed(1)} wins</td><td><span class="dv"><i class="${r.lk>=0?'pos':'neg'}" style="width:${Math.abs(r.lk)/mx*50}%"></i></span></td><td class="num ${cls(r.lk)}" style="text-align:right">${(r.lk>=0?'+':'')+r.lk.toFixed(1)}</td></tr>`).join('')}</tbody></table></div></section>
+  <section class="glass"><div class="head"><h3>Schedule swap</h3><small>Read across a row: that team's record if it had played each other team's schedule. The outlined cell is the real record.</small></div>
+  <p class="callout"><b>${a2own(rob.i)}</b> would be <b>${rob.v}-${WK-rob.v}</b> with ${a2own(rob.j)}'s schedule, ${rob.d} win${rob.d===1?'':'s'} better than the real ${T[rob.i].rec}. <b>${a2own(ride.i)}</b> got the kindest draw: with ${a2own(ride.j)}'s schedule the record drops to <b>${ride.v}-${WK-ride.v}</b>.</p>
+  <div class="scroll"><table class="mx" style="min-width:560px"><thead><tr><th></th>${T.map((t,j)=>`<th title="${t.n}">${t.ab}<small>sched</small></th>`).join('')}</tr></thead><tbody>
+  ${T.map((t,i)=>`<tr><th><span class="dealrow">${crest(i,18)}<span>${t.ab}</span></span></th>${sw[i].map((v,j)=>{const d=v-t.w,a=Math.min(.62,Math.abs(d)*.14);return`<td class="num${i===j?' self':''}" style="background:${d>0?`rgba(74,222,155,${a})`:d<0?`rgba(255,93,115,${a})`:'transparent'}" title="${t.n} with ${T[j].n}'s schedule">${v}-${WK-v}</td>`}).join('')}</tr>`).join('')}</tbody></table></div></section>`}
+
+/* 3. grudge board */
+function a2grudge(){const gm=[];for(let k=0;k<WK;k++)a2pairs(k).forEach(([a,b])=>gm.push({w:k+1,a,b,x:S[a][k],y:S[b][k],m:Math.abs(S[a][k]-S[b][k])}));
+  const h=T.map(()=>T.map(()=>({w:0,l:0,m:0})));gm.forEach(g=>{const aw=g.x>=g.y;h[g.a][g.b][aw?'w':'l']++;h[g.b][g.a][aw?'l':'w']++;h[g.a][g.b].m+=g.x-g.y;h[g.b][g.a].m+=g.y-g.x});
+  const line=g=>{const wn=g.x>=g.y?g.a:g.b,ls=g.x>=g.y?g.b:g.a;return`<div class="rg"><span class="tm">${crest(wn,18)}<b>${a2own(wn)}</b></span><span class="num">${f1(Math.max(g.x,g.y))}</span><span class="tm mute">${crest(ls,18)}<span>${a2own(ls)}</span></span><span class="num mute">${f1(Math.min(g.x,g.y))}</span><span class="num gold">W${g.w} · ${f1(g.m)}</span></div>`};
+  return`<section class="glass"><div class="head"><h3>Grudge board</h3><small>Head-to-head record this season, row against column. The small number is the total points margin.</small></div>
+  <div class="scroll" style="margin-top:10px"><table class="mx" style="min-width:560px"><thead><tr><th></th>${T.map(t=>`<th title="${t.n}">${t.ab}</th>`).join('')}</tr></thead><tbody>
+  ${T.map((t,i)=>`<tr><th><span class="dealrow">${crest(i,18)}<span>${t.ab}</span></span></th>${h[i].map((c,j)=>i===j?'<td class="self"></td>':!(c.w+c.l)?'<td class="mute">–</td>':`<td class="num" style="background:${c.w>c.l?'rgba(74,222,155,.22)':c.w<c.l?'rgba(255,93,115,.22)':'rgba(255,255,255,.06)'}" title="${t.n} against ${T[j].n}">${c.w}-${c.l}<small>${(c.m>=0?'+':'')+c.m.toFixed(0)}</small></td>`).join('')}</tr>`).join('')}</tbody></table></div>
+  <div class="cols even" style="margin-top:16px"><div class="rpg"><span class="eyebrow">Biggest blowouts</span>${gm.slice().sort((a,b)=>b.m-a.m).slice(0,3).map(line).join('')}</div><div class="rpg"><span class="eyebrow">Closest finishes</span>${gm.slice().sort((a,b)=>a.m-b.m).slice(0,3).map(line).join('')}</div></div></section>`}
+
+/* 8. boom or bust */
+function a2boom(){const st=T.map((t,i)=>{const a=S[i],mu=sum(a,v=>v)/a.length,sd=Math.sqrt(sum(a,v=>(v-mu)**2)/a.length);return{i,mu,sd,lo:Math.min(...a),hi:Math.max(...a)}}).sort((a,b)=>a.sd-b.sd),
+  lo=Math.floor(Math.min(...st.map(s=>s.lo))/10)*10-5,hi=Math.ceil(Math.max(...st.map(s=>s.hi))/10)*10+5,X=v=>((v-lo)/(hi-lo)*100).toFixed(2);
+  return`<section class="glass"><div class="head"><h3>Boom or bust</h3><small>Every weekly score as a dot. The bright tick is the average, the band is the usual range. Steadiest team first.</small></div>
+  <div class="bbw">${st.map((s,k)=>`<div class="bbr${s.i===ME?' me':''}"><span class="dealrow">${crest(s.i,20)}<b>${T[s.i].n}</b></span><span class="bb"><i class="rng" style="left:${X(s.mu-s.sd)}%;width:${(2*s.sd/(hi-lo)*100).toFixed(2)}%;background:${T[s.i].c}"></i>${S[s.i].map((v,w)=>`<i class="dot" style="left:${X(v)}%;background:${T[s.i].c}" title="Week ${w+1} · ${f1(v)}"></i>`).join('')}<i class="mu" style="left:${X(s.mu)}%"></i></span><span class="num tg">${k<3?'<b class="up">Steady</b>':k>4?'<b class="down">Coin flip</b>':'<b class="gold">Swingy</b>'}<small>avg ${f1(s.mu)} · ±${s.sd.toFixed(0)}</small></span></div>`).join('')}
+  <div class="bbr ax"><span></span><span class="bb"><em style="left:0">${lo}</em><em style="left:50%">${(lo+hi)/2}</em><em style="left:100%">${hi}</em></span><span></span></div></div></section>`}
+
+/* 6. road to the title */
+function a2now(){const k=pk.join()+'|'+WK;if(!NOWSIM||NOWSIM.k!==k||Date.now()-NOWAT>20000){NOWSIM=simulate(3000,blank());NOWSIM.k=k;NOWAT=Date.now()}return NOWSIM}
+function a2road(){const N=a2now(),o=stand(),avg=T.map(t=>t.pf/WK),p1=(a,b)=>a2phi((avg[a]-avg[b])/25.5),p2=(a,b)=>a2phi(2*(avg[a]-avg[b])/35.4),pct=v=>(v*100).toFixed(0)+'%',
+  row=(ti,seed,p)=>`<div class="br${p>=.5?' fav':''}"><span class="sd">${seed}</span>${crest(ti,20)}<b>${T[ti].n}</b><span class="num">${pct(p)}</span></div>`,
+  semi=(a,b,sa,sb)=>{const p=p1(a,b);return`<div class="gm"><span class="eyebrow">Semifinal · Week 15</span>${row(a,sa,p)}${row(b,sb,1-p)}</div>`},
+  f1t=p1(o[0],o[3])>=.5?o[0]:o[3],f2t=p1(o[1],o[2])>=.5?o[1]:o[2],pf=p2(f1t,f2t),ch=T.map((_,i)=>i).sort((a,b)=>N.ti[b]-N.ti[a])[0],ord=T.map((_,i)=>i).sort((a,b)=>N.ti[b]-N.ti[a]||N.po[b]-N.po[a]),
+  fn=(v,c)=>`<span class="fn"><i style="width:${v/N.n*100}%;background:${c}"></i><em class="num">${pct(v/N.n)}</em></span>`;
+  return`<section class="glass"><div class="head"><h3>Road to the title</h3><small>The bracket if today's standings hold, with each game's win chance from season scoring. The table below it comes from 3,000 simulated finishes and follows this week's live odds.</small></div>
+  <div class="brk"><div class="bk">${semi(o[0],o[3],1,4)}${semi(o[1],o[2],2,3)}</div><div class="bk"><div class="gm"><span class="eyebrow">Final · Weeks 16 and 17</span>${row(f1t,o.indexOf(f1t)+1,pf)}${row(f2t,o.indexOf(f2t)+1,1-pf)}</div></div>
+  <div class="bk"><div class="gm champ"><span class="eyebrow">Most likely champion</span><div class="dealrow">${crest(ch,34)}<div><b>${T[ch].n}</b><small>${pct(N.ti[ch]/N.n)} to win the $250</small></div></div></div></div></div>
+  <div class="fnl"><div class="fnr eyebrow"><span>Team</span><span>Playoffs</span><span>Final</span><span>Title</span></div>${ord.map(i=>`<div class="fnr${i===ME?' me':''}"><span class="dealrow">${crest(i,18)}<b>${T[i].n}</b></span>${fn(N.po[i],T[i].c)}${fn(N.fi[i],T[i].c)}${fn(N.ti[i],T[i].c)}</div>`).join('')}</div></section>`}
+
+/* 5. trade shockwave */
+const a2pool=ti=>T[ti].lineup.filter(x=>x!=null).concat(T[ti].bench);
+function a2best(ids){const pool=ids.slice().sort((a,b)=>P[b].proj-P[a].proj);let s=0;[0,1,2,3,4,5,6,10,7,8,9].forEach(k=>{const q=pool.findIndex(id=>ELIG[SLOTS[k]].includes(P[id].pos));if(q>=0)s+=P[pool.splice(q,1)[0]].proj});return s}
+function a2shock(o){const key=[o.from,o.to,o.give.join(),o.get.join(),pk.join(),WK].join('|');if(shkC[key])return shkC[key];const adj=T.map(()=>0),pf=a2pool(o.from),pt=a2pool(o.to);
+  adj[o.from]=a2best(pf.filter(x=>!o.give.includes(x)).concat(o.get))-a2best(pf);adj[o.to]=a2best(pt.filter(x=>!o.get.includes(x)).concat(o.give))-a2best(pt);
+  return shkC[key]={adj,b:a2seed(777,()=>simulate(5000,blank())),a:a2seed(777,()=>simulate(5000,blank(),adj))}}
+function a2wave(){const list=offers.filter(o=>o.status==='Pending').map(o=>({...o,lab:a2own(o.from)+' ↔ '+a2own(o.to)}));if(tr.give.length||tr.get.length)list.unshift({from:ME,to:tr.p,give:tr.give,get:tr.get,lab:'Your draft with '+a2own(tr.p)});
+  const head=`<div class="head"><h3>Trade shockwave</h3><small>Pick a trade and see what it does to the whole league's playoff odds. Each side's best lineup is rebuilt with the new players, then 5,000 seasons are run with and without the deal on the same dice.</small></div>`;
+  if(!list.length)return`<section class="glass">${head}<p class="note" style="margin-top:12px">No open trades right now. Build one on the <a href="#trades" style="color:var(--ice)">Trades</a> screen and it shows up here before you send it.</p></section>`;
+  if(shk>=list.length)shk=0;const o=list[shk],r=a2shock(o),nm=ids=>ids.map(id=>P[id].name).join(', ')||'nothing',po=(acc,i)=>acc.po[i]/acc.n*100,ti=(acc,i)=>acc.ti[i]/acc.n*100,sg=v=>(v>=0?'+':'')+v.toFixed(Math.abs(v)<10?1:0),
+  side=i=>`<div class="shs" style="--c:${T[i].c}"><span class="ring">${crest(i,40)}</span><b>${T[i].n}</b><small>gets ${nm(i===o.from?o.get:o.give)}</small><div class="shn"><span><em class="num ${cls(r.adj[i])}">${sg(r.adj[i])}</em><small>lineup points a week</small></span><span><em class="num ${cls(po(r.a,i)-po(r.b,i))}">${po(r.b,i).toFixed(0)}% → ${po(r.a,i).toFixed(0)}%</em><small>playoff odds</small></span><span><em class="num ${cls(ti(r.a,i)-ti(r.b,i))}">${ti(r.b,i).toFixed(0)}% → ${ti(r.a,i).toFixed(0)}%</em><small>title odds</small></span></div></div>`;
+  return`<section class="glass">${head}<div class="chips" style="margin-top:12px">${list.map((x,k)=>`<button class="sm ${k===shk?'on':''}" data-act="shk" data-id="${k}">${x.lab}</button>`).join('')}</div>
+  <div class="shw">${side(o.from)}${side(o.to)}</div>
+  <div class="rip"><div class="ripr eyebrow"><span>Everyone's playoff odds</span><span>0% to 100% · ring is before, dot is after</span><span>Change</span></div>${T.map((_,i)=>i).sort((a,b)=>po(r.a,b)-po(r.a,a)).map(i=>{const b=po(r.b,i),a=po(r.a,i),d=a-b;return`<div class="ripr${i===o.from||i===o.to?' hot':''}"><span class="dealrow">${crest(i,18)}<b>${T[i].n}</b></span><span class="trk"><i class="ln" style="left:${Math.min(a,b)}%;width:${Math.abs(d)}%;background:${d>=0?'var(--up)':'var(--down)'}"></i><i class="b4" style="left:${b}%"></i><i class="af" style="left:${a}%;background:${T[i].c}"></i></span><span class="num ${Math.abs(d)<.5?'mute':cls(d)}">${Math.abs(d)<.5?'–':sg(d)}</span></div>`}).join('')}</div></section>`}
+
+/* 3b. cap galaxy */
+function a2galaxy(){const nar=innerWidth<720,cols=nar?2:4,rowsN=8/cols,cw=250,chh=290,W=cols*cw,H=rowsN*chh,YC=['','#ff5d73','#ffc24b','#22e3ff','#4ade9b','#4ade9b','#4ade9b'];let big=null,deadAll=0;
+  const cl=T.map((t,ti)=>{const cx=(ti%cols)*cw+cw/2,cy=Math.floor(ti/cols)*chh+122,ps=roster(ti).slice().sort((a,b)=>b.sal-a.sal);let A=0,out='';
+    ps.forEach((p,k)=>{const rad=3.2+Math.sqrt(Math.max(p.sal,.3))*2.25,r=k?Math.sqrt(A/Math.PI)+rad*.5:0,an=k*2.39996+ti,x=cx+Math.cos(an)*r,y=cy+Math.sin(an)*r;A+=(rad*1.95)**2;if(!big||p.sal>big.sal)big=p;
+      out+=`<circle class="st${k%5===2?' tw':''}" data-p="${p.id}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rad.toFixed(1)}" ${p.tx?`fill="none" stroke="${YC[p.yrs]||'#9aa0bd'}" stroke-width="1.4" stroke-dasharray="2 2"`:`fill="${YC[p.yrs]||'#9aa0bd'}"`}${p.sal>=20?' filter="url(#gglow)"':''}><title>${p.name} · ${$(p.sal)} · ${p.yrs} yr${p.yrs===1?'':'s'}${p.tx?' · taxi, off the cap':''}</title></circle>`});
+    const dd=t.dead;dd.forEach((d,k)=>{deadAll+=d[1];const an=-1.2+k*(Math.PI*2/Math.max(dd.length,7)),x=cx+Math.cos(an)*104,y=cy+Math.sin(an)*104,s=2.4+Math.sqrt(d[1])*1.1;out+=`<g class="dm" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><path d="M${-s} ${-s}L${s} ${s}M${-s} ${s}L${s} ${-s}" stroke="#b9a9cf" stroke-width="1.6" stroke-linecap="round"/><circle r="${s+3}" fill="transparent"><title>Dead money · ${d[0]} · ${$(d[1])}</title></circle></g>`});
+    return`<circle cx="${cx}" cy="${cy}" r="104" fill="none" stroke="${t.c}" stroke-opacity=".28" stroke-dasharray="1 6"/><circle cx="${cx}" cy="${cy}" r="86" fill="${t.c}" fill-opacity=".05"/>${out}<text x="${cx}" y="${cy+140}" text-anchor="middle" font-size="${nar?15.5:12.5}" font-weight="700" font-family="Hanken Grotesk,sans-serif" fill="#fff">${t.n.length>(nar?20:24)?t.n.slice(0,nar?19:23)+'…':t.n}</text><text x="${cx}" y="${cy+157}" text-anchor="middle" font-size="${nar?13:10.5}" font-family="Geist Mono,monospace" fill="${t.c}">${$(payroll(ti))}${nar?"":" payroll"} · ${$(room(ti))} room</text>`}).join('');
+  return`<section class="glass"><div class="head"><h3>Cap galaxy</h3><small>Every contract in the league is a star. Size is salary, colour is years left, and the grey crosses on each team's outer ring are dead money. Tap a star for the player card.</small></div>
+  <div class="lgd"><span><i style="background:#ff5d73"></i>Expires this season</span><span><i style="background:#ffc24b"></i>2 years</span><span><i style="background:#22e3ff"></i>3 years</span><span><i style="background:#4ade9b"></i>4 or more</span><span><i class="hol"></i>Taxi, off the cap</span><span><b style="color:#b9a9cf">✕</b> Dead money</span></div>
+  <svg class="gal" viewBox="0 0 ${W} ${H}" role="img" aria-label="Cap galaxy: every contract as a star, grouped by team"><defs><filter id="gglow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>${cl}</svg>
+  <p class="callout">The brightest star is <b>${big.name}</b> at ${$(big.sal)}, on ${T[big.team].n}. The league is carrying <b>${$(deadAll)}</b> of dead money in total.</p></section>`}
+
+/* 4. contender windows */
+function a2windows(){const Y0=2026,ys=[0,1,2,3,4],rows=T.map((t,i)=>{const ps=roster(i).filter(p=>!p.tx),v0=sum(ps,p=>p.val)||1,yr=ys.map(k=>({sal:sum(ps.filter(p=>p.yrs>k),p=>p.sal),val:sum(ps.filter(p=>p.yrs>k),p=>p.val)/v0,n:ps.filter(p=>p.yrs>k).length})),cl=ys.find(k=>k>0&&yr[k].val<.5);
+    return{i,yr,v0,tag:cl===1?['All in on '+Y0,'down']:!cl||cl>=3?['Built to last','up']:['Window through '+(Y0+cl-1),'gold']}}).sort((a,b)=>b.yr[1].val-a.yr[1].val);
+  return`<section class="glass"><div class="head"><h3>Contender windows</h3><small>How much of each roster's value is still under contract in each season, with the salary already committed. Tall bars that stay tall mean a long window. A drop is a cliff.</small></div>
+  <div class="scroll" style="margin-top:10px"><div class="cwn" style="min-width:600px"><div class="cwr eyebrow"><span>Team</span>${ys.map(k=>`<span>${Y0+k}</span>`).join('')}<span>Read</span></div>
+  ${rows.map(r=>`<div class="cwr${r.i===ME?' me':''}"><span class="dealrow">${crest(r.i,20)}<b>${T[r.i].n}</b></span>${r.yr.map(y=>`<span class="cwb" title="${y.n} players under contract"><i style="height:${Math.max(3,y.val*100)}%;background:${T[r.i].c};opacity:${.35+y.val*.65}"></i><em class="num">${y.sal?$(Math.round(y.sal)):'–'}</em></span>`).join('')}<span class="${r.tag[1]}" style="font-weight:700;font-size:12.5px">${r.tag[0]}<small style="display:block;font-weight:500">${(r.yr[1].val*100).toFixed(0)}% of value back in ${Y0+1}</small></span></div>`).join('')}</div></div>
+  <small style="display:block;margin-top:8px">Contract years are from the league sheet and count this season as year one. Taxi players are left out.</small></section>`}
+
+views.arena=function(){if(!rw||rw>WK)rw=WK;const tabs=[['season','Season'],['luck','Luck and grudges'],['odds','Title race'],['cap','Cap universe']],chips=`<div class="chips">${stand().map(i=>`<button class="sm ${focus===i?'on':''}" data-act="focus" data-id="${i}"><span style="color:${focus===i?'inherit':T[i].c}">●</span> ${T[i].n} ${T[i].rec}</button>`).join('')}</div>`;
+  let body='';
+  if(atab==='season')body=a2replay()+`<section class="glass"><div class="head"><h3>The terrain</h3><small>Each ridge is a team's real season, leader at the front. Height is points scored, smoothed over three weeks. Drag to turn it, hover a ridge for the week.</small></div><canvas id="terr" class="cv" style="height:400px"></canvas></section>
+  <section class="glass"><div class="head"><h3>The climb</h3><small>Standings rank after every week. Hover a line to isolate it. The gold line is the playoff cut.</small></div><div class="scroll" style="margin-top:10px"><div style="min-width:560px">${bump().replace('display:block">','display:block"><line id="bcur" y1="12" y2="250" stroke="#fff" stroke-opacity=".55" stroke-dasharray="2 5"/>')}</div></div></section>`;
+  else if(atab==='luck')body=a2luck()+a2grudge()+a2boom();
+  else if(atab==='odds')body=`<div class="cols even"><section class="glass"><div class="head"><h3>The orrery</h3></div><small>Closer to the trophy means better playoff odds. Bigger means a more valuable roster. Inside the gold ring is the playoff field. Click a team to follow it.</small><canvas id="orr" class="cv" style="height:440px;cursor:default"></canvas></section><section class="glass" id="lab"></section></div>`+a2road()+a2wave();
+  else{const ps=(ti,k)=>sum(starters(ti).filter(p=>p.pos===k),p=>p.price),mx={CAP:Math.max(...T.map((_,i)=>room(i)))};['QB','RB','WR','TE'].forEach(k=>mx[k]=Math.max(...T.map((_,i)=>ps(i,k))));
+    body=a2galaxy()+a2windows()+`<section class="glass"><div class="head"><h3>Team DNA</h3><small>Where each roster's value sits: by position, cap room left and contract length.</small></div><div class="dna" style="margin-top:10px">${stand().map(i=>`<div class="${i===ME?'me':''}"><div class="dealrow">${crest(i,20)}<b>${T[i].n}</b></div>${radar(i,mx)}</div>`).join('')}</div></section>`}
+  V.innerHTML=`<div class="gap"><span class="eyebrow">Drag it, hover it, click it</span><h2>The arena</h2><div class="atabs" role="tablist">${tabs.map(([k,l])=>`<button role="tab" aria-selected="${atab===k}" class="${atab===k?'on':''}" data-act="atab" data-v="${k}">${l}</button>`).join('')}</div>${atab==='season'||atab==='odds'?chips:''}</div>${body}
+  <p class="note">${SRCNOTE()}</p>`;if(atab==='odds')renderLab();if(atab==='season')a2paint()};
+var SRCNOTE=()=>'Standings and weekly scores are from Sleeper through Week '+WK+'. Contracts are from the league sheet. Player values and projections for teams other than yours are estimates.';
+Object.assign(EX,{atab(el){atab=el.dataset.v;if(rpT){clearInterval(rpT);rpT=null}views.arena()},shk(el,id){shk=id;views.arena()},
+  rplay(el){if(rpT){clearInterval(rpT);rpT=null;el.innerHTML=ICN.play;return}if(rw>=WK)rw=1;else rw++;a2paint();el.innerHTML=ICN.pause;rpT=setInterval(()=>{if(rw>=WK){clearInterval(rpT);rpT=null;const b=document.getElementById('rpb');if(b)b.innerHTML=ICN.play;return}rw++;a2paint()},still?1700:1150)}});
+document.addEventListener('input',e=>{if(e.target.id==='rwr'){rw=+e.target.value;a2paint()}});
 
 /* ---------- boot ---------- */
 window.addEventListener('hashchange',go);
