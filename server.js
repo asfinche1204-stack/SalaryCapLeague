@@ -216,10 +216,11 @@ app.post('/api/admin/contracts', wrap(async (req, res) => { // sign a player
   const c = await pool.connect();
   try {
     await c.query('begin');
-    const r = await c.query('insert into contracts(player,pos,nfl,owner_id,salary,years,taxi,acquired) values($1,$2,$3,$4,$5,$6,$7,$8) returning id', [String(b.player).trim().slice(0, 60), String(b.pos || '').slice(0, 3).toUpperCase(), String(b.nfl || '').slice(0, 4).toUpperCase(), owner, salary, years, !!b.taxi, String(b.acquired || 'Signed').slice(0, 60)]);
+    const rook = b.acquired === 'Rookie';
+    const r = await c.query('insert into contracts(player,pos,nfl,owner_id,salary,years,taxi,acquired,kind,start_season) values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) returning id', [String(b.player).trim().slice(0, 60), String(b.pos || '').slice(0, 3).toUpperCase(), String(b.nfl || '').slice(0, 4).toUpperCase(), owner, salary, years, !!b.taxi, String(b.acquired || 'Signed').slice(0, 60), rook ? 'rookie' : 'fa', rook ? S.season - (3 - years) : S.season]);
     if (await capRoom(c, owner) < -0.005) throw fail(400, 'That signing would put the team over the cap');
     const o = (await c.query('select name from owners where id=$1', [owner])).rows[0];
-    await log(c, me.id, 'signing', `${o.name} signed ${String(b.player).trim()} for ${money(salary)} over ${years} year${years === 1 ? '' : 's'}${b.taxi ? ' (taxi)' : ''}`, { contract: r.rows[0].id });
+    await log(c, me.id, 'signing', `${o.name} signed ${String(b.player).trim()} for ${money(salary)} over ${years} year${years === 1 ? '' : 's'}${rook ? ' (rookie deal)' : ''}${b.taxi ? ' (taxi)' : ''}`, { contract: r.rows[0].id });
     await c.query('commit'); res.json({ id: r.rows[0].id });
   } catch (e) { await c.query('rollback'); throw e; } finally { c.release(); }
 }));
