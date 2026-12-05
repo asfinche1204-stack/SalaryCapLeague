@@ -25,3 +25,16 @@ On first start the server creates its tables and imports `seed.json` (220 contra
 
 - `app.html`, `index.html`, `og.jpg`, icons, `manifest.webmanifest`, `sw.js`: the site
 - `server.js`, `package.json`, `seed.json`: the league server
+
+## Running the league without Sleeper
+
+`league.js` is the standalone league engine. It needs the league server above (web service + Postgres). NFL data (players, schedule, stats, projections) still comes from the public Sleeper feeds, which do not need a Sleeper league.
+
+Everything is under Office → Season controls, signed in as the commissioner:
+
+1. **Copy this season from Sleeper** brings over the schedule, final scores, this week's lineups and the scoring rules, and links each contract to its player.
+2. **Switch the league to Cap Room** makes the app read lineups, scores and standings from the league server. It can be switched back.
+3. In season: owners set lineups on My team (kickoff locks are enforced by the server), place blind waiver bids, cut players and send trade offers with draft picks. Waivers run at 11 AM Eastern every day except Tuesday.
+4. Offseason: **Roll over** on July 1, then tags, extensions, the rookie draft and the free agent auction run from the Office.
+
+League rules that are settings rather than code: rookie wage scale, smallest waiver bid, roster size, pickup limit and the auction bid clock.

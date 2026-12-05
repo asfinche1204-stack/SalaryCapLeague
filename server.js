@@ -9,6 +9,7 @@ const PORT = process.env.PORT || 3000;
 const SECRET = process.env.SESSION_SECRET || '';
 const ADMIN_KEY = process.env.ADMIN_KEY || '';
 const CAP = 255.4;
+const S = { season: 2026 }; // the league season, kept current by league.js
 const seed = require('./seed.json');
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
@@ -98,12 +99,12 @@ const pubMe = me => me && { id: me.id, name: me.name, team: me.team, commish: me
 async function capRoom(c, ownerId) {
   const r = await c.query(`select o.cap_adjust::float adj,
     coalesce((select sum(salary) from contracts where owner_id=o.id and status='active' and not taxi),0)::float sal,
-    coalesce((select sum(amount) from dead_money where owner_id=o.id and season=2026),0)::float dead from owners o where o.id=$1`, [ownerId]);
+    coalesce((select sum(amount) from dead_money where owner_id=o.id and season=$2),0)::float dead from owners o where o.id=$1`, [ownerId, S.season]);
   const x = r.rows[0]; return +(CAP - x.sal - x.dead - x.adj).toFixed(2);
 }
 
 /* ---------- sign in ---------- */
-app.get('/api/health', (req, res) => res.json({ ok: true, league: 'Premier GM League' }));
+app.get('/api/health', (req, res) => res.json({ ok: true, league: 'Premier GM League', standalone: L.isStandalone(), season: L.season() }));
 app.get('/api/me', (req, res) => res.json({ me: pubMe(req.me) }));
 app.get('/l/:token', wrap(async (req, res) => { // personal link
   if (limited(req)) throw fail(429, 'Too many tries. Wait ten minutes.');
@@ -142,7 +143,7 @@ app.put('/api/me/profile', wrap(async (req, res) => { // shared shield, motto an
 
 /* ---------- league data ---------- */
 app.get('/api/league', wrap(async (req, res) => {
-  const [o, c, d] = await Promise.all([q('select id,name,team,roster_id,profile,cap_adjust::float from owners order by id'), q("select id,player,pos,nfl,owner_id,salary::float,years,taxi,acquired from contracts where status='active' order by owner_id,salary desc"), q('select id,owner_id,player,amount::float,season from dead_money order by id')]);
+  const [o, c, d] = await Promise.all([q('select id,name,team,roster_id,profile,cap_adjust::float from owners order by id'), q("select id,player,pos,nfl,owner_id,salary::float,years,taxi,acquired,sid,kind,start_season,next_salary::float from contracts where status='active' order by owner_id,salary desc"), q('select id,owner_id,player,amount::float,season from dead_money where season=$1 order by id', [S.season])]);
   res.json({ cap: CAP, owners: o.rows, contracts: c.rows, dead: d.rows });
 }));
 app.get('/api/transactions', wrap(async (req, res) => {
@@ -154,12 +155,14 @@ app.get('/api/transactions', wrap(async (req, res) => {
 /* ---------- trades ---------- */
 app.get('/api/trades', wrap(async (req, res) => { const r = await q("select * from trades order by id desc limit 60"); res.json({ trades: r.rows.map(t => ({ ...t, cash: +t.cash })) }); }));
 app.post('/api/trades', wrap(async (req, res) => {
-  const me = needMe(req), to = +req.body.to, give = (req.body.give || []).map(Number), get = (req.body.get || []).map(Number), cash = +req.body.cash || 0;
+  const me = needMe(req), to = +req.body.to, give = (req.body.give || []).map(Number), get = (req.body.get || []).map(Number), cash = +req.body.cash || 0, gp = (req.body.givePicks || []).map(Number), tp = (req.body.getPicks || []).map(Number);
   if (!Number.isInteger(to) || to === me.id) throw fail(400, 'Pick another team to trade with');
-  if (!give.length && !get.length) throw fail(400, 'Add at least one player');
+  if (!give.length && !get.length && !gp.length && !tp.length) throw fail(400, 'Add at least one player or pick');
+  const pk = await q('select id,owner_id from picks where id=any($1) and used is null', [gp.concat(tp)]);
+  if (pk.rows.length !== gp.length + tp.length || gp.some(id => pk.rows.find(r => r.id === id).owner_id !== me.id) || tp.some(id => pk.rows.find(r => r.id === id).owner_id !== to)) throw fail(400, 'Those draft picks are not all with the right teams');
   const own = await q("select id,owner_id from contracts where id=any($1) and status='active'", [give.concat(get)]);
   if (own.rows.length !== give.length + get.length || give.some(id => own.rows.find(r => r.id === id).owner_id !== me.id) || get.some(id => own.rows.find(r => r.id === id).owner_id !== to)) throw fail(400, 'Those players are not all on the right rosters any more');
-  const r = await q('insert into trades(from_id,to_id,give,get,cash,note) values($1,$2,$3,$4,$5,$6) returning id', [me.id, to, give, get, cash, String(req.body.note || '').slice(0, 200)]);
+  const r = await q('insert into trades(from_id,to_id,give,get,cash,note,give_picks,get_picks) values($1,$2,$3,$4,$5,$6,$7,$8) returning id', [me.id, to, give, get, cash, String(req.body.note || '').slice(0, 200), gp, tp]);
   await log(pool, me.id, 'trade-offer', `${me.name} sent a trade offer`, { trade: r.rows[0].id });
   res.json({ id: r.rows[0].id });
 }));
@@ -175,6 +178,10 @@ app.post('/api/trades/:id/:act', wrap(async (req, res) => {
       if (t.to_id !== me.id && !me.is_commish) throw fail(403, 'Only the team receiving the offer can accept it');
       const rows = (await c.query("select id,player,owner_id,salary::float,taxi from contracts where id=any($1) and status='active' for update", [t.give.concat(t.get)])).rows;
       if (rows.length !== t.give.length + t.get.length || t.give.some(id => rows.find(r => r.id === id).owner_id !== t.from_id) || t.get.some(id => rows.find(r => r.id === id).owner_id !== t.to_id)) throw fail(400, 'A player in this offer has moved since it was sent');
+      if (ctx.tradeGuard) await ctx.tradeGuard(c, t);
+      const pks = (await c.query('select id,season,round,orig,owner_id from picks where id=any($1) and used is null for update', [t.give_picks.concat(t.get_picks)])).rows;
+      if (pks.length !== t.give_picks.length + t.get_picks.length || t.give_picks.some(id => pks.find(r => r.id === id).owner_id !== t.from_id) || t.get_picks.some(id => pks.find(r => r.id === id).owner_id !== t.to_id)) throw fail(400, 'A draft pick in this offer has moved since it was sent');
+      await c.query('update picks set owner_id=$1 where id=any($2)', [t.to_id, t.give_picks]); await c.query('update picks set owner_id=$1 where id=any($2)', [t.from_id, t.get_picks]);
       await c.query('update contracts set owner_id=$1,updated_at=now() where id=any($2)', [t.to_id, t.give]);
       await c.query('update contracts set owner_id=$1,updated_at=now() where id=any($2)', [t.from_id, t.get]);
       const cash = +t.cash || 0; // cap money sent by the offering team
@@ -182,9 +189,9 @@ app.post('/api/trades/:id/:act', wrap(async (req, res) => {
       const [ra, rb] = [await capRoom(c, t.from_id), await capRoom(c, t.to_id)];
       if (ra < -0.005 || rb < -0.005) throw fail(400, 'This trade would put a team over the cap');
       await c.query("update trades set status='accepted',decided_at=now() where id=$1", [t.id]);
-      const names = ids => rows.filter(r => ids.includes(r.id)).map(r => r.player).join(', ') || 'nothing';
+      const names = (ids, pk2) => rows.filter(r => ids.includes(r.id)).map(r => r.player).concat(pks.filter(r => pk2.includes(r.id)).map(r => `${r.season} round ${r.round} pick`)).join(', ') || 'nothing';
       const on = (await c.query('select id,name from owners where id=any($1)', [[t.from_id, t.to_id]])).rows, nm = id => on.find(o => o.id === id).name;
-      await log(c, me.id, 'trade', `Trade: ${nm(t.to_id)} gets ${names(t.give)}${cash ? ' and ' + money(cash) + ' of cap' : ''}; ${nm(t.from_id)} gets ${names(t.get)}`, { trade: t.id, give: t.give, get: t.get, cash });
+      await log(c, me.id, 'trade', `Trade: ${nm(t.to_id)} gets ${names(t.give, t.give_picks)}${cash ? ' and ' + money(cash) + ' of cap' : ''}; ${nm(t.from_id)} gets ${names(t.get, t.get_picks)}`, { trade: t.id, give: t.give, get: t.get, cash });
     } else throw fail(400, 'Unknown action');
     await c.query('commit'); res.json({ ok: true });
   } catch (e) { await c.query('rollback'); throw e; } finally { c.release(); }
@@ -237,7 +244,7 @@ app.post('/api/admin/cut/:id', wrap(async (req, res) => { // release a player wi
     const x = (await c.query("select c.*,o.name owner from contracts c join owners o on o.id=c.owner_id where c.id=$1 and c.status='active' for update", [+req.params.id])).rows[0]; if (!x) throw fail(404, 'No such contract');
     const amt = x.taxi ? 0 : +(x.salary * pct / 100).toFixed(2);
     await c.query("update contracts set status='cut',updated_at=now() where id=$1", [x.id]);
-    if (amt) await c.query('insert into dead_money(owner_id,player,amount) values($1,$2,$3)', [x.owner_id, x.player, amt]);
+    if (amt) await c.query('insert into dead_money(owner_id,player,amount,season) values($1,$2,$3,$4)', [x.owner_id, x.player, amt, S.season]);
     await log(c, me.id, 'cut', `${x.owner} cut ${x.player}${amt ? ', ' + money(amt) + ' of dead money' : ''}`, { contract: x.id, pct, dead: amt });
     await c.query('commit'); res.json({ ok: true, dead: amt });
   } catch (e) { await c.query('rollback'); throw e; } finally { c.release(); }
@@ -247,10 +254,14 @@ app.post('/api/admin/cut/:id', wrap(async (req, res) => { // release a player wi
 app.get('/api/messages', wrap(async (req, res) => { needMe(req); const r = await q('select m.id,m.at,m.body,m.owner_id,o.name from messages m join owners o on o.id=m.owner_id order by m.id desc limit 80'); res.json({ messages: r.rows.reverse() }); }));
 app.post('/api/messages', wrap(async (req, res) => { const me = needMe(req), body = String(req.body.body || '').trim().slice(0, 500); if (!body) throw fail(400, 'Write something first'); await q('insert into messages(owner_id,body) values($1,$2)', [me.id, body]); res.json({ ok: true }); }));
 
+/* ---------- the standalone league engine ---------- */
+const ctx = { q, pool, wrap, fail, needMe, needCommish, log, money, capRoom, S, CAP };
+const L = require('./league.js')(app, ctx);
+
 /* ---------- the site ---------- */
 app.use('/api', (req, res) => res.status(404).json({ error: 'No such endpoint' }));
-['/server.js', '/seed.json', '/package.json', '/package-lock.json', '/render.yaml', '/README.md'].forEach(f => app.get(f, (req, res) => res.status(404).end()));
+['/server.js', '/league.js', '/seed.json', '/package.json', '/package-lock.json', '/render.yaml', '/README.md'].forEach(f => app.get(f, (req, res) => res.status(404).end()));
 app.use(express.static(path.join(__dirname), { index: 'index.html', extensions: ['html'], dotfiles: 'ignore', setHeaders: (res, p) => { if (/\.(html|js|webmanifest)$/.test(p)) res.setHeader('Cache-Control', 'no-cache'); } }));
 
 if (!SECRET || SECRET.length < 16) { console.error('SESSION_SECRET is missing or too short'); process.exit(1); }
-init().then(() => app.listen(PORT, () => console.log('Cap Room is up on ' + PORT))).catch(e => { console.error('Could not start', e); process.exit(1); });
+init().then(() => L.init()).then(() => app.listen(PORT, () => console.log('Cap Room is up on ' + PORT))).catch(e => { console.error('Could not start', e); process.exit(1); });
