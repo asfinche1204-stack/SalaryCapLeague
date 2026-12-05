@@ -148,7 +148,7 @@ module.exports = function (app, ctx) {
   }
 
   /* ---------- Sleeper-shaped league endpoints, so the app reads this league the same way it reads Sleeper ---------- */
-  app.get('/api/sl', wrap(async (req, res) => { res.json({ league_id: 'cap-room', name: 'Premier GM League', season: String(SET.season), settings: { playoff_week_start: 15 }, scoring_settings: SET.scoring, roster_positions: SLOTS }); }));
+  app.get('/api/sl', wrap(async (req, res) => { res.json({ league_id: 'cap-room', name: 'Premier GM League', season: String(SET.season), settings: { playoff_week_start: 15, reserve_slots: (SET.ir || DEF.ir).slots, taxi_slots: TX().slots }, scoring_settings: SET.scoring, roster_positions: SLOTS }); }));
   app.get('/api/sl/state', wrap(async (req, res) => { const st = await nflState(); res.json(st.raw); }));
   app.get('/api/sl/users', wrap(async (req, res) => { res.json((await owners()).map(o => ({ user_id: 'o' + o.id, display_name: o.name, metadata: { team_name: o.team } }))); }));
   app.get('/api/sl/rosters', wrap(async (req, res) => {
