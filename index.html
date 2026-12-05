@@ -8,7 +8,7 @@
 <meta name="darkreader-lock">
 <meta name="theme-color" content="#140a2a">
 <title>Cap Room</title>
-<script>try{if(JSON.parse(localStorage.getItem("pgm-prefs")||"{}").look==="pro")document.documentElement.dataset.theme="pro"}catch(e){}</script>
+<script>try{var lk=JSON.parse(localStorage.getItem("pgm-prefs")||"{}").look;if(lk==="pro"||lk==="snow")document.documentElement.dataset.theme=lk}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Cap Room"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="artifact-thumbnail" href="og.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2072%27%3E%3Cpath%20d%3D%27M32%202%2060%2012V38C60%2054%2048%2064%2032%2070%2016%2064%204%2054%204%2038V12Z%27%20fill%3D%27%2314163a%27%20stroke%3D%27%23ff6a2b%27%20stroke-width%3D%274%27/%3E%3Ctext%20x%3D%2732%27%20y%3D%2745%27%20text-anchor%3D%27middle%27%20font-family%3D%27Arial%20Black%2Csans-serif%27%20font-weight%3D%27900%27%20font-size%3D%2719%27%20fill%3D%27%23fff%27%3EPGM%3C/text%3E%3C/svg%3E">
@@ -104,6 +104,28 @@ html[data-theme=pro] .steps button{border-radius:3px;background:none;-webkit-bac
 html[data-theme=pro] .bar .rec::before{box-shadow:none}html[data-theme=pro] iframe{background:#0a0f1a}html[data-theme=pro] .ctl button{border-radius:4px}html[data-theme=pro] .cap li::before{background:var(--flare);width:8px;height:8px;top:7px;left:8px;transform:none;border-radius:1px}
 html[data-theme=pro] .real li::before{transform:none;background:var(--flare)}html[data-theme=pro] .play{filter:none;opacity:.85}html[data-theme=pro] footer{font-family:var(--body)}
 @media(max-width:860px){#lookb{margin-left:auto}}
+
+/* ---------- Snow Day look: bright sky, sticker cards, chunky rounded type ---------- */
+html[data-theme=snow]{--night:#1a5db5;--chalk:#fff;--mute:#cfe2fa;--flare:#ffd23f;--sun:#ff9f1c;--gold:#ffd23f;--ice:#9be7ff;--up:#6df0a5;--down:#ff7b7b;--edge:rgba(10,23,48,.55);--disp:"Fredoka","Arial Rounded MT Bold","Trebuchet MS",sans-serif;--serif:"Fredoka","Arial Rounded MT Bold",sans-serif;--script:"Fredoka","Arial Rounded MT Bold",sans-serif;background:#1a5db5}
+html[data-theme=snow] body{background:linear-gradient(180deg,#184fa0 0,#1f6fcc 55%,#2f86e0 100%) fixed;color:#fff}
+html[data-theme=snow] body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:24vh;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%201200%20220%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M0%20130Q160%2050%20340%20120T700%2095T1010%20120T1200%20100V220H0Z%27%20fill%3D%27%23dff1ff%27%2F%3E%3Cg%20fill%3D%27%231d6b52%27%3E%3Cpath%20d%3D%27M150%20118l16-38%2016%2038zM158%2096l8-22%208%2022z%27%2F%3E%3Cpath%20d%3D%27M905%20112l18-44%2018%2044zM914%2088l9-26%209%2026z%27%2F%3E%3Cpath%20d%3D%27M960%20118l12-30%2012%2030z%27%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%27M0%20170Q220%2090%20470%20160T900%20150T1200%20165V220H0Z%27%20fill%3D%27%23fff%27%2F%3E%3C%2Fsvg%3E") bottom/100% 100% no-repeat}
+html[data-theme=snow] #scene,html[data-theme=snow] .veil,html[data-theme=snow] #wipe,html[data-theme=snow] main>.gap::after,html[data-theme=snow] .yard{display:none!important}
+html[data-theme=snow] *{font-stretch:100%!important;text-shadow:none}
+html[data-theme=snow] h1,html[data-theme=snow] h2{font-family:var(--disp);font-weight:700;font-style:normal;text-transform:none;letter-spacing:0;line-height:1.02;background:none;-webkit-text-fill-color:#fff;color:#fff;filter:none;text-shadow:3px 3px 0 #0a1730}html[data-theme=snow] h2::before,html[data-theme=snow] h3::before{content:none}
+html[data-theme=snow] h3,html[data-theme=snow] .glass h3,html[data-theme=snow] .abox h3{font:700 17px/1.15 var(--disp);letter-spacing:.01em;text-transform:none;color:var(--flare)}
+html[data-theme=snow] .eyebrow{font:600 12px var(--disp);letter-spacing:.08em;color:#fff}
+html[data-theme=snow] .glass{background:#14305c;border:3px solid #0a1730;border-radius:18px;box-shadow:6px 6px 0 #0a1730;-webkit-backdrop-filter:none;backdrop-filter:none}html[data-theme=snow] .glass::before,html[data-theme=snow] .glass::after{display:none}
+html[data-theme=snow] button,html[data-theme=snow] .btn,html[data-theme=snow] .pill,html[data-theme=snow] .ib{border:2.5px solid #0a1730;box-shadow:3px 3px 0 #0a1730;border-radius:12px;background:#1d478a;color:#fff;transform:none}html[data-theme=snow] button:hover,html[data-theme=snow] .btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 #0a1730}html[data-theme=snow] button:active,html[data-theme=snow] .btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #0a1730}
+html[data-theme=snow] button.go,html[data-theme=snow] .go,html[data-theme=snow] .btn.go,html[data-theme=snow] .atabs button.on,html[data-theme=snow] button.sm.on,html[data-theme=snow] .ib[aria-pressed="true"]{background:var(--flare);color:#0a1730;border-color:#0a1730;box-shadow:3px 3px 0 #0a1730;filter:none}
+html[data-theme=snow] button.sm{font:600 13px var(--disp);letter-spacing:0;text-transform:none}html[data-theme=snow] .btn{font:700 14px var(--disp);letter-spacing:0;text-transform:none}
+html[data-theme=snow] .note,html[data-theme=snow] .callout{background:#14305c;border:2.5px solid #0a1730;border-radius:12px;color:#fff}html[data-theme=snow] .callout{border-left:8px solid var(--flare)}
+
+html[data-theme=snow] .neon{font-family:var(--disp);font-weight:700;transform:rotate(-3deg);color:var(--flare);-webkit-text-fill-color:var(--flare);animation:none;text-shadow:3px 3px 0 #0a1730}html[data-theme=snow] .brand{font:700 24px/1 var(--disp);text-shadow:2px 2px 0 #0a1730}
+html[data-theme=snow] .top{background:#184fa0;border-bottom:3px solid #0a1730;-webkit-backdrop-filter:none;backdrop-filter:none}html[data-theme=snow] .top nav a{font:600 14px var(--disp);letter-spacing:0;text-transform:none;color:#e3effd}
+html[data-theme=snow] .head p,html[data-theme=snow] .feat p,html[data-theme=snow] .cap p,html[data-theme=snow] .real ul,html[data-theme=snow] .hero p{color:#fff}html[data-theme=snow] .feat svg{color:var(--flare)}html[data-theme=snow] .feat:hover{transform:translate(-2px,-2px)}
+html[data-theme=snow] .stats{border:3px solid #0a1730;border-radius:14px;background:#0a1730;box-shadow:5px 5px 0 #0a1730}html[data-theme=snow] .stats div{background:#14305c;-webkit-backdrop-filter:none;backdrop-filter:none}html[data-theme=snow] .stats b{font:700 clamp(18px,2vw,26px)/1.1 var(--disp);font-style:normal}html[data-theme=snow] .stats span{font-family:var(--disp)}
+html[data-theme=snow] .steps button{background:#14305c;border-radius:12px;-webkit-backdrop-filter:none;backdrop-filter:none;font-family:var(--disp)}html[data-theme=snow] .steps button.on{background:var(--flare);color:#0a1730}html[data-theme=snow] .steps button.on i,html[data-theme=snow] .steps button.on small{color:#0a1730}html[data-theme=snow] .steps button i{font:700 20px var(--disp);transform:none}html[data-theme=snow] .steps button u{background:#0a1730}
+html[data-theme=snow] .bar .rec::before{box-shadow:none}html[data-theme=snow] iframe{background:#1a5db5}html[data-theme=snow] .ctl button{border-radius:10px}html[data-theme=snow] .real li::before{transform:none;border-radius:50%}html[data-theme=snow] .play{filter:none}html[data-theme=snow] footer{color:#0a1730;font-family:var(--disp)}
 </style>
 <canvas id="scene" aria-hidden="true"></canvas><div class="veil"></div>
 <header class="top">
@@ -250,11 +272,12 @@ show(0);
 
 
 /* look: the landing page and the walkthrough follow the look chosen in the app */
-function lookApply(v){document.documentElement.dataset.theme=v==='pro'?'pro':'night';if(v==='pro'&&!document.getElementById('profonts')){const l=document.createElement('link');l.id='profonts';l.rel='stylesheet';l.href='pro-fonts.css';document.head.appendChild(l)}const b=document.getElementById('lookb');if(b)b.textContent=v==='pro'?'Stadium night look':'Clubhouse look';const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=v==='pro'?'#0a0f1a':'#140a2a'}
-function lookGet(){try{return JSON.parse(localStorage.getItem('pgm-prefs')||'{}').look==='pro'?'pro':'night'}catch(e){return'night'}}
+const LOOKS=[['night','Stadium night'],['pro','Clubhouse'],['snow','Snow Day']],nextLook=v=>LOOKS[(LOOKS.findIndex(l=>l[0]===v)+1)%LOOKS.length];
+function lookApply(v){if(!LOOKS.some(l=>l[0]===v))v='night';document.documentElement.dataset.theme=v;if(v!=='night'&&!document.getElementById(v+'fonts')){const l=document.createElement('link');l.id=v+'fonts';l.rel='stylesheet';l.href=v+'-fonts.css';document.head.appendChild(l)}const b=document.getElementById('lookb');if(b)b.textContent=nextLook(v)[1]+' look';const m=document.querySelector('meta[name="theme-color"]');if(m)m.content={night:'#140a2a',pro:'#0a0f1a',snow:'#184fa0'}[v]}
+function lookGet(){try{const v=JSON.parse(localStorage.getItem('pgm-prefs')||'{}').look;return LOOKS.some(l=>l[0]===v)?v:'night'}catch(e){return'night'}}
 function syncLook(v){lookApply(v)}
 lookApply(lookGet());
-document.getElementById('lookb').addEventListener('click',()=>{const v=lookGet()==='pro'?'night':'pro';try{const p=JSON.parse(localStorage.getItem('pgm-prefs')||'{}');p.look=v;localStorage.setItem('pgm-prefs',JSON.stringify(p))}catch(e){}lookApply(v);
+document.getElementById('lookb').addEventListener('click',()=>{const v=nextLook(lookGet())[0];try{const p=JSON.parse(localStorage.getItem('pgm-prefs')||'{}');p.look=v;localStorage.setItem('pgm-prefs',JSON.stringify(p))}catch(e){}lookApply(v);
   try{const w=document.getElementById('demo').contentWindow;if(w&&w.PREF&&w.applyLook){w.PREF.look=v;w.applyLook();w.views[w.route()]()}}catch(e){}});
 addEventListener('storage',e=>{if(e.key==='pgm-prefs')lookApply(lookGet())});
 if('serviceWorker'in navigator&&/onrender\.com$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
