@@ -1254,8 +1254,9 @@ function applyLook(){const pro=PREF.look==='pro';document.documentElement.datase
 function fxVerdict(){const v=fxEl('verdict');if(!v||PREF.look!=='pro')return;const mi=fxMine(),m=M[mi];if(!m){v.innerHTML='';return}const op=m.a===ME?m.b:m.a,sa=score(ME),sb=score(op),w=m.a===ME?wp(m):1-wp(m),N=typeof ODDS!=='undefined'&&ODDS.n?ODDS:null,st=G>=1?(sa>=sb?'beat':'lost to'):G<=0?'plays':(sa>=sb?'leads':'trails');
   v.innerHTML=`<span class="vl">The verdict</span><b>${esc(a2own(ME))} ${st} ${esc(a2own(op))}</b>${G>0?' '+f1(sa)+' to '+f1(sb):''}<i>·</i>${G>=1?'final':(w*100).toFixed(0)+'% to win'}<i>·</i>${T[ME].rec}${N?', '+(N.po[ME]/N.n*100).toFixed(0)+'% for the playoffs':''}<i>·</i>${$(room(ME))} cap room`}
 {const rt=renderTape;renderTape=function(){rt();fxVerdict()}}
-Object.assign(EX,{look(el){PREF.look=el&&el.dataset.v?el.dataset.v:(PREF.look==='pro'?'night':'pro');pzSave();applyLook();views[route()]();if(!fxEl('pz').hidden)pzOpen();toast(PREF.look==='pro'?'Clubhouse look on':'Stadium night look on')}});
+Object.assign(EX,{look(el){PREF.look=el&&el.dataset.v?el.dataset.v:(PREF.look==='pro'?'night':'pro');pzSave();applyLook();views[route()]();if(!fxEl('pz').hidden)pzOpen();try{if(parent!==window&&parent.syncLook)parent.syncLook(PREF.look)}catch(e){}toast(PREF.look==='pro'?'Clubhouse look on':'Stadium night look on')}});
 applyLook();
+addEventListener('storage',e=>{if(e.key==='pgm-prefs'){try{const v=JSON.parse(e.newValue||'{}').look;if(v&&v!==PREF.look){PREF.look=v;applyLook();views[route()]()}}catch(x){}}});
 setTimeout(apiBoot,20);
 
 /* ---------- boot ---------- */
