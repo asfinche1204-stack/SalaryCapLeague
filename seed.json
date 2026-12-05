@@ -1,0 +1,2360 @@
+{
+"cap": 255.4,
+"owners": [
+{
+"id": 0,
+"name": "Alan",
+"team": "Penix en La Porta John",
+"roster_id": 6,
+"room0": 1.8
+},
+{
+"id": 1,
+"name": "Josh",
+"team": "The Randy Randys",
+"roster_id": 1,
+"room0": 5.4
+},
+{
+"id": 2,
+"name": "Ian",
+"team": "Diane Choksondik",
+"roster_id": 2,
+"room0": 21.8
+},
+{
+"id": 3,
+"name": "Ryan",
+"team": "Gay Phish",
+"roster_id": 3,
+"room0": 15.4
+},
+{
+"id": 4,
+"name": "Jimmy",
+"team": "Jimmys Brother The Singer",
+"roster_id": 8,
+"room0": 22.4
+},
+{
+"id": 5,
+"name": "Bub",
+"team": "Big Q\u2019s House of Pancakes",
+"roster_id": 4,
+"room0": 7.7
+},
+{
+"id": 6,
+"name": "Paul",
+"team": "Nix the Picks",
+"roster_id": 7,
+"room0": 11.4
+},
+{
+"id": 7,
+"name": "Collin",
+"team": "Raleighwood Chargers",
+"roster_id": 5,
+"room0": 2.4
+}
+],
+"contracts": [
+{
+"player": "Josh Allen",
+"pos": "QB",
+"nfl": "BUF",
+"owner": 0,
+"salary": 45,
+"years": 2,
+"taxi": false,
+"acquired": "Extension"
+},
+{
+"player": "Josh Jacobs",
+"pos": "RB",
+"nfl": "GB",
+"owner": 0,
+"salary": 38,
+"years": 3,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Christian McCaffrey",
+"pos": "RB",
+"nfl": "SF",
+"owner": 0,
+"salary": 29,
+"years": 1,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "James Cook",
+"pos": "RB",
+"nfl": "BUF",
+"owner": 0,
+"salary": 25,
+"years": 3,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Jadarian Price",
+"pos": "RB",
+"nfl": "SEA",
+"owner": 0,
+"salary": 13,
+"years": 3,
+"taxi": false,
+"acquired": "Rookie"
+},
+{
+"player": "Malik Nabers",
+"pos": "WR",
+"nfl": "NYG",
+"owner": 0,
+"salary": 12,
+"years": 1,
+"taxi": false,
+"acquired": "Rookie"
+},
+{
+"player": "Chris Godwin",
+"pos": "WR",
+"nfl": "TB",
+"owner": 0,
+"salary": 10,
+"years": 3,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Sam LaPorta",
+"pos": "TE",
+"nfl": "DET",
+"owner": 0,
+"salary": 6,
+"years": 2,
+"taxi": false,
+"acquired": "RFA"
+},
+{
+"player": "David Njoku",
+"pos": "TE",
+"nfl": "CLE",
+"owner": 0,
+"salary": 6,
+"years": 2,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Brian Thomas Jr.",
+"pos": "WR",
+"nfl": "JAX",
+"owner": 0,
+"salary": 5,
+"years": 1,
+"taxi": false,
+"acquired": "Rookie"
+},
+{
+"player": "Jaydon Blue",
+"pos": "RB",
+"nfl": "DAL",
+"owner": 0,
+"salary": 3,
+"years": 2,
+"taxi": false,
+"acquired": "Rookie"
+},
+{
+"player": "De'Zhaun Stribling",
+"pos": "WR",
+"nfl": "",
+"owner": 0,
+"salary": 2,
+"years": 3,
+"taxi": false,
+"acquired": "Rookie"
+},
+{
+"player": "Mason Taylor",
+"pos": "TE",
+"nfl": "NYJ",
+"owner": 0,
+"salary": 2,
+"years": 2,
+"taxi": false,
+"acquired": "Rookie"
+},
+{
+"player": "Courtland Sutton",
+"pos": "WR",
+"nfl": "DEN",
+"owner": 0,
+"salary": 2,
+"years": 2,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Justin Fields",
+"pos": "QB",
+"nfl": "KC",
+"owner": 0,
+"salary": 2,
+"years": 2,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Michael Penix Jr.",
+"pos": "QB",
+"nfl": "ATL",
+"owner": 0,
+"salary": 2,
+"years": 1,
+"taxi": false,
+"acquired": "Rookie"
+},
+{
+"player": "Carson Beck",
+"pos": "QB",
+"nfl": "ARI",
+"owner": 0,
+"salary": 1,
+"years": 3,
+"taxi": false,
+"acquired": "Rookie"
+},
+{
+"player": "Christian Kirk",
+"pos": "WR",
+"nfl": "HOU",
+"owner": 0,
+"salary": 1,
+"years": 3,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Daniel Carlson",
+"pos": "K",
+"nfl": "LV",
+"owner": 0,
+"salary": 1,
+"years": 3,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Darnell Mooney",
+"pos": "WR",
+"nfl": "ATL",
+"owner": 0,
+"salary": 1,
+"years": 3,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Jake Bates",
+"pos": "K",
+"nfl": "DET",
+"owner": 0,
+"salary": 1,
+"years": 3,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Raheem Mostert",
+"pos": "RB",
+"nfl": "LV",
+"owner": 0,
+"salary": 1,
+"years": 3,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Jalen Royals",
+"pos": "WR",
+"nfl": "KC",
+"owner": 0,
+"salary": 1,
+"years": 2,
+"taxi": false,
+"acquired": "Rookie"
+},
+{
+"player": "Jakobi Meyers",
+"pos": "WR",
+"nfl": "JAX",
+"owner": 0,
+"salary": 1,
+"years": 2,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Jermaine Burton",
+"pos": "WR",
+"nfl": "CIN",
+"owner": 0,
+"salary": 1,
+"years": 1,
+"taxi": false,
+"acquired": "Rookie"
+},
+{
+"player": "Lamar Jackson",
+"pos": "QB",
+"nfl": "BAL",
+"owner": 0,
+"salary": 28,
+"years": 1,
+"taxi": false,
+"acquired": "Franchise tag"
+},
+{
+"player": "Jordan Addison",
+"pos": "WR",
+"nfl": "",
+"owner": 0,
+"salary": 6,
+"years": 2,
+"taxi": true,
+"acquired": "RFA"
+},
+{
+"player": "Omar Cooper Jr.",
+"pos": "WR",
+"nfl": "",
+"owner": 0,
+"salary": 6,
+"years": 3,
+"taxi": true,
+"acquired": "Rookie"
+},
+{
+"player": "Bijan Robinson",
+"pos": "RB",
+"nfl": "",
+"owner": 1,
+"salary": 52,
+"years": 2,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Justin Jefferson",
+"pos": "WR",
+"nfl": "",
+"owner": 1,
+"salary": 32,
+"years": 1,
+"taxi": false,
+"acquired": "Franchise tag"
+},
+{
+"player": "Tee Higgins",
+"pos": "WR",
+"nfl": "",
+"owner": 1,
+"salary": 27,
+"years": 1,
+"taxi": false,
+"acquired": "Extension"
+},
+{
+"player": "Dak Prescott",
+"pos": "QB",
+"nfl": "DAL",
+"owner": 1,
+"salary": 16,
+"years": 1,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "DeVonta Smith",
+"pos": "WR",
+"nfl": "PHI",
+"owner": 1,
+"salary": 16,
+"years": 2,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Kyle Pitts",
+"pos": "TE",
+"nfl": "ATL",
+"owner": 1,
+"salary": 15,
+"years": 1,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Jayden Daniels",
+"pos": "QB",
+"nfl": "WAS",
+"owner": 1,
+"salary": 14,
+"years": 1,
+"taxi": false,
+"acquired": "Rookie"
+},
+{
+"player": "Deebo Samuel",
+"pos": "WR",
+"nfl": "SF",
+"owner": 1,
+"salary": 13,
+"years": 1,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Antonio Williams",
+"pos": "WR",
+"nfl": "",
+"owner": 1,
+"salary": 10,
+"years": 3,
+"taxi": false,
+"acquired": "Rookie"
+},
+{
+"player": "Patrick Mahomes",
+"pos": "QB",
+"nfl": "",
+"owner": 1,
+"salary": 10,
+"years": 4,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Calvin Ridley",
+"pos": "WR",
+"nfl": "TEN",
+"owner": 1,
+"salary": 7,
+"years": 2,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Jayden Reed",
+"pos": "WR",
+"nfl": "GB",
+"owner": 1,
+"salary": 7,
+"years": 2,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Kyle Monangai",
+"pos": "RB",
+"nfl": "",
+"owner": 1,
+"salary": 6,
+"years": 2,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Daniel Jones",
+"pos": "QB",
+"nfl": "",
+"owner": 1,
+"salary": 4,
+"years": 2,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Jaylen Wright",
+"pos": "RB",
+"nfl": "MIA",
+"owner": 1,
+"salary": 3,
+"years": 1,
+"taxi": false,
+"acquired": "Rookie"
+},
+{
+"player": "Terry McLaurin",
+"pos": "WR",
+"nfl": "WAS",
+"owner": 1,
+"salary": 3,
+"years": 2,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "DK Metcalf",
+"pos": "WR",
+"nfl": "",
+"owner": 1,
+"salary": 3,
+"years": 2,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Dylan Sampson",
+"pos": "RB",
+"nfl": "CLE",
+"owner": 1,
+"salary": 2,
+"years": 2,
+"taxi": false,
+"acquired": "Rookie"
+},
+{
+"player": "Bucky Irving",
+"pos": "RB",
+"nfl": "TB",
+"owner": 1,
+"salary": 1,
+"years": 1,
+"taxi": false,
+"acquired": "Rookie"
+},
+{
+"player": "Devin Neal",
+"pos": "RB",
+"nfl": "NO",
+"owner": 1,
+"salary": 1,
+"years": 2,
+"taxi": false,
+"acquired": "Rookie"
+},
+{
+"player": "Tucker Kraft",
+"pos": "TE",
+"nfl": "GB",
+"owner": 1,
+"salary": 1,
+"years": 1,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Stefon Diggs",
+"pos": "WR",
+"nfl": "",
+"owner": 1,
+"salary": 1,
+"years": 1,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Deion Burks",
+"pos": "WR",
+"nfl": "",
+"owner": 1,
+"salary": 1,
+"years": 3,
+"taxi": false,
+"acquired": "Rookie"
+},
+{
+"player": "Oronde Gadsden II",
+"pos": "TE",
+"nfl": "",
+"owner": 1,
+"salary": 1,
+"years": 2,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Jacory Croskey-Merritt",
+"pos": "RB",
+"nfl": "",
+"owner": 1,
+"salary": 1,
+"years": 2,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Ka'imi Fairbairn",
+"pos": "K",
+"nfl": "",
+"owner": 1,
+"salary": 1,
+"years": 1,
+"taxi": false,
+"acquired": "Waiver"
+},
+{
+"player": "Zach Charbonnet",
+"pos": "RB",
+"nfl": "",
+"owner": 1,
+"salary": 1,
+"years": 3,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Demond Claiborne",
+"pos": "RB",
+"nfl": "",
+"owner": 1,
+"salary": 1,
+"years": 3,
+"taxi": true,
+"acquired": "Rookie"
+},
+{
+"player": "Jahmyr Gibbs",
+"pos": "RB",
+"nfl": "",
+"owner": 2,
+"salary": 34,
+"years": 2,
+"taxi": false,
+"acquired": "RFA"
+},
+{
+"player": "CeeDee Lamb",
+"pos": "WR",
+"nfl": "",
+"owner": 2,
+"salary": 27,
+"years": 1,
+"taxi": false,
+"acquired": "Draft"
+},
+{
+"player": "Derrick Henry",
+"pos": "RB",
+"nfl": "",
+"owner": 2,
+"salary": 26,
+"years": 2,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Trey McBride",
+"pos": "TE",
+"nfl": "ARI",
+"owner": 2,
+"salary": 14,
+"years": 1,
+"taxi": false,
+"acquired": "RFA"
+},
+{
+"player": "Drake London",
+"pos": "WR",
+"nfl": "ATL",
+"owner": 2,
+"salary": 17,
+"years": 1,
+"taxi": false,
+"acquired": "RFA"
+},
+{
+"player": "Garrett Wilson",
+"pos": "WR",
+"nfl": "NYJ",
+"owner": 2,
+"salary": 17,
+"years": 1,
+"taxi": false,
+"acquired": "RFA"
+},
+{
+"player": "Trevor Lawrence",
+"pos": "QB",
+"nfl": "",
+"owner": 2,
+"salary": 10,
+"years": 4,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Christian Watson",
+"pos": "WR",
+"nfl": "",
+"owner": 2,
+"salary": 10,
+"years": 2,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "TreVeyon Henderson",
+"pos": "RB",
+"nfl": "NE",
+"owner": 2,
+"salary": 9,
+"years": 2,
+"taxi": false,
+"acquired": "Rookie"
+},
+{
+"player": "Drake Maye",
+"pos": "QB",
+"nfl": "",
+"owner": 2,
+"salary": 8,
+"years": 1,
+"taxi": false,
+"acquired": "Rookie"
+},
+{
+"player": "Davante Adams",
+"pos": "WR",
+"nfl": "",
+"owner": 2,
+"salary": 8,
+"years": 1,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Rhamondre Stevenson",
+"pos": "RB",
+"nfl": "",
+"owner": 2,
+"salary": 8,
+"years": 1,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Aaron Rodgers",
+"pos": "QB",
+"nfl": "",
+"owner": 2,
+"salary": 7,
+"years": 1,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Braelon Allen",
+"pos": "RB",
+"nfl": "NYJ",
+"owner": 2,
+"salary": 7,
+"years": 1,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Ladd McConkey",
+"pos": "WR",
+"nfl": "",
+"owner": 2,
+"salary": 7,
+"years": 1,
+"taxi": false,
+"acquired": "Rookie"
+},
+{
+"player": "Colston Loveland",
+"pos": "TE",
+"nfl": "CHI",
+"owner": 2,
+"salary": 3,
+"years": 3,
+"taxi": false,
+"acquired": "Rookie"
+},
+{
+"player": "Harrison Butker",
+"pos": "K",
+"nfl": "KC",
+"owner": 2,
+"salary": 2,
+"years": 1,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Isaiah Likely",
+"pos": "TE",
+"nfl": "BAL",
+"owner": 2,
+"salary": 2,
+"years": 1,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Tre Harris",
+"pos": "WR",
+"nfl": "LAC",
+"owner": 2,
+"salary": 2,
+"years": 2,
+"taxi": false,
+"acquired": "Rookie"
+},
+{
+"player": "Tre Tucker",
+"pos": "WR",
+"nfl": "",
+"owner": 2,
+"salary": 1,
+"years": 1,
+"taxi": false,
+"acquired": "Waiver"
+},
+{
+"player": "Terrance Ferguson",
+"pos": "TE",
+"nfl": "LAR",
+"owner": 2,
+"salary": 1,
+"years": 2,
+"taxi": false,
+"acquired": "Rookie"
+},
+{
+"player": "Aaron Jones",
+"pos": "RB",
+"nfl": "",
+"owner": 2,
+"salary": 6,
+"years": 1,
+"taxi": false,
+"acquired": "Waiver"
+},
+{
+"player": "Tyler Loop",
+"pos": "K",
+"nfl": "",
+"owner": 2,
+"salary": 1,
+"years": 1,
+"taxi": false,
+"acquired": "Waiver"
+},
+{
+"player": "Tyrone Tracy Jr.",
+"pos": "RB",
+"nfl": "",
+"owner": 2,
+"salary": 1,
+"years": 1,
+"taxi": false,
+"acquired": "Waiver"
+},
+{
+"player": "Wan'Dale Robinson",
+"pos": "WR",
+"nfl": "",
+"owner": 2,
+"salary": 1,
+"years": 2,
+"taxi": false,
+"acquired": "Waiver"
+},
+{
+"player": "Jordan Mason",
+"pos": "RB",
+"nfl": "",
+"owner": 2,
+"salary": 2,
+"years": 1,
+"taxi": false,
+"acquired": "Waiver"
+},
+{
+"player": "Ja'Kobi Lane",
+"pos": "WR",
+"nfl": "",
+"owner": 2,
+"salary": 1,
+"years": 3,
+"taxi": true,
+"acquired": "Rookie"
+},
+{
+"player": "Zachariah Branch",
+"pos": "WR",
+"nfl": "",
+"owner": 2,
+"salary": 2,
+"years": 3,
+"taxi": true,
+"acquired": "Rookie"
+},
+{
+"player": "Kaytron Allen",
+"pos": "RB",
+"nfl": "",
+"owner": 2,
+"salary": 2,
+"years": 3,
+"taxi": true,
+"acquired": "Rookie"
+},
+{
+"player": "Kenyon Sadiq",
+"pos": "TE",
+"nfl": "",
+"owner": 2,
+"salary": 9,
+"years": 3,
+"taxi": true,
+"acquired": "Rookie"
+},
+{
+"player": "Jaxon Smith-Njigba",
+"pos": "WR",
+"nfl": "",
+"owner": 3,
+"salary": 31,
+"years": 2,
+"taxi": false,
+"acquired": "RFA"
+},
+{
+"player": "Puka Nacua",
+"pos": "WR",
+"nfl": "LAR",
+"owner": 3,
+"salary": 25,
+"years": 1,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Kyren Williams",
+"pos": "RB",
+"nfl": "",
+"owner": 3,
+"salary": 22,
+"years": 3,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Mike Evans",
+"pos": "WR",
+"nfl": "TB",
+"owner": 3,
+"salary": 20,
+"years": 1,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Travis Etienne",
+"pos": "RB",
+"nfl": "",
+"owner": 3,
+"salary": 18,
+"years": 2,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Marvin Harrison Jr.",
+"pos": "WR",
+"nfl": "ARI",
+"owner": 3,
+"salary": 16,
+"years": 1,
+"taxi": false,
+"acquired": "Rookie"
+},
+{
+"player": "D'Andre Swift",
+"pos": "RB",
+"nfl": "",
+"owner": 3,
+"salary": 16,
+"years": 1,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Brock Bowers",
+"pos": "TE",
+"nfl": "LV",
+"owner": 3,
+"salary": 13,
+"years": 1,
+"taxi": false,
+"acquired": "Rookie"
+},
+{
+"player": "Tetairoa McMillan",
+"pos": "WR",
+"nfl": "CAR",
+"owner": 3,
+"salary": 13,
+"years": 3,
+"taxi": false,
+"acquired": "Rookie"
+},
+{
+"player": "Tua Tagovailoa",
+"pos": "QB",
+"nfl": "MIA",
+"owner": 3,
+"salary": 11,
+"years": 3,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Jonathon Brooks",
+"pos": "RB",
+"nfl": "CAR",
+"owner": 3,
+"salary": 10,
+"years": 1,
+"taxi": false,
+"acquired": "Rookie"
+},
+{
+"player": "Sam Darnold",
+"pos": "QB",
+"nfl": "",
+"owner": 3,
+"salary": 8,
+"years": 2,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Brock Purdy",
+"pos": "QB",
+"nfl": "SF",
+"owner": 3,
+"salary": 7,
+"years": 1,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Kaleb Johnson",
+"pos": "RB",
+"nfl": "PIT",
+"owner": 3,
+"salary": 7,
+"years": 2,
+"taxi": false,
+"acquired": "Rookie"
+},
+{
+"player": "Cam Skattebo",
+"pos": "RB",
+"nfl": "NYG",
+"owner": 3,
+"salary": 4,
+"years": 2,
+"taxi": false,
+"acquired": "Rookie"
+},
+{
+"player": "Mark Andrews",
+"pos": "TE",
+"nfl": "",
+"owner": 3,
+"salary": 4,
+"years": 1,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Rico Dowdle",
+"pos": "RB",
+"nfl": "",
+"owner": 3,
+"salary": 3,
+"years": 1,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Xavier Legette",
+"pos": "WR",
+"nfl": "CAR",
+"owner": 3,
+"salary": 2,
+"years": 1,
+"taxi": false,
+"acquired": "Rookie"
+},
+{
+"player": "Brandon Aubrey",
+"pos": "K",
+"nfl": "DAL",
+"owner": 3,
+"salary": 2,
+"years": 1,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Jaxson Dart",
+"pos": "QB",
+"nfl": "NYG",
+"owner": 3,
+"salary": 2,
+"years": 2,
+"taxi": false,
+"acquired": "Rookie"
+},
+{
+"player": "Jayden Higgins",
+"pos": "WR",
+"nfl": "HOU",
+"owner": 3,
+"salary": 2,
+"years": 2,
+"taxi": false,
+"acquired": "Rookie"
+},
+{
+"player": "Jason Myers",
+"pos": "K",
+"nfl": "SEA",
+"owner": 3,
+"salary": 1,
+"years": 1,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Jaylen Warren",
+"pos": "RB",
+"nfl": "PIT",
+"owner": 3,
+"salary": 1,
+"years": 1,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Roman Wilson",
+"pos": "WR",
+"nfl": "",
+"owner": 3,
+"salary": 1,
+"years": 1,
+"taxi": false,
+"acquired": "Rookie"
+},
+{
+"player": "Kaelon Black",
+"pos": "RB",
+"nfl": "",
+"owner": 3,
+"salary": 1,
+"years": 1,
+"taxi": false,
+"acquired": "Waiver"
+},
+{
+"player": "Jonah Coleman",
+"pos": "RB",
+"nfl": "",
+"owner": 3,
+"salary": 7,
+"years": 3,
+"taxi": true,
+"acquired": "Rookie"
+},
+{
+"player": "Malachi Fields",
+"pos": "WR",
+"nfl": "",
+"owner": 3,
+"salary": 2,
+"years": 3,
+"taxi": true,
+"acquired": "Rookie"
+},
+{
+"player": "Nicholas Singleton",
+"pos": "RB",
+"nfl": "",
+"owner": 3,
+"salary": 3,
+"years": 3,
+"taxi": true,
+"acquired": "Rookie"
+},
+{
+"player": "De'Von Achane",
+"pos": "RB",
+"nfl": "",
+"owner": 4,
+"salary": 30,
+"years": 2,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Saquon Barkley",
+"pos": "RB",
+"nfl": "",
+"owner": 4,
+"salary": 30,
+"years": 2,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "A.J. Brown",
+"pos": "WR",
+"nfl": "PHI",
+"owner": 4,
+"salary": 27,
+"years": 1,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Alvin Kamara",
+"pos": "RB",
+"nfl": "NO",
+"owner": 4,
+"salary": 21,
+"years": 1,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Zay Flowers",
+"pos": "WR",
+"nfl": "",
+"owner": 4,
+"salary": 18,
+"years": 2,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Rashee Rice",
+"pos": "WR",
+"nfl": "",
+"owner": 4,
+"salary": 14,
+"years": 2,
+"taxi": false,
+"acquired": "RFA"
+},
+{
+"player": "Nico Collins",
+"pos": "WR",
+"nfl": "HOU",
+"owner": 4,
+"salary": 12,
+"years": 2,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "KC Concepcion",
+"pos": "WR",
+"nfl": "",
+"owner": 4,
+"salary": 11,
+"years": 3,
+"taxi": false,
+"acquired": "Rookie"
+},
+{
+"player": "Joe Burrow",
+"pos": "QB",
+"nfl": "",
+"owner": 4,
+"salary": 10,
+"years": 1,
+"taxi": false,
+"acquired": "Extension"
+},
+{
+"player": "RJ Harvey",
+"pos": "RB",
+"nfl": "DEN",
+"owner": 4,
+"salary": 10,
+"years": 3,
+"taxi": false,
+"acquired": "Rookie"
+},
+{
+"player": "Kyler Murray",
+"pos": "QB",
+"nfl": "",
+"owner": 4,
+"salary": 8,
+"years": 1,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Chuba Hubbard",
+"pos": "RB",
+"nfl": "",
+"owner": 4,
+"salary": 7,
+"years": 1,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "T.J. Hockenson",
+"pos": "TE",
+"nfl": "MIN",
+"owner": 4,
+"salary": 6,
+"years": 1,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Matthew Golden",
+"pos": "WR",
+"nfl": "GB",
+"owner": 4,
+"salary": 5,
+"years": 3,
+"taxi": false,
+"acquired": "Rookie"
+},
+{
+"player": "Travis Kelce",
+"pos": "TE",
+"nfl": "",
+"owner": 4,
+"salary": 5,
+"years": 1,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Jordan Love",
+"pos": "QB",
+"nfl": "",
+"owner": 4,
+"salary": 4,
+"years": 1,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Trey Benson",
+"pos": "RB",
+"nfl": "ARI",
+"owner": 4,
+"salary": 4,
+"years": 1,
+"taxi": false,
+"acquired": "Rookie"
+},
+{
+"player": "Shedeur Sanders",
+"pos": "QB",
+"nfl": "CLE",
+"owner": 4,
+"salary": 2,
+"years": 3,
+"taxi": false,
+"acquired": "Rookie"
+},
+{
+"player": "Emmett Johnson",
+"pos": "RB",
+"nfl": "",
+"owner": 4,
+"salary": 2,
+"years": 3,
+"taxi": false,
+"acquired": "Rookie"
+},
+{
+"player": "Dallas Goedert",
+"pos": "TE",
+"nfl": "",
+"owner": 4,
+"salary": 1,
+"years": 1,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Kyle Williams",
+"pos": "WR",
+"nfl": "NE",
+"owner": 4,
+"salary": 1,
+"years": 3,
+"taxi": false,
+"acquired": "Rookie"
+},
+{
+"player": "MarShawn Lloyd",
+"pos": "RB",
+"nfl": "GB",
+"owner": 4,
+"salary": 1,
+"years": 1,
+"taxi": false,
+"acquired": "Rookie"
+},
+{
+"player": "J.K. Dobbins",
+"pos": "RB",
+"nfl": "",
+"owner": 4,
+"salary": 1,
+"years": 1,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Romeo Doubs",
+"pos": "WR",
+"nfl": "",
+"owner": 4,
+"salary": 1,
+"years": 4,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Harrison Mevis",
+"pos": "K",
+"nfl": "",
+"owner": 4,
+"salary": 1,
+"years": 1,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Devaughn Vele",
+"pos": "WR",
+"nfl": "",
+"owner": 4,
+"salary": 1,
+"years": 1,
+"taxi": false,
+"acquired": "Waiver"
+},
+{
+"player": "Skyler Bell",
+"pos": "WR",
+"nfl": "",
+"owner": 4,
+"salary": 1,
+"years": 3,
+"taxi": true,
+"acquired": "Rookie"
+},
+{
+"player": "Elijah Sarratt",
+"pos": "WR",
+"nfl": "",
+"owner": 4,
+"salary": 4,
+"years": 3,
+"taxi": true,
+"acquired": "Rookie"
+},
+{
+"player": "Ja'Marr Chase",
+"pos": "WR",
+"nfl": "",
+"owner": 5,
+"salary": 39,
+"years": 4,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Amon-Ra St. Brown",
+"pos": "WR",
+"nfl": "DET",
+"owner": 5,
+"salary": 32,
+"years": 1,
+"taxi": false,
+"acquired": "Franchise tag"
+},
+{
+"player": "Jonathan Taylor",
+"pos": "RB",
+"nfl": "IND",
+"owner": 5,
+"salary": 29,
+"years": 1,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Caleb Williams",
+"pos": "QB",
+"nfl": "CHI",
+"owner": 5,
+"salary": 15,
+"years": 1,
+"taxi": false,
+"acquired": "Rookie"
+},
+{
+"player": "Jeremiyah Love",
+"pos": "RB",
+"nfl": "",
+"owner": 5,
+"salary": 14,
+"years": 3,
+"taxi": false,
+"acquired": "Rookie"
+},
+{
+"player": "Omarion Hampton",
+"pos": "RB",
+"nfl": "LAC",
+"owner": 5,
+"salary": 14,
+"years": 2,
+"taxi": false,
+"acquired": "Rookie"
+},
+{
+"player": "DJ Moore",
+"pos": "WR",
+"nfl": "",
+"owner": 5,
+"salary": 13,
+"years": 3,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Quinshon Judkins",
+"pos": "RB",
+"nfl": "CLE",
+"owner": 5,
+"salary": 12,
+"years": 2,
+"taxi": false,
+"acquired": "Rookie"
+},
+{
+"player": "Rome Odunze",
+"pos": "WR",
+"nfl": "CHI",
+"owner": 5,
+"salary": 11,
+"years": 1,
+"taxi": false,
+"acquired": "Rookie"
+},
+{
+"player": "Travis Hunter",
+"pos": "WR",
+"nfl": "JAX",
+"owner": 5,
+"salary": 11,
+"years": 2,
+"taxi": false,
+"acquired": "Rookie"
+},
+{
+"player": "Tyler Warren",
+"pos": "TE",
+"nfl": "IND",
+"owner": 5,
+"salary": 10,
+"years": 2,
+"taxi": false,
+"acquired": "Rookie"
+},
+{
+"player": "Baker Mayfield",
+"pos": "QB",
+"nfl": "",
+"owner": 5,
+"salary": 9,
+"years": 2,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "C.J. Stroud",
+"pos": "QB",
+"nfl": "",
+"owner": 5,
+"salary": 7,
+"years": 1,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Germie Bernard",
+"pos": "WR",
+"nfl": "",
+"owner": 5,
+"salary": 5,
+"years": 3,
+"taxi": false,
+"acquired": "Rookie"
+},
+{
+"player": "Cameron Dicker",
+"pos": "K",
+"nfl": "",
+"owner": 5,
+"salary": 3,
+"years": 3,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Adonai Mitchell",
+"pos": "WR",
+"nfl": "IND",
+"owner": 5,
+"salary": 2,
+"years": 1,
+"taxi": false,
+"acquired": "Rookie"
+},
+{
+"player": "Jack Bech",
+"pos": "WR",
+"nfl": "LV",
+"owner": 5,
+"salary": 2,
+"years": 2,
+"taxi": false,
+"acquired": "Rookie"
+},
+{
+"player": "Alec Pierce",
+"pos": "WR",
+"nfl": "",
+"owner": 5,
+"salary": 1,
+"years": 4,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Bhayshul Tuten",
+"pos": "RB",
+"nfl": "JAX",
+"owner": 5,
+"salary": 1,
+"years": 2,
+"taxi": false,
+"acquired": "Rookie"
+},
+{
+"player": "Bryce Young",
+"pos": "QB",
+"nfl": "",
+"owner": 5,
+"salary": 1,
+"years": 1,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Cam Little",
+"pos": "K",
+"nfl": "",
+"owner": 5,
+"salary": 1,
+"years": 4,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Chig Okonkwo",
+"pos": "TE",
+"nfl": "TEN",
+"owner": 5,
+"salary": 1,
+"years": 2,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Drew Allar",
+"pos": "QB",
+"nfl": "",
+"owner": 5,
+"salary": 1,
+"years": 2,
+"taxi": false,
+"acquired": "Waiver"
+},
+{
+"player": "Jaylin Noel",
+"pos": "WR",
+"nfl": "HOU",
+"owner": 5,
+"salary": 1,
+"years": 2,
+"taxi": false,
+"acquired": "Rookie"
+},
+{
+"player": "Max Klare",
+"pos": "TE",
+"nfl": "",
+"owner": 5,
+"salary": 1,
+"years": 3,
+"taxi": false,
+"acquired": "Rookie"
+},
+{
+"player": "Michael Pittman Jr.",
+"pos": "WR",
+"nfl": "",
+"owner": 5,
+"salary": 1,
+"years": 4,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Breece Hall",
+"pos": "RB",
+"nfl": "NYJ",
+"owner": 6,
+"salary": 28,
+"years": 2,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Kenneth Walker III",
+"pos": "RB",
+"nfl": "SEA",
+"owner": 6,
+"salary": 25,
+"years": 2,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "David Montgomery",
+"pos": "RB",
+"nfl": "DET",
+"owner": 6,
+"salary": 20,
+"years": 1,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Carnell Tate",
+"pos": "WR",
+"nfl": "",
+"owner": 6,
+"salary": 15,
+"years": 3,
+"taxi": false,
+"acquired": "Rookie"
+},
+{
+"player": "Xavier Worthy",
+"pos": "WR",
+"nfl": "KC",
+"owner": 6,
+"salary": 10,
+"years": 1,
+"taxi": false,
+"acquired": "Rookie"
+},
+{
+"player": "Jared Goff",
+"pos": "QB",
+"nfl": "DET",
+"owner": 6,
+"salary": 8,
+"years": 3,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Denzel Boston",
+"pos": "WR",
+"nfl": "",
+"owner": 6,
+"salary": 8,
+"years": 3,
+"taxi": false,
+"acquired": "Rookie"
+},
+{
+"player": "Chris Olave",
+"pos": "WR",
+"nfl": "NO",
+"owner": 6,
+"salary": 7,
+"years": 2,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Tony Pollard",
+"pos": "RB",
+"nfl": "TEN",
+"owner": 6,
+"salary": 6,
+"years": 3,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Tyler Shough",
+"pos": "QB",
+"nfl": "NO",
+"owner": 6,
+"salary": 6,
+"years": 2,
+"taxi": false,
+"acquired": "Rookie"
+},
+{
+"player": "Jameson Williams",
+"pos": "WR",
+"nfl": "DET",
+"owner": 6,
+"salary": 4,
+"years": 2,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Rachaad White",
+"pos": "RB",
+"nfl": "TB",
+"owner": 6,
+"salary": 4,
+"years": 2,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Bo Nix",
+"pos": "QB",
+"nfl": "DEN",
+"owner": 6,
+"salary": 3,
+"years": 1,
+"taxi": false,
+"acquired": "Rookie"
+},
+{
+"player": "Eli Stowers",
+"pos": "TE",
+"nfl": "",
+"owner": 6,
+"salary": 3,
+"years": 3,
+"taxi": false,
+"acquired": "Rookie"
+},
+{
+"player": "Matt Gay",
+"pos": "K",
+"nfl": "",
+"owner": 6,
+"salary": 1,
+"years": 1,
+"taxi": false,
+"acquired": "Waiver"
+},
+{
+"player": "Harold Fannin Jr.",
+"pos": "TE",
+"nfl": "CLE",
+"owner": 6,
+"salary": 2,
+"years": 2,
+"taxi": false,
+"acquired": "Rookie"
+},
+{
+"player": "Luther Burden III",
+"pos": "WR",
+"nfl": "CHI",
+"owner": 6,
+"salary": 2,
+"years": 2,
+"taxi": false,
+"acquired": "Rookie"
+},
+{
+"player": "Malik Willis",
+"pos": "QB",
+"nfl": "",
+"owner": 6,
+"salary": 1,
+"years": 1,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Ted Hurst",
+"pos": "WR",
+"nfl": "",
+"owner": 6,
+"salary": 1,
+"years": 3,
+"taxi": false,
+"acquired": "Rookie"
+},
+{
+"player": "Tyjae Spears",
+"pos": "RB",
+"nfl": "",
+"owner": 6,
+"salary": 1,
+"years": 2,
+"taxi": false,
+"acquired": "RFA"
+},
+{
+"player": "Chase Brown",
+"pos": "RB",
+"nfl": "",
+"owner": 6,
+"salary": 30,
+"years": 2,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "George Pickens",
+"pos": "WR",
+"nfl": "",
+"owner": 6,
+"salary": 17,
+"years": 1,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Javonte Williams",
+"pos": "RB",
+"nfl": "",
+"owner": 6,
+"salary": 20,
+"years": 2,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Parker Washington",
+"pos": "WR",
+"nfl": "",
+"owner": 6,
+"salary": 11,
+"years": 1,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "George Kittle",
+"pos": "TE",
+"nfl": "",
+"owner": 6,
+"salary": 8,
+"years": 1,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Chris Boswell",
+"pos": "K",
+"nfl": "",
+"owner": 6,
+"salary": 1,
+"years": 1,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Jalen Hurts",
+"pos": "QB",
+"nfl": "",
+"owner": 7,
+"salary": 24,
+"years": 2,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Isiah Pacheco",
+"pos": "RB",
+"nfl": "KC",
+"owner": 7,
+"salary": 20,
+"years": 1,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Tyler Allgeier",
+"pos": "RB",
+"nfl": "",
+"owner": 7,
+"salary": 20,
+"years": 1,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Jaylen Waddle",
+"pos": "WR",
+"nfl": "MIA",
+"owner": 7,
+"salary": 16,
+"years": 2,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Ashton Jeanty",
+"pos": "RB",
+"nfl": "LV",
+"owner": 7,
+"salary": 16,
+"years": 2,
+"taxi": false,
+"acquired": "Rookie"
+},
+{
+"player": "Fernando Mendoza",
+"pos": "QB",
+"nfl": "",
+"owner": 7,
+"salary": 16,
+"years": 3,
+"taxi": false,
+"acquired": "Rookie"
+},
+{
+"player": "Cam Ward",
+"pos": "QB",
+"nfl": "TEN",
+"owner": 7,
+"salary": 15,
+"years": 2,
+"taxi": false,
+"acquired": "Rookie"
+},
+{
+"player": "Justin Herbert",
+"pos": "QB",
+"nfl": "",
+"owner": 7,
+"salary": 22,
+"years": 4,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Jake Ferguson",
+"pos": "TE",
+"nfl": "DAL",
+"owner": 7,
+"salary": 12,
+"years": 2,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Jordyn Tyson",
+"pos": "WR",
+"nfl": "",
+"owner": 7,
+"salary": 12,
+"years": 3,
+"taxi": false,
+"acquired": "Rookie"
+},
+{
+"player": "Tank Dell",
+"pos": "WR",
+"nfl": "HOU",
+"owner": 7,
+"salary": 10,
+"years": 2,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Makai Lemon",
+"pos": "WR",
+"nfl": "",
+"owner": 7,
+"salary": 10,
+"years": 3,
+"taxi": false,
+"acquired": "Rookie"
+},
+{
+"player": "Matthew Stafford",
+"pos": "QB",
+"nfl": "",
+"owner": 7,
+"salary": 10,
+"years": 1,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Keenan Allen",
+"pos": "WR",
+"nfl": "CHI",
+"owner": 7,
+"salary": 8,
+"years": 2,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Emeka Egbuka",
+"pos": "WR",
+"nfl": "TB",
+"owner": 7,
+"salary": 8,
+"years": 2,
+"taxi": false,
+"acquired": "Rookie"
+},
+{
+"player": "Josh Downs",
+"pos": "WR",
+"nfl": "",
+"owner": 7,
+"salary": 6,
+"years": 1,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Dalton Kincaid",
+"pos": "TE",
+"nfl": "",
+"owner": 7,
+"salary": 6,
+"years": 1,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Quentin Johnston",
+"pos": "WR",
+"nfl": "",
+"owner": 7,
+"salary": 5,
+"years": 1,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Blake Corum",
+"pos": "RB",
+"nfl": "LAR",
+"owner": 7,
+"salary": 2,
+"years": 1,
+"taxi": false,
+"acquired": "Rookie"
+},
+{
+"player": "Ty Simpson",
+"pos": "QB",
+"nfl": "",
+"owner": 7,
+"salary": 2,
+"years": 3,
+"taxi": false,
+"acquired": "Rookie"
+},
+{
+"player": "Chris Bell",
+"pos": "WR",
+"nfl": "",
+"owner": 7,
+"salary": 2,
+"years": 3,
+"taxi": false,
+"acquired": "Rookie"
+},
+{
+"player": "Michael Wilson",
+"pos": "WR",
+"nfl": "",
+"owner": 7,
+"salary": 2,
+"years": 1,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Troy Franklin",
+"pos": "WR",
+"nfl": "DEN",
+"owner": 7,
+"salary": 1,
+"years": 1,
+"taxi": false,
+"acquired": "Rookie"
+},
+{
+"player": "Jake Elliott",
+"pos": "K",
+"nfl": "PHI",
+"owner": 7,
+"salary": 1,
+"years": 2,
+"taxi": false,
+"acquired": "FA"
+},
+{
+"player": "Mike Washington",
+"pos": "WR",
+"nfl": "",
+"owner": 7,
+"salary": 1,
+"years": 3,
+"taxi": false,
+"acquired": "Rookie"
+},
+{
+"player": "Jalen Coker",
+"pos": "WR",
+"nfl": "",
+"owner": 7,
+"salary": 1,
+"years": 3,
+"taxi": false,
+"acquired": "FA"
+}
+],
+"dead": [
+{
+"owner": 0,
+"player": "Greg Zuerlein",
+"amount": 0.35
+},
+{
+"owner": 0,
+"player": "Zamir White",
+"amount": 2.8
+},
+{
+"owner": 0,
+"player": "Najee Harris",
+"amount": 5
+},
+{
+"owner": 0,
+"player": "James Conner",
+"amount": 6.5
+},
+{
+"owner": 1,
+"player": "Chig Okonkwo",
+"amount": 0.35
+},
+{
+"owner": 2,
+"player": "Ja'Tavion Sanders",
+"amount": 0.7
+},
+{
+"owner": 2,
+"player": "Juwan Johnson",
+"amount": 0.35
+},
+{
+"owner": 2,
+"player": "Elic Ayomanor",
+"amount": 0.35
+},
+{
+"owner": 2,
+"player": "Chris Rodriguez",
+"amount": 0.35
+},
+{
+"owner": 2,
+"player": "Evan McPherson",
+"amount": 0.35
+},
+{
+"owner": 2,
+"player": "Spencer Rattler",
+"amount": 0.5
+},
+{
+"owner": 5,
+"player": "Brian Robinson",
+"amount": 10
+},
+{
+"owner": 5,
+"player": "Noah Fant",
+"amount": 0.35
+},
+{
+"owner": 5,
+"player": "Kimani Vidal",
+"amount": 0.35
+},
+{
+"owner": 6,
+"player": "Ray Davis",
+"amount": 0.5
+},
+{
+"owner": 6,
+"player": "Ben Sinnott",
+"amount": 1
+},
+{
+"owner": 7,
+"player": "Jalen Milroe",
+"amount": 0.5
+},
+{
+"owner": 7,
+"player": "Jerome Ford",
+"amount": 1.5
+},
+{
+"owner": 7,
+"player": "Keon Coleman",
+"amount": 3
+}
+]
+}

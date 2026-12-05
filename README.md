@@ -1,15 +1,27 @@
-# Cap Room
+# Cap Room · Premier GM League
 
-League app prototype for the Premier GM League. Single-file static site, no build step.
+The league's own app. `index.html` is the landing page and `app.html` is the app.
 
-- `index.html` is the landing page with the interactive walkthrough.
-- `app.html` is the whole app (fonts and data are inside it).
-- `og.jpg` is the link-preview image.
-- `render.yaml` lets Render deploy it as a static site.
+## Two ways to host it
 
-## Deploy on Render
-1. Render → New → Static Site → connect this repo.
-2. Build command: leave blank. Publish directory: `.`
-3. Deploy.
+**Static site (what runs today).** Any static host serves the files as they are. Scores, lineups and standings come live from Sleeper; contracts are the snapshot built into `app.html`. The League office shows as closed.
 
-Contracts come from the league sheet, standings and weekly scores from Sleeper (through Week 12). Live scoring is simulated.
+**League server (sign-in, contract table, transaction log, trades, chat).** `server.js` serves the same files and adds the `/api` routes. It needs Node 20 or newer and a Postgres database.
+
+Render web service settings:
+
+| Setting | Value |
+|---|---|
+| Build command | `npm install` |
+| Start command | `npm start` |
+| `DATABASE_URL` | the Postgres connection string |
+| `SESSION_SECRET` | any long random string (keeps owners signed in) |
+| `ADMIN_KEY` | a passphrase only the commissioner knows |
+| `NODE_ENV` | `production` |
+
+On first start the server creates its tables and imports `seed.json` (220 contracts, dead money, the eight owners). Then open the app, go to **Office → Commissioner: first-time setup**, enter the admin key, and send each owner the personal link it shows.
+
+## Files
+
+- `app.html`, `index.html`, `og.jpg`, icons, `manifest.webmanifest`, `sw.js`: the site
+- `server.js`, `package.json`, `seed.json`: the league server
