@@ -508,6 +508,65 @@ html[data-theme=snow] .rsum button{border:2.5px solid #0a1730;border-left:6px so
 html[data-theme=snow] .rgrp{border-left:6px solid #7fe3ff}html[data-theme=snow] .rgrp.ir{border-left-color:#ff5d73}html[data-theme=snow] .rgrp.tx{border-left-color:#a78bfa}
 html[data-theme=pro] .rsum button{border-radius:3px}
 @media(max-width:700px){.rsum{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* 742: an alternate universe behind the football on the sign */
+#evgband{display:none}
+html.evg[data-theme=snow] #snowband{display:none}
+html.evg[data-theme=snow] #evgband{display:block;position:relative;height:clamp(118px,15vw,176px);overflow:hidden;border-bottom:3px solid #2a1846;background:linear-gradient(180deg,#6cc4fb,#bfe9ff)}
+#evgband svg{display:block;position:absolute;left:50%;top:0;height:100%;width:auto;aspect-ratio:1200/190;transform:translateX(-50%);overflow:visible}
+html.evg[data-theme=snow] #snow{display:none}
+body.tv #evgband,body.printltr #evgband{display:none!important}
+[data-act=evg]:focus-visible{outline:none}[data-act=evg]:hover path:first-of-type{filter:brightness(1.15)}
+html.evg[data-theme=snow]{--flare:#ffd23f;--edge:#2a1846}
+chunky rounded type ---------- */
+html.evg[data-theme=snow]{--night:#2f8fdc;--chalk:#fff;--mute:#ffe9f6;--flare:#ffd23f;--sun:#ff9f1c;--gold:#ffd23f;--ice:#ffb3dc;--up:#6df0a5;--down:#ff7b7b;--edge:rgba(10,23,48,.55);--disp:"Fredoka","Arial Rounded MT Bold","Trebuchet MS",sans-serif;--serif:"Fredoka","Arial Rounded MT Bold",sans-serif;--script:"Fredoka","Arial Rounded MT Bold",sans-serif;background:#2f8fdc}
+html.evg[data-theme=snow] body{background:linear-gradient(180deg,#4a2c8f 0,#2b8be0 55%,#49a9ec 100%) fixed;color:#fff}
+html.evg[data-theme=snow] h1,html.evg[data-theme=snow] h2{font-family:var(--disp);font-weight:700;font-style:normal;text-transform:none;letter-spacing:0;line-height:1.02;background:none;-webkit-text-fill-color:#fff;color:#fff;filter:none;text-shadow:3px 3px 0 #2a1846}
+html.evg[data-theme=snow] .glass{background:#3b2470;border:3px solid #2a1846;border-radius:18px;box-shadow:6px 6px 0 #2a1846;-webkit-backdrop-filter:none;backdrop-filter:none}
+html.evg[data-theme=snow] button,html.evg[data-theme=snow] .btn,html.evg[data-theme=snow] .pill,html.evg[data-theme=snow] .ib{border:2.5px solid #2a1846;box-shadow:3px 3px 0 #2a1846;border-radius:12px;background:#53349a;color:#fff;transform:none}
+html.evg[data-theme=snow] button:hover,html.evg[data-theme=snow] .btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 #2a1846}
+html.evg[data-theme=snow] button:active,html.evg[data-theme=snow] .btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #2a1846}
+html.evg[data-theme=snow] button.go,html.evg[data-theme=snow] .go,html.evg[data-theme=snow] .btn.go,html.evg[data-theme=snow] .atabs button.on,html.evg[data-theme=snow] button.sm.on,html.evg[data-theme=snow] .ib[aria-pressed="true"]{background:var(--flare);color:#2a1846;border-color:#2a1846;box-shadow:3px 3px 0 #2a1846;filter:none}
+html.evg[data-theme=snow] .note,html.evg[data-theme=snow] .callout{background:#3b2470;border:2.5px solid #2a1846;border-radius:12px;color:#fff}
+html.evg[data-theme=snow] header{background:#4a2c8f;border-bottom:3px solid #2a1846;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+html.evg[data-theme=snow] .brand{font:700 26px/1 var(--disp);letter-spacing:0;text-shadow:2px 2px 0 #2a1846}
+html.evg[data-theme=snow] nav a{font:600 13px var(--disp);letter-spacing:0;text-transform:none;color:#fff3fa;border-radius:12px;border:2.5px solid transparent;padding:7px 12px;transform:none!important}
+html.evg[data-theme=snow] nav a.on{background:var(--flare);color:#2a1846;border-color:#2a1846;box-shadow:3px 3px 0 #2a1846}
+html.evg[data-theme=snow] nav a.on svg{color:#2a1846;filter:none}
+html.evg[data-theme=snow] .tape{background:#3b2470;border-top:3px solid #2a1846;border-bottom:3px solid #2a1846}
+html.evg[data-theme=snow] .wire{clip-path:none;background:var(--flare);color:#2a1846;font:700 12px var(--disp);letter-spacing:.02em;text-transform:none;border-right:3px solid #2a1846}
+html.evg[data-theme=snow] .hero{background:#3b2470}
+html.evg[data-theme=snow] .sc{font:700 clamp(50px,9vw,104px)/.9 var(--disp);letter-spacing:-.01em;transform:none;text-shadow:4px 4px 0 #2a1846}
+html.evg[data-theme=snow] .wpbar{box-shadow:none;border:2.5px solid #2a1846;height:16px}
+html.evg[data-theme=snow] .atabs{background:#3b2470;border:3px solid #2a1846;box-shadow:4px 4px 0 #2a1846}
+html.evg[data-theme=snow] .pill.live{background:#3b2470}
+html.evg[data-theme=snow] .aw,html.evg[data-theme=snow] .gm,html.evg[data-theme=snow] .mvt,html.evg[data-theme=snow] .shs,html.evg[data-theme=snow] .abid{border:2.5px solid #2a1846;box-shadow:4px 4px 0 #2a1846;border-radius:14px}
+html.evg[data-theme=snow] .aw{background:#53349a}
+html.evg[data-theme=snow] .mvt{background:#3b2470}
+html.evg[data-theme=snow] .awg{border:2.5px solid #2a1846;box-shadow:none}
+html.evg[data-theme=snow] .fbox,html.evg[data-theme=snow] .abox,html.evg[data-theme=snow] #drawer{background:#3b2470;border:3px solid #2a1846;border-radius:18px;box-shadow:8px 8px 0 #2a1846}
+html.evg[data-theme=snow] .toast{background:var(--flare);color:#2a1846;border:2.5px solid #2a1846;border-radius:12px;box-shadow:4px 4px 0 #2a1846;font-family:var(--disp)}
+html.evg[data-theme=snow] #boot{background:#2f8fdc}
+html.evg[data-theme=snow] .lgt td:first-child,html.evg[data-theme=snow] .lgt th:first-child{background:#3b2470}
+html.evg[data-theme=snow] .lgt tr.me td:first-child{background:#53349a}
+html.evg[data-theme=snow] .lk{border:2px solid #2a1846}
+html.evg[data-theme=snow] #take::before{background:var(--flare);border-top:4px solid #2a1846;border-bottom:4px solid #2a1846}
+html.evg[data-theme=snow] .tkb,html.evg[data-theme=snow] .tkb .eyebrow{color:#2a1846}
+html.evg[data-theme=snow] .foot{color:#2a1846;border-top:0}
+html.evg[data-theme=snow] .foot a{color:#2a1846}
+html.evg[data-theme=snow] main>.note,html.evg[data-theme=snow] #view>.note{box-shadow:4px 4px 0 #2a1846}
+@media(max-width:700px){html.evg[data-theme=snow] nav{background:#3b2470;border-top:3px solid #2a1846;box-shadow:none}}
+@media(max-width:700px){html.evg[data-theme=snow] nav a{border:0;font-size:8px;padding:6px 0 3px;box-shadow:none!important;background:none!important;color:#ffe9f6}}
+@media(max-width:700px){html.evg[data-theme=snow] header{background:#4a2c8f}}
+@media(max-width:700px){html.evg[data-theme=snow] .glass{box-shadow:4px 4px 0 #2a1846}}
+html.evg[data-theme=snow] .gdg,html.evg[data-theme=snow] .gdmu{border:2.5px solid #2a1846;background:#53349a}
+html.evg[data-theme=snow] .gdg.in{background:#6443b3;border-color:var(--flare)}
+html.evg[data-theme=snow] .lgm,html.evg[data-theme=snow] .law{border:2.5px solid #2a1846;background:#53349a}
+html.evg[data-theme=snow] .mt{border:2.5px solid #2a1846;background:#53349a;box-shadow:3px 3px 0 #2a1846}
+html.evg[data-theme=snow] .salist>div,html.evg[data-theme=snow] .sablock,html.evg[data-theme=snow] .sarooms span,html.evg[data-theme=snow] .saboard span{background:#53349a;border:2px solid #2a1846}
+html.evg[data-theme=snow] .rsum button{border:2.5px solid #2a1846;border-left:6px solid var(--flare);background:#53349a}
+html.evg[data-theme=snow] .rsum .bn{border-left-color:#ff9fd3}
+html.evg[data-theme=snow] .rgrp{border-left:6px solid #ff9fd3}
 .card u{cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px;color:var(--chalk)}
 
 body{overflow-x:hidden}h2{overflow-wrap:anywhere}.head>*,.dealrow>*,.rank>*,.mrow>*,.kv>*{min-width:0}.kv>span:last-child{text-align:right}
@@ -561,7 +620,25 @@ table th{font:600 11px var(--mono);letter-spacing:.1em}table td{font-size:13px}
 <path d="M478 112H722" stroke="#6b4423" stroke-width="1.5" opacity=".6"/>
 <text x="600" y="113" text-anchor="middle" font-family="Fredoka,Arial Rounded MT Bold,Trebuchet MS,sans-serif" font-weight="700" font-size="27" fill="#fff3d6" stroke="#0a1730" stroke-width="5" paint-order="stroke" stroke-linejoin="round" letter-spacing=".5">PREMIER GM LEAGUE</text>
 <text x="600" y="135" text-anchor="middle" font-family="Fredoka,Arial Rounded MT Bold,Trebuchet MS,sans-serif" font-weight="600" font-size="14" fill="#ffd23f" letter-spacing="3">HOME OF THE CAP ROOM</text>
-<g transform="translate(600 68) rotate(-10)"><path d="M-17 0Q0 -13 17 0Q0 13 -17 0Z" fill="#a85a28" stroke="#0a1730" stroke-width="2.5"/><path d="M-7 0H7M-4 -3V3M0 -3.5V3.5M4 -3V3" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></g>
+<g transform="translate(600 68) rotate(-10)" data-act="evg" style="cursor:pointer" role="button" tabindex="0" aria-label="A football on the sign"><circle r="26" fill="transparent"/><path d="M-17 0Q0 -13 17 0Q0 13 -17 0Z" fill="#a85a28" stroke="#0a1730" stroke-width="2.5"/><path d="M-7 0H7M-4 -3V3M0 -3.5V3.5M4 -3V3" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></g>
+</svg></div><div id="evgband"><svg viewBox="0 0 1200 190" preserveAspectRatio="xMidYMax meet" overflow="visible" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A sunny street of houses with a wooden sign reading 742 Evergreen">
+<defs><g id="evh" stroke="#2a1846" stroke-width="3" stroke-linejoin="round">
+<path d="M-40 150Q150 96 340 132T720 118T1010 136T1240 122V190H-40Z" fill="#6fd06a"/>
+<g><rect x="70" y="104" width="92" height="52" fill="#ffb86b"/><path d="M60 106L116 70L172 106Z" fill="#b5533c"/><rect x="104" y="126" width="20" height="30" fill="#7a3f24"/><rect x="80" y="116" width="16" height="14" fill="#bfe9ff"/><rect x="134" y="116" width="16" height="14" fill="#bfe9ff"/></g>
+<g><rect x="226" y="96" width="110" height="58" fill="#9fd8ff"/><path d="M214 98L281 58L348 98Z" fill="#5a4aa8"/><rect x="270" y="122" width="22" height="32" fill="#7a3f24"/><rect x="238" y="110" width="18" height="16" fill="#fff6c9"/><rect x="306" y="110" width="18" height="16" fill="#fff6c9"/><rect x="300" y="48" width="14" height="26" fill="#b5533c"/></g>
+<g><rect x="842" y="100" width="104" height="54" fill="#ffd9ec"/><path d="M832 102L894 64L956 102Z" fill="#3f9a6b"/><rect x="884" y="124" width="20" height="30" fill="#7a3f24"/><rect x="854" y="112" width="16" height="14" fill="#bfe9ff"/><rect x="918" y="112" width="16" height="14" fill="#bfe9ff"/></g>
+<g><rect x="1010" y="106" width="96" height="50" fill="#d9c7ff"/><path d="M1000 108L1058 74L1116 108Z" fill="#e0703f"/><rect x="1048" y="128" width="20" height="28" fill="#7a3f24"/><rect x="1020" y="118" width="16" height="14" fill="#fff6c9"/><rect x="1080" y="118" width="16" height="14" fill="#fff6c9"/></g>
+<g fill="#3f9a6b"><circle cx="196" cy="128" r="20"/><circle cx="386" cy="126" r="24"/><circle cx="800" cy="124" r="22"/><circle cx="978" cy="130" r="18"/><circle cx="1160" cy="128" r="22"/></g>
+<g stroke-width="2.5" fill="#fff"><ellipse cx="170" cy="34" rx="46" ry="15"/><ellipse cx="206" cy="26" rx="30" ry="14"/><ellipse cx="930" cy="30" rx="50" ry="15"/><ellipse cx="968" cy="40" rx="34" ry="12"/><ellipse cx="460" cy="48" rx="34" ry="11"/></g>
+<path d="M-40 166Q300 150 620 162T1240 156V190H-40Z" fill="#8fe085"/>
+<g fill="#fff" stroke-width="2"><path d="M30 176V160l5-6 5 6v16ZM52 176V160l5-6 5 6v16ZM74 176V160l5-6 5 6v16ZM96 176V160l5-6 5 6v16ZM118 176V160l5-6 5 6v16ZM140 176V160l5-6 5 6v16ZM162 176V160l5-6 5 6v16ZM184 176V160l5-6 5 6v16ZM206 176V160l5-6 5 6v16ZM228 176V160l5-6 5 6v16ZM250 176V160l5-6 5 6v16ZM272 176V160l5-6 5 6v16ZM294 176V160l5-6 5 6v16ZM316 176V160l5-6 5 6v16ZM338 176V160l5-6 5 6v16ZM360 176V160l5-6 5 6v16ZM382 176V160l5-6 5 6v16Z"/><path d="M820 176V160l5-6 5 6v16ZM842 176V160l5-6 5 6v16ZM864 176V160l5-6 5 6v16ZM886 176V160l5-6 5 6v16ZM908 176V160l5-6 5 6v16ZM930 176V160l5-6 5 6v16ZM952 176V160l5-6 5 6v16ZM974 176V160l5-6 5 6v16ZM996 176V160l5-6 5 6v16ZM1018 176V160l5-6 5 6v16ZM1040 176V160l5-6 5 6v16ZM1062 176V160l5-6 5 6v16ZM1084 176V160l5-6 5 6v16ZM1106 176V160l5-6 5 6v16ZM1128 176V160l5-6 5 6v16ZM1150 176V160l5-6 5 6v16Z"/></g></g></defs>
+<use href="#evh" x="-1200"/><use href="#evh" x="1200"/><use href="#evh"/>
+<g stroke="#2a1846" stroke-width="3" stroke-linejoin="round"><circle cx="1090" cy="22" r="0" fill="none"/>
+<rect x="452" y="60" width="16" height="118" fill="#8a5a2b"/><rect x="732" y="60" width="16" height="118" fill="#8a5a2b"/><rect x="436" y="52" width="328" height="16" rx="4" fill="#a66a33"/>
+<rect x="480" y="84" width="240" height="72" rx="10" fill="#a66a33"/><rect x="488" y="92" width="224" height="56" rx="6" fill="#7a4a22" stroke-width="2"/></g>
+<text x="600" y="121" text-anchor="middle" font-family="var(--disp)" font-weight="700" font-size="27" fill="#ffd23f" stroke="#2a1846" stroke-width="5" paint-order="stroke" letter-spacing="1">742 EVERGREEN</text>
+<text x="600" y="140" text-anchor="middle" font-family="var(--disp)" font-weight="600" font-size="10.5" fill="#ffe9f6" textLength="196" lengthAdjust="spacing">THE OTHER PREMIER GM LEAGUE</text>
+<g transform="translate(600 68) rotate(-8)" data-act="evg" style="cursor:pointer" role="button" tabindex="0" aria-label="Go back to the usual universe"><circle r="26" fill="transparent"/><path d="M-19 0a19 12 0 1 0 38 0a19 12 0 1 0 -38 0ZM-6 0a6 3.5 0 1 0 12 0a6 3.5 0 1 0 -12 0Z" fill="#e9a55b" stroke="#2a1846" stroke-width="2.5" fill-rule="evenodd"/><path d="M-18 -2a19 11 0 0 1 36 0q-4 5 -9 2t-9 3t-9 -2t-9 -3ZM-6 0a6 3.5 0 1 0 12 0a6 3.5 0 1 0 -12 0Z" fill="#ff7ac0" stroke="#2a1846" stroke-width="2" fill-rule="evenodd"/><g stroke-width="2" stroke-linecap="round"><path d="M-11 -6l3 1" stroke="#ffd23f"/><path d="M9 -7l3 2" stroke="#7fe3ff"/><path d="M0 -9l2 -1" stroke="#fff"/><path d="M-3 -6l1 2" stroke="#6df0a5"/><path d="M12 -2l2 1" stroke="#fff"/></g></g>
 </svg></div>
 <div id="verdict" aria-live="polite"></div>
 <main id="view"></main>
@@ -1537,6 +1614,11 @@ addEventListener('hashchange',()=>{fxEl('more').hidden=true;moreMark()});fxEl('m
 (()=>{let sx=null,sy=0;drawer.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
 drawer.addEventListener('touchend',e=>{const t=e.changedTouches[0];if(sx!=null&&t.clientX-sx>70&&Math.abs(t.clientY-sy)<60)closeDrawer();else if(e.target.closest&&e.target.closest('[data-act=closeP]')&&Math.abs(t.clientX-sx)<12&&Math.abs(t.clientY-sy)<12){e.preventDefault();closeDrawer()}sx=null});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&drawer.classList.contains('open'))closeDrawer()})})();
+
+/* 742 easter egg: the football on the sign opens a sunnier universe, the donut brings you back */
+Object.assign(EX,{evg(){const h=document.documentElement,on=!h.classList.contains('evg');h.classList.toggle('evg',on);try{sessionStorage.setItem('pgm-evg',on?'1':'')}catch(e){}toast(on?'Welcome to 742. Same league, sunnier universe.':'Back to the snow.');if(typeof beep==='function')beep()}});
+try{if(sessionStorage.getItem('pgm-evg'))document.documentElement.classList.add('evg')}catch(e){}
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[data-act=evg]')){e.preventDefault();EX.evg()}});
 setTimeout(apiBoot,20);
 
 /* ---------- game day hub: live NFL scoreboard tied to the league's fantasy lineups ---------- */
