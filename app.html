@@ -351,6 +351,8 @@ body[data-game="down"] .veil{filter:brightness(.82) saturate(.8)}.veil{transitio
 .ofchat{display:grid;gap:8px;max-height:320px;overflow:auto;margin-top:10px}.ofchat>div{padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.05)}.ofchat p{margin:4px 0 0;font-size:14px;overflow-wrap:anywhere}#oflinkout{overflow-wrap:anywhere;font-family:var(--mono);font-size:12px}
 .ofset{margin-top:14px}.ofset summary{cursor:pointer;font:600 12px var(--body);color:var(--ice)}.ofl{display:grid;grid-template-columns:70px minmax(0,1fr);gap:10px;padding:6px 0;border-top:1px solid var(--edge);font-size:13px}.ofl code{font:500 11px var(--mono);overflow-wrap:anywhere;user-select:all}
 @media(max-width:700px){header .bar .ib{width:30px;height:30px}header .bar{gap:8px 5px}}
+.tape #tape{display:flex;width:max-content;padding:0;animation:none}.tape #tape>div{flex:none;display:block;padding:7px 0;animation:tape2 38s linear infinite;-webkit-backface-visibility:hidden;backface-visibility:hidden}@keyframes tape2{to{transform:translate3d(-100%,0,0)}}
+.tps{display:none}@media(max-width:700px){.tpl{display:none}.tps{display:inline}.gap+.chips,.gap .chips{gap:6px}button[data-act="partner"]{flex:1 1 40%;text-align:center;padding:9px 6px}}
 .card u{cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px;color:var(--chalk)}
 
 body{overflow-x:hidden}h2{overflow-wrap:anywhere}.head>*,.dealrow>*,.rank>*,.mrow>*,.kv>*{min-width:0}.kv>span:last-child{text-align:right}
@@ -595,7 +597,7 @@ trades(){const sal=a=>sum(a,i=>P[i].sal),val=a=>sum(a,i=>P[i].price),pt=tr.p;
   const gc=g=>g==='A'?'var(--up)':g==='D'?'var(--down)':g==='C'?'var(--gold)':g==='–'?'rgba(255,255,255,.3)':'var(--ice)';
   const list=(ti,key)=>roster(ti).sort((a,b)=>b.price-a.price).map(p=>`<button class="pick ${tr[key].includes(p.id)?'on':''}" data-act="${key}" data-id="${p.id}"><span class="pos ${p.pos}">${p.pos}</span><span class="nm">${p.name}</span><span class="num">${$(p.sal)} <small>${p.yrs}y · ${f1(p.price)}</small></span></button>`).join('');
   const names=a=>a.map(i=>P[i].name).join(', ')||'nothing',g1=grade(val(tr.get),val(tr.give)),g2=grade(val(tr.give),val(tr.get));
-  V.innerHTML=`<div class="gap"><span class="eyebrow">Pick a trade partner</span><h2>Trade desk</h2><p class="note">The Week 12 trade deadline has passed. Offers built here are previews until trading reopens.</p><div class="chips">${T.map((t,i)=>i!==ME?`<button class="${i===pt?'on':''}" data-act="partner" data-id="${i}">${t.n} · ${$(room(i))} room</button>`:'').join('')}</div></div>
+  V.innerHTML=`<div class="gap"><span class="eyebrow">Pick a trade partner</span><h2>Trade desk</h2><p class="note">The Week 12 trade deadline has passed. Offers built here are previews until trading reopens.</p><div class="chips">${T.map((t,i)=>i!==ME?`<button class="${i===pt?'on':''}" data-act="partner" data-id="${i}"><span class="tpl">${t.n}</span><span class="tps">${t.own||t.n}</span> · ${$(room(i))}<span class="tpl"> room</span></button>`:'').join('')}</div></div>
   <div class="cols three"><section class="glass"><div class="dealrow">${crest(ME,30)}<h3>You send</h3></div><div style="margin-top:10px">${list(ME,'give')}</div></section>
   <section class="glass"><div class="dealrow">${crest(pt,30)}<h3>You get from ${T[pt].n}</h3></div><div style="margin-top:10px">${list(pt,'get')}</div></section>
   <aside class="ticket"><div><span class="eyebrow">Live deal check</span></div>
@@ -651,7 +653,7 @@ ledger(){const yr=(ti,k)=>k?sum(roster(ti).filter(p=>p.yrs>k),p=>p.sal):payroll(
 function renderTape(){const mv=P.filter(p=>p.team>=0).sort((a,b)=>Math.abs(chg(b))-Math.abs(chg(a))).slice(0,8);
   const s=M.map(m=>{const w=wp(m),L=T[w>=.5?m.a:m.b];return`<span>${T[m.a].ab} ${f1(score(m.a))} · ${T[m.b].ab} ${f1(score(m.b))} <b style="color:${L.c}">${L.ab} ${(Math.max(w,1-w)*100).toFixed(0)}%</b></span>`}).join('')+
     mv.map(p=>`<span>${p.name} ${f1(p.price)} <b class="${cls(chg(p))}">${pc(chg(p))}</b></span>`).join('');
-  document.getElementById('tape').innerHTML=s+s}
+  document.getElementById('tape').innerHTML='<div>'+s+'</div><div>'+s+'</div>'}
 function route(){const h=location.hash.slice(1);return views[h]?h:'live'}
 function go(){const r=route();document.querySelectorAll('#nav a').forEach(a=>{const on=a.hash==='#'+r;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});views[r]();V.classList.remove('in');void V.offsetWidth;V.classList.add('in');{const w=document.getElementById('wipe');w.classList.remove('go');void w.offsetWidth;w.classList.add('go')}window.scrollTo(0,0)}
 /* ---------- season so far (sample, simulated once so every chart agrees) ---------- */
