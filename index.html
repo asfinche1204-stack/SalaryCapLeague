@@ -8,6 +8,7 @@
 <meta name="darkreader-lock">
 <meta name="theme-color" content="#140a2a">
 <title>Cap Room</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Cap Room"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="artifact-thumbnail" href="og.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2072%27%3E%3Cpath%20d%3D%27M32%202%2060%2012V38C60%2054%2048%2064%2032%2070%2016%2064%204%2054%204%2038V12Z%27%20fill%3D%27%2314163a%27%20stroke%3D%27%23ff6a2b%27%20stroke-width%3D%274%27/%3E%3Ctext%20x%3D%2732%27%20y%3D%2745%27%20text-anchor%3D%27middle%27%20font-family%3D%27Arial%20Black%2Csans-serif%27%20font-weight%3D%27900%27%20font-size%3D%2719%27%20fill%3D%27%23fff%27%3EPGM%3C/text%3E%3C/svg%3E">
 <meta name="description" content="Cap Room is the Premier GM League's own app: contracts, cap, trades, live win tape and league history. Take the interactive tour.">
@@ -227,6 +228,7 @@ show(0);
     if(pat){x.globalAlpha=.07;x.fillStyle=pat;x.save();x.translate(Math.random()*-180,Math.random()*-180);x.fillRect(0,0,W+180,H+180);x.restore();x.globalAlpha=1}
     if(!still)requestAnimationFrame(draw)}
   let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{build();if(still)draw()},120)});build();draw();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{build();if(still)draw()})})();
-</script>
+
+if('serviceWorker'in navigator&&/onrender\.com$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
 </body>
 </html>

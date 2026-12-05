@@ -8,6 +8,7 @@
 <meta name="darkreader-lock">
 <meta name="theme-color" content="#140a2a">
 <title>Cap Room League App</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Cap Room"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="artifact-thumbnail" href="og.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2072%27%3E%3Cpath%20d%3D%27M32%202%2060%2012V38C60%2054%2048%2064%2032%2070%2016%2064%204%2054%204%2038V12Z%27%20fill%3D%27%2314163a%27%20stroke%3D%27%23ff6a2b%27%20stroke-width%3D%274%27/%3E%3Ctext%20x%3D%2732%27%20y%3D%2745%27%20text-anchor%3D%27middle%27%20font-family%3D%27Arial%20Black%2Csans-serif%27%20font-weight%3D%27900%27%20font-size%3D%2719%27%20fill%3D%27%23fff%27%3EPGM%3C/text%3E%3C/svg%3E">
 <meta name="description" content="Cap Room: the home of our 8-team salary-cap dynasty league. Live win tape, contracts, trades, player exchange and the league newsroom.">
@@ -424,7 +425,7 @@ const $=n=>'$'+(Math.round(n*100)/100).toFixed(n%1?2:0),f1=n=>n.toFixed(1),pc=n=
 const roster=ti=>P.filter(p=>p.team===ti);
 const deadSum=ti=>sum(T[ti].dead,d=>d[1]),capSal=ti=>sum(roster(ti).filter(p=>!p.tx),p=>p.sal),room=ti=>+(T[ti].room0-(capSal(ti)-T[ti].base)-(deadSum(ti)-T[ti].dead0)).toFixed(2),payroll=ti=>CAP-room(ti);
 const tval=ti=>sum(roster(ti),p=>p.price),topen=ti=>sum(roster(ti),p=>p.open);
-const starters=ti=>T[ti].lineup.filter(x=>x!=null).map(i=>P[i]),score=ti=>sum(starters(ti),p=>p.pts);
+const starters=ti=>T[ti].lineup.filter(x=>x!=null).map(i=>P[i]),score=ti=>sum(starters(ti),p=>p.pts)+(typeof CARRY!=='undefined'&&CARRY[ti]||0);
 const chg=p=>(p.price-p.open)/p.open,cls=n=>n>=0?'up':'down';
 
 /* ---------- live simulation (stands in for the stats feed) ---------- */
@@ -533,7 +534,7 @@ live(){const m=M[selM],w=wp(m),A=T[m.a],B=T[m.b],L=w>=.5?A:B;
   const side=ti=>`<section class="glass"><div class="head"><div class="dealrow">${crest(ti,30)}<h3>${T[ti].n}</h3></div><span class="pts" id="tt${ti}">${f1(score(ti))}</span></div><div style="margin-top:12px">${T[ti].lineup.map((id,i)=>{if(id==null)return`<div class="prow"><span class="slot">${({FX:'FLEX',SF:'SFLX'})[SLOTS[i]]||SLOTS[i]}</span><span></span><span class="mute">Empty slot</span><span></span></div>`;const p=P[id];
     return`<div class="prow" data-p="${id}" style="cursor:pointer"><span class="slot">${({FX:'FLEX',SF:'SFLX'})[SLOTS[i]]||SLOTS[i]}</span><span class="pos ${p.pos}">${p.pos}</span><span><b>${p.name}</b> <small>${p.tm}</small><span class="pbar"><b id="pb${id}" style="width:${Math.min(100,p.pts/(p.proj*1.25)*100).toFixed(0)}%;background:${T[ti].c}"></b></span></span><span class="pts" id="pp${id}">${f1(p.pts)}</span></div>`}).join('')}</div></section>`;
   V.innerHTML=`<div class="cols"><section class="glass hero" style="--a:${A.c};--b:${B.c}">
-    <div class="head"><span class="eyebrow">${LIVE.on?"Week "+CURW+" · live from Sleeper":"Week 13 · simulated from Sleeper projections"}</span><span class="pill live" id="hclk">${clock()}</span></div>
+    <div class="head"><span class="eyebrow">${LIVE.on?"Week "+CURW+" · live from Sleeper"+(Object.keys(CARRY).length?" · two-week final, Week "+(CURW-1)+" points included":""):"Week 13 · simulated from Sleeper projections"}</span><span class="pill live" id="hclk">${clock()}</span></div>
     <div class="board"><div class="side" style="--c:${A.c}"><div class="id">${crest(m.a,56)}<div><div class="tn">${A.n}</div><small>${A.own} · ${A.rec}</small></div></div><div class="sc" id="sa" style="--c:${A.c}">${f1(score(m.a))}</div></div>
       <div class="vs"><span class="eyebrow">Win odds</span><b id="odds" style="color:${L.c}">${(Math.max(w,1-w)*100).toFixed(0)}%</b><small id="oddl">${L.ab}</small></div>
       <div class="side r" style="--c:${B.c}"><div class="id">${crest(m.b,56)}<div><div class="tn">${B.n}</div><small>${B.own} · ${B.rec}</small></div></div><div class="sc" id="sb" style="--c:${B.c}">${f1(score(m.b))}</div></div></div>
@@ -648,7 +649,7 @@ const stand=()=>RK[WK-1];
 /* ---------- 10,000 seasons ---------- */
 let pk=[null,null,null,null],running=false,BOOM=[],snd=false,AC=null,focus=null,runT=0;
 const blank=()=>({po:T.map(()=>0),one:T.map(()=>0),ti:T.map(()=>0),fi:T.map(()=>0),n:0});
-function simulate(n,acc,adj){const avg=T.map((t,i)=>t.pf/WK+(adj?adj[i]:0)),pw=M.map((m,i)=>pk[i]==='A'?1:pk[i]==='B'?0:wp(m)),g=(a,b)=>avg[a]+nrm()*18>=avg[b]+nrm()*18?a:b,g2=(a,b)=>avg[a]*2+nrm()*25>=avg[b]*2+nrm()*25?a:b;
+function simulate(n,acc,adj){if(LIVE.on&&LIVE.brk&&LIVE.brk.length&&CURW>=LIVE.pws&&brkOrd())return simPlay(n,acc,adj);const avg=T.map((t,i)=>t.pf/WK+(adj?adj[i]:0)),pw=M.map((m,i)=>pk[i]==='A'?1:pk[i]==='B'?0:wp(m)),g=(a,b)=>avg[a]+nrm()*18>=avg[b]+nrm()*18?a:b,g2=(a,b)=>avg[a]*2+nrm()*25>=avg[b]*2+nrm()*25?a:b;
   for(let k=0;k<n;k++){const W=T.map(t=>t.w),PF=T.map(t=>t.pf);
     (REGM?M:[]).forEach((m,i)=>{Math.random()<pw[i]?W[m.a]++:W[m.b]++;PF[m.a]+=avg[m.a]+nrm()*8;PF[m.b]+=avg[m.b]+nrm()*8});
     FUT.forEach(wk=>wk.forEach(([a,b])=>{const x=avg[a]+nrm()*20,y=avg[b]+nrm()*20;PF[a]+=x;PF[b]+=y;x>=y?W[a]++:W[b]++}));
@@ -839,7 +840,7 @@ function a2boom(){const st=T.map((t,i)=>{const a=S[i],mu=sum(a,v=>v)/a.length,sd
 
 /* 6. road to the title */
 function a2now(){const k=pk.join()+'|'+WK;if(!NOWSIM||NOWSIM.k!==k||Date.now()-NOWAT>20000){NOWSIM=simulate(3000,blank());NOWSIM.k=k;NOWAT=Date.now()}return NOWSIM}
-function a2road(){const N=a2now(),o=stand(),avg=T.map(t=>t.pf/WK),p1=(a,b)=>a2phi((avg[a]-avg[b])/25.5),p2=(a,b)=>a2phi(2*(avg[a]-avg[b])/35.4),pct=v=>(v*100).toFixed(0)+'%',
+function a2road(){const N=a2now(),o=brkOrd()||stand(),avg=T.map(t=>t.pf/WK),p1=(a,b)=>a2phi((avg[a]-avg[b])/25.5),p2=(a,b)=>a2phi(2*(avg[a]-avg[b])/35.4),pct=v=>(v*100).toFixed(0)+'%',
   row=(ti,seed,p)=>`<div class="br${p>=.5?' fav':''}"><span class="sd">${seed}</span>${crest(ti,20)}<b>${T[ti].n}</b><span class="num">${pct(p)}</span></div>`,
   semi=(a,b,sa,sb)=>{const p=p1(a,b);return`<div class="gm"><span class="eyebrow">Semifinal · Week 15</span>${row(a,sa,p)}${row(b,sb,1-p)}</div>`},
   f1t=p1(o[0],o[3])>=.5?o[0]:o[3],f2t=p1(o[1],o[2])>=.5?o[1]:o[2],pf=p2(f1t,f2t),ch=T.map((_,i)=>i).sort((a,b)=>N.ti[b]-N.ti[a])[0],ord=T.map((_,i)=>i).sort((a,b)=>N.ti[b]-N.ti[a]||N.po[b]-N.po[a]),
@@ -1062,7 +1063,7 @@ function applyWeek(list,first){const by={};list.forEach(x=>by[x.roster_id]=x);co
   const before=M.map(m=>m.h.length?m.h[m.h.length-1].w:wp(m)),evs=[];
   LIVE.ros.forEach(r=>{const ti=RID.indexOf(r.roster_id);if(ti<0)return;const mu=by[r.roster_id]||{},st=mu.starters||r.starters||[],pp=mu.players_points||{},t=T[ti],tx=new Set(r.taxi||[]),ss=new Set(st);
     t.lineup=SLOTS.map((_,k)=>pidFor(st[k],ti));t.taxi=(r.taxi||[]).map(s=>pidFor(s,ti)).filter(x=>x!=null);t.bench=(r.players||[]).filter(s=>!ss.has(s)&&!tx.has(s)).map(s=>pidFor(s,ti)).filter(x=>x!=null);
-    (r.players||[]).forEach(s=>{const id=pidFor(s,ti);if(id==null)return;const p=P[id],v=+(pp[s]||0),d=v-p.pts;if(!first&&ss.has(s)&&Math.abs(d)>=.1)evs.push({p,ti,d,v});p.pts=v})});
+    (r.players||[]).forEach(s=>{const id=pidFor(s,ti);if(id==null)return;const p=P[id],v=+(pp[s]||0),d=v-p.pts;if(LIVE.proj&&LIVE.proj.m[s]!=null){p.proj=LIVE.proj.m[s];p.real=true}if(!first&&ss.has(s)&&Math.abs(d)>=.1)evs.push({p,ti,d,v});p.pts=v})});
   M.forEach((m,i)=>{const w=wp(m),sa=score(m.a),sb=score(m.b),l=m.h[m.h.length-1];if(!m.h.length)m.h.push({g:0,w:before[i],sa:0,sb:0});if(!l||l.sa!==sa||l.sb!==sb||G>=1)m.h.push({g:G,w,sa,sb});
     const mine=evs.filter(e=>e.ti===m.a||e.ti===m.b).sort((a,b)=>Math.abs(b.d)-Math.abs(a.d)),dw=w-before[i];
     mine.forEach((e,k)=>{const sw=k===0?dw:0;feed.unshift({t:hhmm(Date.now()),ti:e.ti,name:e.p.name,txt:(e.d>0?'scores, now at ':'corrected to ')+f1(e.v)+' points',d:e.d,dw:sw,m:i});fxEvent(e.ti,e.d,i,sw);if(k===0&&Math.abs(dw)>.045){m.ev.push({g:G,w,dw,nm:e.p.name.split(' ').slice(-1)[0],txt:e.p.name+' '+(e.d>0?'+':'')+f1(e.d)});boom(T[e.ti].c)}})});
@@ -1078,18 +1079,34 @@ async function syncAll(manual){if(LIVE.busy)return;LIVE.busy=true;try{
   SL.length=0;for(let w=1;w<=reg;w++)SL.push(mw[w].filter(x=>x.matchup_id!=null).map(x=>[x.roster_id,x.matchup_id,+(x.points||0)]));if(!SL.length)throw new Error('No completed weeks on Sleeper yet');
   FUT=[];for(let w=cur+1;w<=pws-1;w++)FUT.push(idx(w));REGM=cur<=pws-1&&done<cur;
   LIVE.ros=ros;LIVE.raw={synced:new Date().toISOString(),state:st,league:{league_id:lg.league_id,name:lg.name,season:lg.season,settings:lg.settings,scoring_settings:lg.scoring_settings,roster_positions:lg.roster_positions},rosters:ros,teams:us.map(u=>({user_id:u.user_id,team_name:u.metadata&&u.metadata.team_name||''})),matchups:mw};
-  LIVE.done=done;LIVE.pws=pws;CURW=cur;G=g;await loadSched();buildSeason();LIVE.on=true;LIVE.err='';LIVE.at=LIVE.full=Date.now();applyWeek(mw[cur]||[],true);
+  LIVE.done=done;LIVE.pws=pws;CURW=cur;G=g;LIVE.pws=pws;await loadSched();await loadExtras(mw,pws);buildSeason();LIVE.on=true;LIVE.err='';LIVE.at=LIVE.full=Date.now();applyWeek(mw[cur]||[],true);
   BASE=simulate(4000,blank());ODDS=BASE;NOWSIM=null;ODW=null;rw=0;renderTape();setClock();views[route()]();if(manual)toast('Synced with Sleeper at '+hhmm(LIVE.at))
  }catch(err){LIVE.err=(err&&err.name==='AbortError'?'Sleeper took too long to answer':String(err&&err.message||err));setClock();if(manual||route()==='audit'){toast('Sync failed: '+LIVE.err);if(route()==='audit')views.audit()}}finally{LIVE.busy=false}}
 async function loadSched(){try{const all=await jget('https://api.sleeper.app/schedule/nfl/regular/'+LIVE.raw.league.season),m={};let n=0,d=0;all.forEach(g=>{if(g.week===CURW){m[g.home]=m[g.away]=g.status;n++;d+=g.status==='complete'?1:g.status==='pre_game'?0:.5}});if(n){LIVE.sched=m;LIVE.raw.schedule=all.filter(g=>g.week===CURW);if(G<1||d<n)G=d>=n?1:d/n}}catch(e){}}
 async function pollWeek(){if(document.hidden||!LIVE.on||LIVE.busy)return;if(etNow().d>=5||Date.now()-LIVE.full>6e5){syncAll();return}
   try{const list=await jget(SAPI+'/league/'+LID+'/matchups/'+CURW);LIVE.raw.matchups[CURW]=list;G=weekProg();await loadSched();applyWeek(list,false);LIVE.at=Date.now();renderTape();setClock();const r=route();if(r==='live'&&scrub==null)liveTick();else if(r==='team'&&selP==null&&cutAsk==null)views.team()}catch(e){LIVE.err=String(e.message||e)}}
 
+/* ---------- playoffs, real projections, independent scoring ---------- */
+var CARRY={};const POSQ='&position[]=QB&position[]=RB&position[]=WR&position[]=TE&position[]=K',ptsFrom=(st,sc)=>{let t=0;for(const k in sc){const v=st[k];if(v)t+=v*sc[k]}return+t.toFixed(2)};
+async function loadExtras(mw,pws){CARRY={};const ssn=LIVE.raw.league.season,sc=LIVE.raw.league.scoring_settings||{};
+  try{const bj=await jget(SAPI+'/league/'+LID+'/winners_bracket');LIVE.brk=Array.isArray(bj)?bj:null;LIVE.raw.winners_bracket=LIVE.brk}catch(e){}
+  if(CURW===pws+2&&LIVE.brk){const two=new Set;LIVE.brk.filter(g=>g.r===2).forEach(g=>{two.add(g.t1);two.add(g.t2)});(mw[pws+1]||[]).forEach(x=>{const ti=RID.indexOf(x.roster_id);if(ti>=0&&two.has(x.roster_id))CARRY[ti]=+x.points||0})}
+  try{const key=ssn+'|'+CURW;if(!LIVE.proj||LIVE.proj.k!==key||Date.now()-LIVE.proj.at>216e5){const pj=await jget('https://api.sleeper.app/projections/nfl/'+ssn+'/'+CURW+'?season_type=regular'+POSQ,45000),m={};(Array.isArray(pj)?pj:[]).forEach(r=>{if(r.player_id&&r.stats){const v=ptsFrom(r.stats,sc);m[r.player_id]=v>0?v:+(r.stats.pts_half_ppr||0)}});LIVE.proj={k:key,at:Date.now(),m}}}catch(e){}}
+function brkOrd(){if(!LIVE.on||!LIVE.brk)return null;const s=LIVE.brk.filter(g=>g.r===1).sort((a,b)=>a.m-b.m),ix=r=>RID.indexOf(r);if(s.length<2||s.some(g=>ix(g.t1)<0||ix(g.t2)<0))return null;return[ix(s[0].t1),ix(s[1].t1),ix(s[1].t2),ix(s[0].t2)]}
+function simPlay(n,acc,adj){const avg=T.map((t,i)=>t.pf/WK+(adj?adj[i]:0)),ix=r=>r==null?-1:RID.indexOf(r),s1=LIVE.brk.filter(g=>g.r===1).sort((a,b)=>a.m-b.m),fin=LIVE.brk.find(g=>g.r===2&&g.p===1)||{},lw=(a,c)=>{const m=M.find(x=>(x.a===a&&x.b===c)||(x.a===c&&x.b===a));return m?(m.a===a?wp(m):1-wp(m)):null};
+  for(let k=0;k<n;k++){const win=s1.map(g=>{const a=ix(g.t1),c=ix(g.t2);if(g.w!=null)return ix(g.w);const p=lw(a,c);return p!=null?(Math.random()<p?a:c):(avg[a]+nrm()*18>=avg[c]+nrm()*18?a:c)});
+    s1.forEach(g=>{acc.po[ix(g.t1)]++;acc.po[ix(g.t2)]++});acc.one[ix(s1[0].t1)]++;const a=fin.t1!=null?ix(fin.t1):win[0],c=fin.t2!=null?ix(fin.t2):win[1];acc.fi[a]++;acc.fi[c]++;
+    let ch;if(fin.w!=null)ch=ix(fin.w);else{const p=fin.t1!=null?lw(a,c):null;ch=p!=null?(Math.random()<p?a:c):(avg[a]*2+nrm()*25>=avg[c]*2+nrm()*25?a:c)}acc.ti[ch]++;acc.n++}return acc}
+async function rescore(){if(!LIVE.on||LIVE.rbusy)return;LIVE.rbusy=true;const sc=LIVE.raw.league.scoring_settings||{},ssn=LIVE.raw.league.season;LIVE.resc=LIVE.resc||{};
+  try{for(let w=1;w<=17;w++){if(!(LIVE.raw.matchups[w]||[]).some(x=>x.points>0))continue;if(LIVE.resc[w]&&w<=LIVE.done)continue;toast('Re-scoring Week '+w+' from raw stats…');const st=await jget('https://api.sleeper.app/stats/nfl/'+ssn+'/'+w+'?season_type=regular'+POSQ,45000),m={};st.forEach(r=>{if(r.player_id&&r.stats)m[r.player_id]=ptsFrom(r.stats,sc)});LIVE.resc[w]=m}toast('Independent scoring finished')}
+  catch(e){toast('Re-scoring stopped: '+(e.message||e))}finally{LIVE.rbusy=false;if(route()==='audit')views.audit()}}
+Object.assign(EX,{rescore(){rescore()}});
 /* audit */
 function auditRows(){const R2=[],raw=LIVE.raw,add=(check,ti,item,sl,cr,status,note='')=>R2.push({check,ti,item,sl,cr,diff:typeof sl==='number'&&typeof cr==='number'?+(cr-sl).toFixed(2):'',status,note});if(!LIVE.on)return R2;
   const tn={};raw.teams.forEach(u=>tn[u.user_id]=u.team_name);
   LIVE.ros.forEach(r=>{const ti=RID.indexOf(r.roster_id),nm=tn[r.owner_id]||'';add('Team mapping',ti,'Sleeper roster '+r.roster_id,nm||'(no team name set)',T[ti].n,!nm?'info':nrmName(nm)===nrmName(T[ti].n)?'match':'info',nm&&nrmName(nm)!==nrmName(T[ti].n)?'Team name differs from the sheet':'')});
   for(let w=1;w<=17;w++){const list=raw.matchups[w]||[];if(!list.some(x=>x.points>0))continue;list.forEach(x=>{const ti=RID.indexOf(x.roster_id);if(ti<0||x.matchup_id==null)return;const pp=x.players_points||{},cr=+sum((x.starters||[]).filter(s=>s&&s!=='0'),s=>+(pp[s]||0)).toFixed(2),sl=+(+x.points||0).toFixed(2);add('Weekly score',ti,'Week '+w,sl,cr,Math.abs(cr-sl)<.011?'match':'flag',w===CURW&&G<1?'Week in progress':'')})}
+  if(LIVE.resc)for(let w=1;w<=17;w++){const m=LIVE.resc[w];if(!m)continue;(raw.matchups[w]||[]).forEach(x=>{const ti=RID.indexOf(x.roster_id);if(ti<0||x.matchup_id==null)return;const pp=x.players_points||{},st=(x.starters||[]).filter(s=>s&&s!=='0'),cr=+sum(st,s=>m[s]||0).toFixed(2),sl=+sum(st,s=>+(pp[s]||0)).toFixed(2),off=st.filter(s=>Math.abs((m[s]||0)-(+pp[s]||0))>.011).map(s=>((LIVE.pl[s]||[s])[0])+' '+(+pp[s]||0)+' vs '+(m[s]||0));add('Independent scoring',ti,'Week '+w,sl,cr,off.length?'flag':'match',off.join('; '))})}
   LIVE.ros.forEach(r=>{const ti=RID.indexOf(r.roster_id),s=r.settings||{},t=T[ti],pf=+((s.fpts||0)+(s.fpts_decimal||0)/100).toFixed(2),pa=+((s.fpts_against||0)+(s.fpts_against_decimal||0)/100).toFixed(2);
     add('Standings',ti,'Wins',s.wins||0,t.w,(s.wins||0)===t.w?'match':'flag');add('Standings',ti,'Losses',s.losses||0,WK-t.w,(s.losses||0)===WK-t.w?'match':'flag');add('Standings',ti,'Points for',pf,+t.pf.toFixed(2),Math.abs(pf-t.pf)<.011?'match':'flag');add('Standings',ti,'Points against',pa,+t.pa.toFixed(2),Math.abs(pa-t.pa)<.011?'match':'flag')});
   T.forEach((t,ti)=>t.lineup.forEach((id,k)=>{const sn=({FX:'FLEX',SF:'SUPER FLEX'})[SLOTS[k]]||SLOTS[k];if(id==null)add('Lineup',ti,sn+' slot '+(k+1),'empty','empty','info','Empty starting slot on Sleeper');else if(!ELIG[SLOTS[k]].includes(P[id].pos))add('Lineup',ti,sn+' slot '+(k+1),P[id].name+' ('+P[id].pos+')','not eligible','flag')}));
@@ -1110,10 +1127,11 @@ views.audit=function(){const top=`<div class="gap"><span class="eyebrow">Tegridy
   sec=(c,sub,body)=>`<details class="glass aud"${bad(c)?' open':''}><summary><h3>${c}</h3><span class="ast ${bad(c)?'flag':'match'}">${bad(c)?bad(c)+' to check':'All match'}</span><small>${sub}</small></summary>${body}</details>`,
   tbl=(c,h1,h2)=>`<div class="scroll"><table class="at" style="min-width:560px"><thead><tr><th>Team</th><th>Item</th><th>${h1}</th><th>${h2}</th><th>Diff</th><th>Status</th></tr></thead><tbody>${by(c).map(r=>`<tr><td><span class="dealrow">${crest(r.ti,18)}<b>${T[r.ti].n}</b></span></td><td>${r.item}${r.note?`<small style="display:block">${r.note}</small>`:''}</td><td class="num">${r.sl}</td><td class="num">${r.cr}</td><td class="num">${r.diff===''?'':r.diff}</td><td>${pill(r.status)}</td></tr>`).join('')}</tbody></table></div>`,
   wks=[...new Set(by('Weekly score').map(r=>r.item))],grid=`<div class="scroll"><table class="mx" style="min-width:560px"><thead><tr><th></th>${wks.map(w=>`<th>${w.replace('Week ','W')}</th>`).join('')}</tr></thead><tbody>${T.map((t,ti)=>`<tr><th><span class="dealrow">${crest(ti,18)}<span>${t.ab}</span></span></th>${wks.map(w=>{const r=by('Weekly score').find(x=>x.ti===ti&&x.item===w);return!r?'<td class="mute">–</td>':`<td class="num" style="background:${r.status==='match'?'rgba(74,222,155,.16)':'rgba(255,93,115,.3)'}" title="${t.n} ${w}: Sleeper ${r.sl}, Cap Room ${r.cr}">${r.status==='match'?r.sl.toFixed(1):'Δ '+r.diff}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>`;
-  V.innerHTML=top+`<section class="glass"><div class="head"><div><h3>${n('flag')?n('flag')+' item'+(n('flag')===1?'':'s')+' to check':'Everything matches Sleeper'}</h3><small>Synced ${new Date(LIVE.at).toLocaleString([], {dateStyle:'medium',timeStyle:'short'})} · Week ${CURW}${G>0&&G<1?', in progress':''} · league ${LID}</small></div><div class="chips"><button class="go" data-act="sync">Sync now</button><button data-act="csv">Download audit CSV</button><button data-act="rawj">Download raw Sleeper data</button></div></div>
+  V.innerHTML=top+`<section class="glass"><div class="head"><div><h3>${n('flag')?n('flag')+' item'+(n('flag')===1?'':'s')+' to check':'Everything matches Sleeper'}</h3><small>Synced ${new Date(LIVE.at).toLocaleString([], {dateStyle:'medium',timeStyle:'short'})} · Week ${CURW}${G>0&&G<1?', in progress':''} · league ${LID}</small></div><div class="chips"><button class="go" data-act="sync">Sync now</button><button data-act="csv">Download audit CSV</button><button data-act="rawj">Download raw Sleeper data</button><button data-act="rescore">${LIVE.resc?'Re-score again':'Re-score from raw stats'}</button></div></div>
   <div class="atl"><div><b class="num">${rows.length}</b><small>checks run</small></div><div><b class="num up">${n('match')}</b><small>match</small></div><div><b class="num ${n('flag')?'down':''}">${n('flag')}</b><small>to check</small></div><div><b class="num">${n('info')}</b><small>notes</small></div></div>
   <small style="display:block;margin-top:10px">Scores, lineups, rosters and standings come from Sleeper on every sync. Contracts, salaries and dead money come from the league sheet as of ${SHEETDATE}. A roster flag usually means a pickup, cut or trade that has not been entered in the sheet yet.</small></section>
   ${sec('Weekly score','Sleeper\'s team total against Cap Room\'s own sum of each starter\'s points, for every team and week.',grid)}
+  ${LIVE.resc?sec('Independent scoring','Every starter\'s points worked out by Cap Room from the raw game stats and the league\'s scoring settings, against the points Sleeper gave him.',tbl('Independent scoring','Sleeper','Cap Room')):''}
   ${sec('Standings','Sleeper\'s wins, losses, points for and points against, against the table Cap Room builds from the weekly results.',tbl('Standings','Sleeper','Cap Room'))}
   ${sec('Roster and contracts','Every player on a Sleeper roster needs a contract in the sheet, and every contract needs its player on that roster.',tbl('Roster and contracts','Sleeper','League sheet'))}
   ${sec('Lineup','Each starter has to be eligible for the slot he is in.',by('Lineup').length?tbl('Lineup','Sleeper','Cap Room'):'<p class="note" style="margin-top:10px">All eleven slots are filled with eligible players on every team.</p>')}
@@ -1124,6 +1142,7 @@ Object.assign(EX,{sync(){toast('Syncing with Sleeper…');syncAll(true)},csv(){d
   mode(){try{DEMO?localStorage.removeItem('pgm-mode'):localStorage.setItem('pgm-mode','demo')}catch(e){}location.reload()},audit(){location.hash='#audit'}});
 if(!DEMO){setTimeout(()=>syncAll(false),50);setInterval(pollWeek,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&LIVE.on&&Date.now()-LIVE.at>12e4)pollWeek()})}
 
+if('serviceWorker'in navigator&&/onrender\.com$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
 /* ---------- boot ---------- */
 window.addEventListener('hashchange',go);
 {let s=null;try{s=localStorage.getItem('pgm-team')}catch(x){}if(s!=null&&T[+s]){ME=+s;runT=ME;if(ME===4)tr.p=1}else if(window.name!=='pgm-demo')showGate()}
