@@ -246,7 +246,7 @@ main.in{animation:none}main.in>*{animation:rise .55s cubic-bezier(.2,.8,.2,1) bo
 .pill.live{font-variant-numeric:tabular-nums}.pts,.sc{font-variant-numeric:tabular-nums}
 @media(max-width:700px){
  header{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(22,8,44,.97)}
- nav{position:fixed;left:0;right:0;bottom:0;z-index:9;max-width:none;margin:0;padding:5px 4px 7px;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:0;background:rgba(18,7,38,.97);border-top:1px solid var(--edge);overflow:visible;box-shadow:0 -14px 30px -18px #000}
+ nav{position:fixed;left:0;right:0;bottom:0;z-index:9;max-width:none;margin:0;padding:5px 4px 7px;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:0;background:rgba(18,7,38,.97);border-top:1px solid var(--edge);overflow:visible;box-shadow:0 -14px 30px -18px #000}
  nav a{display:grid;justify-items:center;gap:3px;padding:6px 0 3px;font-size:8px;letter-spacing:.02em;font-stretch:100%;font-weight:700;border-radius:10px;color:#b3a3cf}
  nav a.on{transform:none;background:none;box-shadow:none;color:#fff}nav a svg{width:21px;height:21px}nav a .l{display:none}nav a .s{display:block}
  nav a.on svg{color:var(--flare);filter:drop-shadow(0 0 8px var(--flare))}nav a.on::before{content:"";position:absolute;top:-6px;left:28%;right:28%;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--flare),var(--sun))}
@@ -289,6 +289,13 @@ main.in{animation:none}main.in>*{animation:rise .55s cubic-bezier(.2,.8,.2,1) bo
 .cwn{display:grid;gap:6px}.cwr{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(5,minmax(0,1fr)) minmax(0,1.4fr);gap:10px;align-items:end;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.04)}.cwr.eyebrow{background:none;font-size:10px;align-items:center}.cwr.me{box-shadow:inset 3px 0 0 var(--flare)}.cwr .dealrow{align-self:center}.cwr .dealrow b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cwr>span:last-child{align-self:center}
 .cwb{display:grid;grid-template-rows:54px auto;gap:3px;justify-items:center}.cwb i{align-self:end;width:100%;max-width:54px;border-radius:5px 5px 2px 2px}.cwb em{font-style:normal;font-size:11px;color:#d9cfee}
 @media (prefers-reduced-motion:reduce){.shring::before,.shring::after,.gal .tw,.trk .af{animation:none}.rpr,.rpo i{transition:none}}
+
+/* audit */
+.ast{display:inline-block;font:700 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:4px 9px;border-radius:99px;white-space:nowrap}.ast.match{background:rgba(74,222,155,.16);color:var(--up)}.ast.flag{background:rgba(255,93,115,.2);color:#ff8a9a}.ast.info{background:rgba(255,194,75,.16);color:var(--gold)}
+.atl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}.atl>div{padding:12px;border-radius:12px;background:rgba(255,255,255,.05);display:grid;gap:2px}.atl b{font:800 26px var(--disp);font-stretch:125%}@media(max-width:560px){.atl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+details.aud{padding:0}details.aud>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:18px 22px}details.aud>summary::-webkit-details-marker{display:none}details.aud>summary small{grid-column:1/-1}details.aud>summary h3::after{content:" +";color:var(--mute)}details.aud[open]>summary h3::after{content:" –"}details.aud>.scroll,details.aud>p{margin:0 22px 20px}
+.at td{vertical-align:top}.at td .dealrow b{white-space:nowrap}
+@media(max-width:700px){nav a{font-size:7.5px}details.aud>summary{padding:14px}details.aud>.scroll,details.aud>p{margin:0 14px 14px}}
 .card u{cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px;color:var(--chalk)}
 
 body{overflow-x:hidden}h2{overflow-wrap:anywhere}.head>*,.dealrow>*,.rank>*,.mrow>*,.kv>*{min-width:0}.kv>span:last-child{text-align:right}
@@ -304,18 +311,18 @@ body{overflow-x:hidden}h2{overflow-wrap:anywhere}.head>*,.dealrow>*,.rank>*,.mro
 <header>
   <div class="bar">
     <div class="brand"><svg class="logo" width="40" height="45" viewBox="0 0 64 72" aria-hidden="true"><defs><linearGradient id="lgA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2d6a"/><stop offset="1" stop-color="#0a0b1c"/></linearGradient></defs><path d="M32 2 60 12V38C60 54 48 64 32 70 16 64 4 54 4 38V12Z" fill="url(#lgA)" style="stroke:var(--flare)" stroke-width="2.5" stroke-linejoin="round"/><path d="M32 7 55.5 15.4V38C55.5 51 45.5 59.6 32 64.8Z" fill="rgba(255,255,255,.07)"/><circle cx="15.0" cy="23.0" r="1.5" fill="#ffd166"/><circle cx="19.9" cy="21.6" r="1.5" fill="#ffd166"/><circle cx="24.7" cy="20.5" r="1.5" fill="#ffd166"/><circle cx="29.6" cy="19.9" r="1.5" fill="#ffd166"/><circle cx="34.4" cy="19.9" r="1.5" fill="#ffd166"/><circle cx="39.3" cy="20.5" r="1.5" fill="#ffd166"/><circle cx="44.1" cy="21.6" r="1.5" fill="#ffd166"/><circle cx="49.0" cy="23.0" r="1.5" fill="#ffd166"/><text x="32" y="43" text-anchor="middle" font-family="Anybody,Arial Black,sans-serif" font-weight="900" font-size="16.5" style="font-stretch:120%" fill="#fff">PGM</text><path d="M19 49H46L43 53.5H16Z" style="fill:var(--flare)"/><path d="M22 57H40L38 60H20Z" fill="#7fe3ff" opacity=".85"/></svg><span><small>Premier GM League</small>CAP<b>Room</b></span></div>
-    <span class="pill live" id="clock">Week 13</span>
+    <span class="pill live" id="clock" data-act="audit" style="cursor:pointer" title="Data source and audit">Week 13</span>
     <button class="sm" id="meb" data-act="gate"></button><span class="grow"></span><a class="ib" href="index.html" title="Tour" aria-label="Open the tour"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5Z"/></svg></a><button class="ib" data-act="pal" title="Search ( / )" aria-label="Search"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button><button class="ib" data-act="snd" title="Sound" aria-label="Sound" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9Z"/><path d="m17 9 4 6M21 9l-4 6"/></svg></button>
     
     <button class="ib" id="pause" data-act="pause" title="Pause the feed" aria-label="Pause the feed" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
   </div>
   <nav id="nav">
-    <a href="#live"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h4l3-8 4 16 3-8h6"/></svg><span class="l">Live</span><span class="s">Live</span></a><a href="#arena"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="4.5"/><circle cx="12" cy="12" r="2"/><circle cx="20" cy="9" r="1.6"/></svg><span class="l">Arena</span><span class="s">Arena</span></a><a href="#team"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 20 5v7c0 5-3.5 8-8 10-4.5-2-8-5-8-10V5Z"/><path d="M9 12h6M12 9v6"/></svg><span class="l">My team</span><span class="s">Team</span></a><a href="#trades"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg><span class="l">Trades</span><span class="s">Trades</span></a><a href="#exchange"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4v16M6 8h3v6H6M15 3v18M15 6h3v9h-3"/></svg><span class="l">Exchange</span><span class="s">Market</span></a><a href="#newsroom"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11l3 3v13H5Z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span class="l">Newsroom</span><span class="s">News</span></a><a href="#ledger"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg><span class="l">Ledger</span><span class="s">Ledger</span></a><a href="#rules"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5c3-1.5 6-1 8 1 2-2 5-2.5 8-1v14c-3-1.5-6-1-8 1-2-2-5-2.5-8-1Z"/><path d="M12 6v14"/></svg><span class="l">Rulebook</span><span class="s">Rules</span></a>
+    <a href="#live"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h4l3-8 4 16 3-8h6"/></svg><span class="l">Live</span><span class="s">Live</span></a><a href="#arena"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="4.5"/><circle cx="12" cy="12" r="2"/><circle cx="20" cy="9" r="1.6"/></svg><span class="l">Arena</span><span class="s">Arena</span></a><a href="#team"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 20 5v7c0 5-3.5 8-8 10-4.5-2-8-5-8-10V5Z"/><path d="M9 12h6M12 9v6"/></svg><span class="l">My team</span><span class="s">Team</span></a><a href="#trades"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg><span class="l">Trades</span><span class="s">Trades</span></a><a href="#exchange"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4v16M6 8h3v6H6M15 3v18M15 6h3v9h-3"/></svg><span class="l">Exchange</span><span class="s">Market</span></a><a href="#newsroom"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11l3 3v13H5Z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span class="l">Newsroom</span><span class="s">News</span></a><a href="#ledger"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg><span class="l">Ledger</span><span class="s">Ledger</span></a><a href="#rules"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5c3-1.5 6-1 8 1 2-2 5-2.5 8-1v14c-3-1.5-6-1-8 1-2-2-5-2.5-8-1Z"/><path d="M12 6v14"/></svg><span class="l">Rulebook</span><span class="s">Rules</span></a><a href="#audit"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg><span class="l">Audit</span><span class="s">Audit</span></a>
   </nav>
   <div class="tape" aria-hidden="true"><b class="wire">PGM wire</b><div id="tape"></div></div>
 </header>
 <main id="view"></main>
-<footer class="foot"><span>Contracts from the league sheet</span><span>Standings and weekly scores from Sleeper, through Week 12</span><span>Live scoring is simulated</span><a href="index.html">Take the tour</a></footer>
+<footer class="foot"><span id="ftsrc" style="display:contents"><span>Contracts from the league sheet</span><span>Standings and weekly scores from Sleeper, through Week 12</span><span>Live scoring is simulated</span></span><a href="index.html">Take the tour</a></footer>
 <div class="gate" id="gate" hidden><div><span class="eyebrow">Premier GM League · contracts from the league sheet · scores simulated</span><svg class="logo" width="104" height="117" viewBox="0 0 64 72" aria-hidden="true"><defs><linearGradient id="lgA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2d6a"/><stop offset="1" stop-color="#0a0b1c"/></linearGradient></defs><path d="M32 2 60 12V38C60 54 48 64 32 70 16 64 4 54 4 38V12Z" fill="url(#lgA)" style="stroke:var(--flare)" stroke-width="2.5" stroke-linejoin="round"/><path d="M32 7 55.5 15.4V38C55.5 51 45.5 59.6 32 64.8Z" fill="rgba(255,255,255,.07)"/><circle cx="15.0" cy="23.0" r="1.5" fill="#ffd166"/><circle cx="19.9" cy="21.6" r="1.5" fill="#ffd166"/><circle cx="24.7" cy="20.5" r="1.5" fill="#ffd166"/><circle cx="29.6" cy="19.9" r="1.5" fill="#ffd166"/><circle cx="34.4" cy="19.9" r="1.5" fill="#ffd166"/><circle cx="39.3" cy="20.5" r="1.5" fill="#ffd166"/><circle cx="44.1" cy="21.6" r="1.5" fill="#ffd166"/><circle cx="49.0" cy="23.0" r="1.5" fill="#ffd166"/><text x="32" y="43" text-anchor="middle" font-family="Anybody,Arial Black,sans-serif" font-weight="900" font-size="16.5" style="font-stretch:120%" fill="#fff">PGM</text><path d="M19 49H46L43 53.5H16Z" style="fill:var(--flare)"/><path d="M22 57H40L38 60H20Z" fill="#7fe3ff" opacity=".85"/></svg><h1>Enter the <b>Cap Room</b></h1><p class="lede" style="margin:10px auto 0">Kickoff. Pick your franchise.</p><div class="gateT" id="gateT"></div><small>You can switch teams any time from the top bar.</small></div></div>
 <aside class="drawer glass" id="drawer" aria-label="Player card"></aside>
 <div class="pal" id="pal" hidden><div class="glass"><input id="palq" type="text" placeholder="Jump to a player, team or screen" aria-label="Search" autocomplete="off"><div id="palr"></div></div></div>
@@ -373,6 +380,7 @@ const starters=ti=>T[ti].lineup.filter(x=>x!=null).map(i=>P[i]),score=ti=>sum(st
 const chg=p=>(p.price-p.open)/p.open,cls=n=>n>=0?'up':'down';
 
 /* ---------- live simulation (stands in for the stats feed) ---------- */
+var LIVE={on:false,busy:false,err:'',at:0,full:0},CURW=13,REGM=true,LOCKMSG='Lineups are set in Sleeper during the parallel run. This screen mirrors them.';
 let ME=0,END=0,scrub=null,G=.12,paused=false,selM=0,feed=[];
 {const SLP=[139.83,155.94,151.38,144.8,121.06,127.31,145.16,110.81];T.forEach((t,i)=>{const f=SLP[i]/sum(starters(i),p=>p.proj);roster(i).forEach(p=>p.proj*=f)})}
 /* Week 13 lineup, projections and game notes for Alan's team, from his Sleeper team page */
@@ -383,7 +391,7 @@ let ME=0,END=0,scrub=null,G=.12,paused=false,selM=0,feed=[];
 const M=[[0,7],[3,6],[5,4],[1,2]].map(([a,b])=>({a,b,h:[],ev:[]}));
 function wp(m){const ra=(1-G)*sum(starters(m.a),p=>p.proj),rb=(1-G)*sum(starters(m.b),p=>p.proj);
   const d=score(m.a)+ra-score(m.b)-rb,sd=5+30*(1-G);return 1/(1+Math.exp(-1.7*d/sd))}
-function clock(){if(G>=1)return'FINAL';const q=Math.min(4,Math.floor(G*4)+1),r=15*(1-(G*4%1));return'Q'+q+' '+Math.floor(r)+':'+String(Math.floor(r%1*60)).padStart(2,'0')}
+function clock(){if(LIVE.on)return G>=1?'FINAL':G>0?'LIVE':'PREGAME';if(G>=1)return'FINAL';const q=Math.min(4,Math.floor(G*4)+1),r=15*(1-(G*4%1));return'Q'+q+' '+Math.floor(r)+':'+String(Math.floor(r%1*60)).padStart(2,'0')}
 function play(p){const r=R();let d,txt;
   if(p.pos==='K'){d=r<.5?3:r<.75?4:1;txt=d===1?'extra point good':'field goal good from '+(d===4?46:33)+' yards'}
   else if(r<.1){d=p.pos==='QB'?4:6+ +(R()*1.6).toFixed(1);txt=p.pos==='QB'?'touchdown pass':'TOUCHDOWN'}
@@ -392,7 +400,7 @@ function play(p){const r=R();let d,txt;
     txt=y+'-yard '+(p.pos==='QB'?'completion':p.pos==='RB'?'run':'catch')}
   return{d,txt}}
 function restart(){G=.02;END=0;scrub=null;P.forEach(p=>p.pts=0);M.forEach(m=>{m.h=[];m.ev=[]});feed=[];for(let i=0;i<6;i++)tick(.01,true)}
-function tick(step,silent){if(G>=1){if(!silent&&++END>12)restart();return}G=Math.min(1,G+step);
+function tick(step,silent){if(LIVE.on)return;if(G>=1){if(!silent&&++END>12)restart();return}G=Math.min(1,G+step);
   M.forEach(m=>{const before=m.h.length?m.h[m.h.length-1].w:wp(m);let e=null;
     [m.a,m.b].forEach(ti=>starters(ti).forEach(p=>p.pts+=p.proj*step*.42*(.4+R()*1.2)));
     if(R()<.5){const ti=R()<.5?m.a:m.b,st=starters(ti),p=st[Math.floor(R()*st.length)],pl=play(p);
@@ -401,7 +409,7 @@ function tick(step,silent){if(G>=1){if(!silent&&++END>12)restart();return}G=Math
     if(e){const dw=w-before;if(Math.abs(dw)>.045)m.ev.push({g:G,w,dw,nm:e.p.name.split(' ').slice(-1)[0],txt:e.p.name+' '+e.txt});
       feed.unshift({t:clock(),ti:e.ti,name:e.p.name,txt:e.txt,d:e.d,dw,m:M.indexOf(m)});if(feed.length>40)feed.pop();if(!silent&&Math.abs(dw)>.045)boom(T[e.ti].c)}
   });
-  if(!silent){renderTape();if(route()==='live'&&scrub==null)liveTick();document.getElementById('clock').textContent='Week 13 · '+clock()}}
+  if(!silent){renderTape();if(route()==='live'&&scrub==null)liveTick();setClock()}}
 for(let i=0;i<42;i++)tick(.01,true);
 setInterval(()=>{if(!paused)tick(.004)},2400);
 
@@ -426,13 +434,13 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if
   if(a==='cut'){e.stopPropagation();cutAsk=id;selP=null;return views.team()}
   if(a==='cutno'){cutAsk=null;return views.team()}
   if(a==='cutyes'){const p=P[id];pull(id);p.team=-1;T[ME].dead.push([p.name,p.sal*.5]);fill(ME);msg='Cut '+p.name+'. '+$(p.sal*.5)+' of dead money added, '+$(p.sal*.5)+' of room freed.';cutAsk=null;return views.team()}
-  if(a==='pick'){if(selP==null){selP=id;msg='Now pick the player to swap with '+P[id].name+'.'}else if(selP===id){selP=null;msg=''}else{msg=swap(selP,id);selP=null}return views.team()}
+  if(a==='pick'){if(LIVE.on)return toast(LOCKMSG);if(selP==null){selP=id;msg='Now pick the player to swap with '+P[id].name+'.'}else if(selP===id){selP=null;msg=''}else{msg=swap(selP,id);selP=null}return views.team()}
   if(a==='partner'){tr={p:id,give:[],get:[]};sent='';return views.trades()}
   if(a==='give'||a==='get'){const arr=tr[a],i=arr.indexOf(id);i>=0?arr.splice(i,1):arr.push(id);sent='';return views.trades()}
   if(a==='send'){offers.unshift({id:Date.now(),from:ME,to:tr.p,give:tr.give.slice(),get:tr.get.slice(),cash:tr.cash||0,status:'Pending',fair:0,fleece:0});tr.cash=0;
     sent='Offer sent to '+T[tr.p].n+'. In this prototype nothing leaves the page.';toast('Offer sent to '+T[tr.p].n);tr.give=[];tr.get=[];return views.trades()}
   const o=offers.find(x=>x.id===id);
-  if(a==='accept'){execute(o);o.status='Accepted';toast('Trade accepted. Rosters and cap room updated.');return views.trades()}
+  if(a==='accept'){if(LIVE.on)return toast('Trades here are drafts during the parallel run. Make the trade in Sleeper and it shows up at the next sync.');execute(o);o.status='Accepted';toast('Trade accepted. Rosters and cap room updated.');return views.trades()}
   if(a==='decline'){o.status='Declined';toast('Offer declined');return views.trades()}
   if(a==='fair'||a==='fleece'){o[a]++;return views.trades()}
   if(a==='posf'){posF=el.dataset.v;return views.exchange()}
@@ -453,7 +461,7 @@ function chart(m){const W=CW(),H=250,y=w=>18+(1-w)*(H-56),x=g=>g*W,h=m.h,last=h[
   <defs><linearGradient id="wg" gradientUnits="userSpaceOnUse" x1="0" y1="${y(1)}" x2="0" y2="${y(0)}"><stop offset=".47" stop-color="${A.c}"/><stop offset=".53" stop-color="${B.c}"/></linearGradient>
   <linearGradient id="wf" gradientUnits="userSpaceOnUse" x1="0" y1="${y(1)}" x2="0" y2="${y(0)}"><stop offset="0" stop-color="${A.c}" stop-opacity=".45"/><stop offset=".5" stop-color="${A.c}" stop-opacity="0"/><stop offset=".5" stop-color="${B.c}" stop-opacity="0"/><stop offset="1" stop-color="${B.c}" stop-opacity=".45"/></linearGradient></defs>
   ${[1,2,3].map(q=>`<line x1="${W*q/4}" x2="${W*q/4}" y1="${y(1)}" y2="${y(0)}" stroke="rgba(255,255,255,.08)"/>`).join('')}
-  ${[1,2,3,4].map(q=>`<text x="${W*(q-.5)/4}" y="${H-10}" fill="#9aa0bd" font-size="11" font-family="Geist Mono,monospace" text-anchor="middle" letter-spacing="2">Q${q}</text>`).join('')}
+  ${[1,2,3,4].map(q=>`<text x="${W*(q-.5)/4}" y="${H-10}" fill="#9aa0bd" font-size="11" font-family="Geist Mono,monospace" text-anchor="middle" letter-spacing="2">${LIVE.on?["THU","SUN EARLY","SUN LATE","MON"][q-1]:"Q"+q}</text>`).join('')}
   <line x1="0" x2="${W}" y1="${y(.5)}" y2="${y(.5)}" stroke="rgba(255,255,255,.35)" stroke-dasharray="2 6"/>
   <path d="${line}L${x(last.g)} ${y(.5)}L${x(h[0].g)} ${y(.5)}Z" fill="url(#wf)"/>
   <path class="ln" d="${line}" fill="none" stroke="url(#wg)" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
@@ -474,7 +482,7 @@ live(){const m=M[selM],w=wp(m),A=T[m.a],B=T[m.b],L=w>=.5?A:B;
   const side=ti=>`<section class="glass"><div class="head"><div class="dealrow">${crest(ti,30)}<h3>${T[ti].n}</h3></div><span class="pts" id="tt${ti}">${f1(score(ti))}</span></div><div style="margin-top:12px">${T[ti].lineup.map((id,i)=>{if(id==null)return`<div class="prow"><span class="slot">${({FX:'FLEX',SF:'SFLX'})[SLOTS[i]]||SLOTS[i]}</span><span></span><span class="mute">Empty slot</span><span></span></div>`;const p=P[id];
     return`<div class="prow" data-p="${id}" style="cursor:pointer"><span class="slot">${({FX:'FLEX',SF:'SFLX'})[SLOTS[i]]||SLOTS[i]}</span><span class="pos ${p.pos}">${p.pos}</span><span><b>${p.name}</b> <small>${p.tm}</small><span class="pbar"><b id="pb${id}" style="width:${Math.min(100,p.pts/(p.proj*1.25)*100).toFixed(0)}%;background:${T[ti].c}"></b></span></span><span class="pts" id="pp${id}">${f1(p.pts)}</span></div>`}).join('')}</div></section>`;
   V.innerHTML=`<div class="cols"><section class="glass hero" style="--a:${A.c};--b:${B.c}">
-    <div class="head"><span class="eyebrow">Week 13 · simulated from Sleeper projections</span><span class="pill live" id="hclk">${clock()}</span></div>
+    <div class="head"><span class="eyebrow">${LIVE.on?"Week "+CURW+" · live from Sleeper":"Week 13 · simulated from Sleeper projections"}</span><span class="pill live" id="hclk">${clock()}</span></div>
     <div class="board"><div class="side" style="--c:${A.c}"><div class="id">${crest(m.a,56)}<div><div class="tn">${A.n}</div><small>${A.own} · ${A.rec}</small></div></div><div class="sc" id="sa" style="--c:${A.c}">${f1(score(m.a))}</div></div>
       <div class="vs"><span class="eyebrow">Win odds</span><b id="odds" style="color:${L.c}">${(Math.max(w,1-w)*100).toFixed(0)}%</b><small id="oddl">${L.ab}</small></div>
       <div class="side r" style="--c:${B.c}"><div class="id">${crest(m.b,56)}<div><div class="tn">${B.n}</div><small>${B.own} · ${B.rec}</small></div></div><div class="sc" id="sb" style="--c:${B.c}">${f1(score(m.b))}</div></div></div>
@@ -486,7 +494,7 @@ live(){const m=M[selM],w=wp(m),A=T[m.a],B=T[m.b],L=w>=.5?A:B;
   <p class="note">These are this week's real matchups. The scores are a simulation built on Sleeper's projections, and it restarts shortly after the final whistle. With the live stats feed connected, this tape runs on real plays and sends a phone alert on every swing.</p>`},
 team(){const t=T[ME],pay=payroll(ME),dd=deadSum(ME),rm=room(ME),arc=251.3,u=Math.min(1,(pay-dd)/CAP),d=Math.min(1-u,dd/CAP);
   const SN={QB:['QB',''],RB:['RB',''],WR:['WR',''],TE:['TE',''],K:['K',''],FX:['FLEX','<i class="WR">W</i><i class="RB">R</i><i class="TE">T</i>'],SF:['SUPER FLEX','<i class="WR">W</i><i class="RB">R</i><i class="TE">T</i><i class="QB">Q</i>'],BN:['BENCH',''],TX:['TAXI','']};
-  const st=starters(ME),pj=sum(st,p=>p.proj),sc=score(ME),m=M.find(x=>x.a===ME||x.b===ME),opp=m.a===ME?m.b:m.a,w=m.a===ME?wp(m):1-wp(m),opj=sum(starters(opp),p=>p.proj);
+  const st=starters(ME),pj=sum(st,p=>p.proj),sc=score(ME),m=M.find(x=>x.a===ME||x.b===ME)||{a:ME,b:(ME+1)%8,h:[],ev:[]},opp=m.a===ME?m.b:m.a,w=m.a===ME?wp(m):1-wp(m),opj=sum(starters(opp),p=>p.proj);
   const plays=p=>SLOTS.filter((x,k,a)=>a.indexOf(x)===k&&ELIG[x].includes(p.pos)).map(x=>SN[x][0]).join(', ');
   const upg=id=>{const p=P[id];let best=null;t.lineup.forEach((sid,k)=>{if(sid!=null&&ELIG[SLOTS[k]].includes(p.pos)&&(best==null||P[sid].proj<P[best].proj))best=sid});return best!=null&&p.proj-P[best].proj>.5?`<span class="upg">+${f1(p.proj-P[best].proj)} over ${P[best].name.split(' ').slice(-1)[0]}</span>`:''};
   const row=(id,slot)=>{const p=P[id],bench=slot==='BN'||slot==='TX',state=selP==null?'':selP===id?'sel':canSwap(selP,id)?'ok':'no';
@@ -547,7 +555,7 @@ newsroom(){const st=stand(),n=i=>T[i].n,rich=T.map((t,i)=>i).sort((a,b)=>room(b)
   const bub=T[st[3]].w===T[st[4]].w?`${n(st[3])} and ${n(st[4])} are tied at ${T[st[3]].rec} for the last playoff spot${pair(st[3],st[4])?', and they play each other this week':''}.`:`${n(st[3])} holds the last playoff spot at ${T[st[3]].rec}.`;
   const wiz=T.map((t,i)=>({t,v:tval(i)/sum(roster(i),p=>p.sal)})).sort((a,b)=>b.v-a.v)[0],dm=T.map((t,i)=>({t,v:deadSum(i)})).sort((a,b)=>b.v-a.v)[0];
   V.innerHTML=`<div class="cols"><div class="stack"><article class="glass cover"><span class="eyebrow">The Cap Room Dispatch · Week 13 · standings from Sleeper, contracts from the league sheet</span>
-    <h2>${n(st[0])} holds the top seed with two weeks left</h2>
+    <h2>${n(st[0])} holds the top seed${WK<14?' with '+(14-WK)+' week'+(14-WK===1?'':'s')+' left':' going into the playoffs'}</h2>
     <p class="lede">${lead} ${bub}</p>
     <p>Cap room splits the league in two. ${n(rich[0])} (${$(room(rich[0]))}) and ${n(rich[1])} (${$(room(rich[1]))}) can absorb almost anything. ${n(rich[7])} (${$(room(rich[7]))}) and ${n(rich[6])} (${$(room(rich[6]))}) cannot add a player without cutting one.</p>
     <p>${short.map(t=>t.n+' ('+t.cy+')').join(' and ')} ${short.length>1?'are':'is'} under the 50 contract-year minimum, which the constitution allows one season in three.</p>
@@ -591,11 +599,11 @@ let pk=[null,null,null,null],running=false,BOOM=[],snd=false,AC=null,focus=null,
 const blank=()=>({po:T.map(()=>0),one:T.map(()=>0),ti:T.map(()=>0),fi:T.map(()=>0),n:0});
 function simulate(n,acc,adj){const avg=T.map((t,i)=>t.pf/WK+(adj?adj[i]:0)),pw=M.map((m,i)=>pk[i]==='A'?1:pk[i]==='B'?0:wp(m)),g=(a,b)=>avg[a]+nrm()*18>=avg[b]+nrm()*18?a:b,g2=(a,b)=>avg[a]*2+nrm()*25>=avg[b]*2+nrm()*25?a:b;
   for(let k=0;k<n;k++){const W=T.map(t=>t.w),PF=T.map(t=>t.pf);
-    M.forEach((m,i)=>{Math.random()<pw[i]?W[m.a]++:W[m.b]++;PF[m.a]+=avg[m.a]+nrm()*8;PF[m.b]+=avg[m.b]+nrm()*8});
+    (REGM?M:[]).forEach((m,i)=>{Math.random()<pw[i]?W[m.a]++:W[m.b]++;PF[m.a]+=avg[m.a]+nrm()*8;PF[m.b]+=avg[m.b]+nrm()*8});
     FUT.forEach(wk=>wk.forEach(([a,b])=>{const x=avg[a]+nrm()*20,y=avg[b]+nrm()*20;PF[a]+=x;PF[b]+=y;x>=y?W[a]++:W[b]++}));
     const o=T.map((_,i)=>i).sort((x,y)=>W[y]-W[x]||PF[y]-PF[x]);for(let i=0;i<4;i++)acc.po[o[i]]++;acc.one[o[0]]++;{const fa=g(o[0],o[3]),fb=g(o[1],o[2]);acc.fi[fa]++;acc.fi[fb]++;acc.ti[g2(fa,fb)]++}}
   acc.n+=n;return acc}
-const BASE=simulate(4000,blank());let ODDS=BASE;
+let BASE=simulate(4000,blank());let ODDS=BASE;
 function paintLab(){T.forEach((_,i)=>{const g=id=>document.getElementById(id+i);if(!g('lb'))return;const po=ODDS.po[i]/ODDS.n*100,d=po-BASE.po[i]/BASE.n*100;
   g('lb').style.width=po+'%';g('lp').textContent=po.toFixed(0)+'%';g('lo').textContent=(ODDS.one[i]/ODDS.n*100).toFixed(0)+'%';g('lt').textContent=(ODDS.ti[i]/ODDS.n*100).toFixed(0)+'%';
   g('ld').textContent=Math.abs(d)>=1&&ODDS!==BASE?(d>0?'▲ +':'▼ ')+d.toFixed(0):'';g('ld').className=d>0?'up':'down'});
@@ -716,7 +724,7 @@ document.addEventListener('keydown',e=>{if((e.key==='k'&&(e.metaKey||e.ctrlKey))
 const EX={gate:showGate,pal(){pal.hidden=false;palq.value='';palList();palq.focus()},palgo(el){palGo(el.dataset.v)},
   me(el,id){ME=id;runT=id;tr={p:id===4?1:4,give:[],get:[]};selP=cutAsk=null;msg='';try{localStorage.setItem('pgm-team',id)}catch(x){}gateEl.hidden=true;theme();go();toast('Now running '+T[ME].n)},
   snd(el){snd=!snd;el.innerHTML=snd?ICN.sndon:ICN.sndoff;el.setAttribute('aria-pressed',snd);toast(snd?'Sound on':'Sound off');beep()},closeP(){closeDrawer()},
-  cash(el){tr.cash=(tr.cash||0)+ +el.dataset.v;sent='';views.trades()},optim(){const t=T[ME],pool=t.lineup.filter(x=>x!=null).concat(t.bench).sort((a,b)=>P[b].proj-P[a].proj),nl=SLOTS.map(()=>null);[0,1,2,3,4,5,6,10,7,8,9].forEach(k=>{const q=pool.findIndex(id=>ELIG[SLOTS[k]].includes(P[id].pos));if(q>=0)nl[k]=pool.splice(q,1)[0]});t.lineup=nl;t.bench=pool;selP=null;msg='Lineup set to the highest projected total: '+f1(sum(starters(ME),p=>p.proj))+' points.';views.team()},toTrade(el,id){const p=P[id];if(p.team===ME){if(!tr.give.includes(id))tr.give.push(id)}else tr={p:p.team,give:[],get:[id]};sent='';closeDrawer();location.hash==='#trades'?views.trades():location.hash='#trades'},
+  cash(el){tr.cash=(tr.cash||0)+ +el.dataset.v;sent='';views.trades()},optim(){if(LIVE.on)return toast(LOCKMSG);const t=T[ME],pool=t.lineup.filter(x=>x!=null).concat(t.bench).sort((a,b)=>P[b].proj-P[a].proj),nl=SLOTS.map(()=>null);[0,1,2,3,4,5,6,10,7,8,9].forEach(k=>{const q=pool.findIndex(id=>ELIG[SLOTS[k]].includes(P[id].pos));if(q>=0)nl[k]=pool.splice(q,1)[0]});t.lineup=nl;t.bench=pool;selP=null;msg='Lineup set to the highest projected total: '+f1(sum(starters(ME),p=>p.proj))+' points.';views.team()},toTrade(el,id){const p=P[id];if(p.team===ME){if(!tr.give.includes(id))tr.give.push(id)}else tr={p:p.team,give:[],get:[id]};sent='';closeDrawer();location.hash==='#trades'?views.trades():location.hash='#trades'},
   focus(el,id){focus=focus===id?null:id;views.arena()},pk(el,id){pk[id]=el.dataset.v==='L'?null:el.dataset.v;renderLab()},run:runLab,runT(el,id){runT=id;views.ledger()}};
 
 /* ---------- arena 2: replay, luck, grudges, boom/bust, bracket, shockwave, galaxy, windows ---------- */
@@ -832,15 +840,99 @@ views.arena=function(){if(!rw||rw>WK)rw=WK;const tabs=[['season','Season'],['luc
     body=a2galaxy()+a2windows()+`<section class="glass"><div class="head"><h3>Team DNA</h3><small>Where each roster's value sits: by position, cap room left and contract length.</small></div><div class="dna" style="margin-top:10px">${stand().map(i=>`<div class="${i===ME?'me':''}"><div class="dealrow">${crest(i,20)}<b>${T[i].n}</b></div>${radar(i,mx)}</div>`).join('')}</div></section>`}
   V.innerHTML=`<div class="gap"><span class="eyebrow">Drag it, hover it, click it</span><h2>The arena</h2><div class="atabs" role="tablist">${tabs.map(([k,l])=>`<button role="tab" aria-selected="${atab===k}" class="${atab===k?'on':''}" data-act="atab" data-v="${k}">${l}</button>`).join('')}</div>${atab==='season'||atab==='odds'?chips:''}</div>${body}
   <p class="note">${SRCNOTE()}</p>`;if(atab==='odds')renderLab();if(atab==='season')a2paint()};
-var SRCNOTE=()=>'Standings and weekly scores are from Sleeper through Week '+WK+'. Contracts are from the league sheet. Player values and projections for teams other than yours are estimates.';
+var SRCNOTE=()=>(LIVE.on?'Live from Sleeper, synced '+hhmm(LIVE.at)+'. ':'')+'Standings and weekly scores are from Sleeper through Week '+WK+'. Contracts are from the league sheet. Player values and projections for teams other than yours are estimates.';
 Object.assign(EX,{atab(el){atab=el.dataset.v;if(rpT){clearInterval(rpT);rpT=null}views.arena()},shk(el,id){shk=id;views.arena()},
   rplay(el){if(rpT){clearInterval(rpT);rpT=null;el.innerHTML=ICN.play;return}if(rw>=WK)rw=1;else rw++;a2paint();el.innerHTML=ICN.pause;rpT=setInterval(()=>{if(rw>=WK){clearInterval(rpT);rpT=null;const b=document.getElementById('rpb');if(b)b.innerHTML=ICN.play;return}rw++;a2paint()},still?1700:1150)}});
 document.addEventListener('input',e=>{if(e.target.id==='rwr'){rw=+e.target.value;a2paint()}});
 
+/* ---------- parallel run: live Sleeper sync and the audit ---------- */
+const SAPI='https://api.sleeper.app/v1',LID='1383959517712093184',PIDM={},DEMO=window.name==='pgm-demo'||(()=>{try{return localStorage.getItem('pgm-mode')==='demo'}catch(e){return false}})();
+const jget=async(u,ms=15000)=>{const c=new AbortController,t=setTimeout(()=>c.abort(),ms);try{const r=await fetch(u,{signal:c.signal,cache:'no-store'});if(!r.ok)throw new Error('Sleeper answered '+r.status);return await r.json()}finally{clearTimeout(t)}};
+const nrmName=s=>(s||'').toLowerCase().replace(/[.'’`-]/g,'').replace(/\s+(jr|sr|ii|iii|iv|v)$/,'').replace(/\s+/g,' ').trim();
+const hhmm=d=>new Date(d).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
+function etNow(){const p={};new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date).forEach(x=>p[x.type]=x.value);const d={Thu:0,Fri:1,Sat:2,Sun:3,Mon:4,Tue:5,Wed:6}[p.weekday];return{d,t:d*24+(+p.hour%24)+ +p.minute/60}}
+function weekProg(){const{t}=etNow();let g=0;[[20.25,23.5,1/16],[85,88.25,9/16],[88.4,91.7,4/16],[92.3,95.5,1/16],[116.25,119.5,1/16]].forEach(([a,b,w])=>{g+=w*Math.max(0,Math.min(1,(t-a)/(b-a)))});return t>=120?1:Math.min(.999,g)}
+function setClock(){const c=document.getElementById('clock'),f=document.getElementById('ftsrc');if(c)c.textContent=LIVE.on?'Week '+CURW+' · '+(G>=1?'Final':G>0?'Live':'Pregame')+' · '+hhmm(LIVE.at):'Week '+CURW+' · '+clock();
+  if(f)f.innerHTML=LIVE.on?'<span>Contracts from the league sheet, as of '+SHEETDATE+'</span><span>Scores, lineups and standings live from Sleeper, synced '+hhmm(LIVE.at)+'</span>':'<span>Contracts from the league sheet</span><span>Standings and weekly scores from Sleeper, through Week '+WK+'</span><span>Live scoring is simulated</span>'}
+const SHEETDATE='December 4, 2026';
+async function loadPlayers(need){let c=null;try{c=JSON.parse(localStorage.getItem('pgm-pl'))}catch(e){}if(c&&c.m&&Date.now()-c.at<3*864e5&&need.every(id=>c.m[id]))return c.m;
+  toast('Loading the player list from Sleeper. This takes a few seconds the first time.');const all=await jget(SAPI+'/players/nfl',90000),ns=new Set(need),m={};
+  for(const id in all){const p=all[id];if(ns.has(id)||(p.active&&p.team&&['QB','RB','WR','TE','K'].includes(p.position)))m[id]=[p.full_name||((p.first_name||'')+' '+(p.last_name||'')).trim(),p.position||'?',p.team||'']}
+  try{localStorage.setItem('pgm-pl',JSON.stringify({at:Date.now(),m}))}catch(e){}return m}
+function pidFor(sid,ti){if(!sid||sid==='0')return null;if(PIDM[sid]!=null)return PIDM[sid];const info=LIVE.pl[sid]||['Player '+sid,'?',''],key=nrmName(info[0]),taken=new Set(Object.values(PIDM)),c=P.filter(p=>!p.nc&&!taken.has(p.id)&&nrmName(p.name)===key);
+  let p=c.find(x=>x.pos===info[1])||c[0];if(!p){p={id:P.length,name:info[0],pos:['QB','RB','WR','TE','K'].includes(info[1])?info[1]:'WR',tm:info[2],acq:'On the Sleeper roster, no contract in the sheet',sal:0,yrs:0,val:4,team:ti,pts:0,tx:false,nc:true,price:20,open:20,hist:Array(12).fill(20),proj:info[1]==='QB'?14:info[1]==='K'?8:6};P.push(p)}
+  if(info[2])p.tm=info[2];p.sid=sid;return PIDM[sid]=p.id}
+function applyWeek(list,first){const by={};list.forEach(x=>by[x.roster_id]=x);const pairs={};list.forEach(x=>{if(x.matchup_id!=null)(pairs[x.matchup_id]=pairs[x.matchup_id]||[]).push(RID.indexOf(x.roster_id))});
+  const pr=Object.values(pairs).filter(p=>p.length===2&&p[0]>=0&&p[1]>=0),key=CURW+'|'+pr.map(p=>p.join('-')).join(',');
+  if(pr.length&&LIVE.mkey!==key){M.length=0;pr.forEach(([a,b])=>M.push({a,b,h:[],ev:[]}));LIVE.mkey=key;selM=Math.max(0,M.findIndex(m=>m.a===ME||m.b===ME));pk=M.map(()=>null);feed=[];first=true}
+  const before=M.map(m=>m.h.length?m.h[m.h.length-1].w:wp(m)),evs=[];
+  LIVE.ros.forEach(r=>{const ti=RID.indexOf(r.roster_id);if(ti<0)return;const mu=by[r.roster_id]||{},st=mu.starters||r.starters||[],pp=mu.players_points||{},t=T[ti],tx=new Set(r.taxi||[]),ss=new Set(st);
+    t.lineup=SLOTS.map((_,k)=>pidFor(st[k],ti));t.taxi=(r.taxi||[]).map(s=>pidFor(s,ti)).filter(x=>x!=null);t.bench=(r.players||[]).filter(s=>!ss.has(s)&&!tx.has(s)).map(s=>pidFor(s,ti)).filter(x=>x!=null);
+    (r.players||[]).forEach(s=>{const id=pidFor(s,ti);if(id==null)return;const p=P[id],v=+(pp[s]||0),d=v-p.pts;if(!first&&ss.has(s)&&Math.abs(d)>=.1)evs.push({p,ti,d,v});p.pts=v})});
+  M.forEach((m,i)=>{const w=wp(m),sa=score(m.a),sb=score(m.b),l=m.h[m.h.length-1];if(!m.h.length)m.h.push({g:0,w:before[i],sa:0,sb:0});if(!l||l.sa!==sa||l.sb!==sb||G>=1)m.h.push({g:G,w,sa,sb});
+    const mine=evs.filter(e=>e.ti===m.a||e.ti===m.b).sort((a,b)=>Math.abs(b.d)-Math.abs(a.d)),dw=w-before[i];
+    mine.forEach((e,k)=>{const sw=k===0?dw:0;feed.unshift({t:hhmm(Date.now()),ti:e.ti,name:e.p.name,txt:(e.d>0?'scores, now at ':'corrected to ')+f1(e.v)+' points',d:e.d,dw:sw,m:i});if(k===0&&Math.abs(dw)>.045){m.ev.push({g:G,w,dw,nm:e.p.name.split(' ').slice(-1)[0],txt:e.p.name+' '+(e.d>0?'+':'')+f1(e.d)});boom(T[e.ti].c)}})});
+  if(feed.length>40)feed.length=40}
+async function syncAll(manual){if(LIVE.busy)return;LIVE.busy=true;try{
+  const[st,lg,ros,us]=await Promise.all([jget(SAPI+'/state/nfl'),jget(SAPI+'/league/'+LID),jget(SAPI+'/league/'+LID+'/rosters'),jget(SAPI+'/league/'+LID+'/users')]),mw={};
+  await Promise.all(Array.from({length:17},(_,i)=>i+1).map(w=>jget(SAPI+'/league/'+LID+'/matchups/'+w).then(r=>mw[w]=r||[]).catch(()=>mw[w]=[])));
+  if(!ros.length||ros.some(r=>RID.indexOf(r.roster_id)<0))throw new Error('The league on Sleeper does not have the eight rosters this app expects');
+  const played=w=>(mw[w]||[]).some(x=>x.points>0),pws=(lg.settings&&lg.settings.playoff_week_start)||15,e=etNow();let wk=Math.max(1,Math.min(17,+st.week||1)),done,cur,g;
+  if(st.season_type!=='regular'||String(st.season)!==String(lg.season)){cur=done=17;g=1}else if(e.d>=5){if(played(wk)){done=wk;cur=Math.min(17,wk+1);g=wk===17?1:0}else{done=wk-1;cur=wk;g=0}}else{done=wk-1;cur=wk;g=weekProg()}
+  const need=[];ros.forEach(r=>(r.players||[]).forEach(s=>need.push(s)));LIVE.pl=await loadPlayers(need);
+  const reg=Math.min(done,pws-1),idx=w=>{const by={};(mw[w]||[]).forEach(x=>{if(x.matchup_id!=null)(by[x.matchup_id]=by[x.matchup_id]||[]).push(RID.indexOf(x.roster_id))});return Object.values(by).filter(p=>p.length===2)};
+  SL.length=0;for(let w=1;w<=reg;w++)SL.push(mw[w].filter(x=>x.matchup_id!=null).map(x=>[x.roster_id,x.matchup_id,+(x.points||0)]));if(!SL.length)throw new Error('No completed weeks on Sleeper yet');
+  FUT=[];for(let w=cur+1;w<=pws-1;w++)FUT.push(idx(w));REGM=cur<=pws-1&&done<cur;
+  LIVE.ros=ros;LIVE.raw={synced:new Date().toISOString(),state:st,league:{league_id:lg.league_id,name:lg.name,season:lg.season,settings:lg.settings,scoring_settings:lg.scoring_settings,roster_positions:lg.roster_positions},rosters:ros,teams:us.map(u=>({user_id:u.user_id,team_name:u.metadata&&u.metadata.team_name||''})),matchups:mw};
+  LIVE.done=done;LIVE.pws=pws;CURW=cur;G=g;buildSeason();LIVE.on=true;LIVE.err='';LIVE.at=LIVE.full=Date.now();applyWeek(mw[cur]||[],true);
+  BASE=simulate(4000,blank());ODDS=BASE;NOWSIM=null;ODW=null;rw=0;renderTape();setClock();views[route()]();if(manual)toast('Synced with Sleeper at '+hhmm(LIVE.at))
+ }catch(err){LIVE.err=(err&&err.name==='AbortError'?'Sleeper took too long to answer':String(err&&err.message||err));setClock();if(manual||route()==='audit'){toast('Sync failed: '+LIVE.err);if(route()==='audit')views.audit()}}finally{LIVE.busy=false}}
+async function pollWeek(){if(document.hidden||!LIVE.on||LIVE.busy)return;if(etNow().d>=5||Date.now()-LIVE.full>6e5){syncAll();return}
+  try{const list=await jget(SAPI+'/league/'+LID+'/matchups/'+CURW);LIVE.raw.matchups[CURW]=list;G=weekProg();applyWeek(list,false);LIVE.at=Date.now();renderTape();setClock();const r=route();if(r==='live'&&scrub==null)liveTick();else if(r==='team'&&selP==null&&cutAsk==null)views.team()}catch(e){LIVE.err=String(e.message||e)}}
+
+/* audit */
+function auditRows(){const R2=[],raw=LIVE.raw,add=(check,ti,item,sl,cr,status,note='')=>R2.push({check,ti,item,sl,cr,diff:typeof sl==='number'&&typeof cr==='number'?+(cr-sl).toFixed(2):'',status,note});if(!LIVE.on)return R2;
+  const tn={};raw.teams.forEach(u=>tn[u.user_id]=u.team_name);
+  LIVE.ros.forEach(r=>{const ti=RID.indexOf(r.roster_id),nm=tn[r.owner_id]||'';add('Team mapping',ti,'Sleeper roster '+r.roster_id,nm||'(no team name set)',T[ti].n,!nm?'info':nrmName(nm)===nrmName(T[ti].n)?'match':'info',nm&&nrmName(nm)!==nrmName(T[ti].n)?'Team name differs from the sheet':'')});
+  for(let w=1;w<=17;w++){const list=raw.matchups[w]||[];if(!list.some(x=>x.points>0))continue;list.forEach(x=>{const ti=RID.indexOf(x.roster_id);if(ti<0||x.matchup_id==null)return;const pp=x.players_points||{},cr=+sum((x.starters||[]).filter(s=>s&&s!=='0'),s=>+(pp[s]||0)).toFixed(2),sl=+(+x.points||0).toFixed(2);add('Weekly score',ti,'Week '+w,sl,cr,Math.abs(cr-sl)<.011?'match':'flag',w===CURW&&G<1?'Week in progress':'')})}
+  LIVE.ros.forEach(r=>{const ti=RID.indexOf(r.roster_id),s=r.settings||{},t=T[ti],pf=+((s.fpts||0)+(s.fpts_decimal||0)/100).toFixed(2),pa=+((s.fpts_against||0)+(s.fpts_against_decimal||0)/100).toFixed(2);
+    add('Standings',ti,'Wins',s.wins||0,t.w,(s.wins||0)===t.w?'match':'flag');add('Standings',ti,'Losses',s.losses||0,WK-t.w,(s.losses||0)===WK-t.w?'match':'flag');add('Standings',ti,'Points for',pf,+t.pf.toFixed(2),Math.abs(pf-t.pf)<.011?'match':'flag');add('Standings',ti,'Points against',pa,+t.pa.toFixed(2),Math.abs(pa-t.pa)<.011?'match':'flag')});
+  T.forEach((t,ti)=>t.lineup.forEach((id,k)=>{const sn=({FX:'FLEX',SF:'SUPER FLEX'})[SLOTS[k]]||SLOTS[k];if(id==null)add('Lineup',ti,sn+' slot '+(k+1),'empty','empty','info','Empty starting slot on Sleeper');else if(!ELIG[SLOTS[k]].includes(P[id].pos))add('Lineup',ti,sn+' slot '+(k+1),P[id].name+' ('+P[id].pos+')','not eligible','flag')}));
+  LIVE.ros.forEach(r=>{const ti=RID.indexOf(r.roster_id),on=new Set((r.players||[]).map(s=>PIDM[s]).filter(x=>x!=null));let n=0;
+    on.forEach(id=>{const p=P[id];if(p.nc){n++;add('Roster and contracts',ti,p.name,'on roster','no contract','flag','On the Sleeper roster with no contract in the sheet')}else if(p.team!==ti){n++;add('Roster and contracts',ti,p.name,'on roster','contract with '+(p.team>=0?T[p.team].n:'no team'),'flag','The sheet has this contract under a different team')}});
+    P.forEach(p=>{if(!p.nc&&p.team===ti&&!on.has(p.id)){n++;add('Roster and contracts',ti,p.name,'not on roster',$(p.sal)+' · '+p.yrs+' yr','flag','Contract in the sheet, player not on the Sleeper roster')}});
+    if(!n)add('Roster and contracts',ti,'All '+on.size+' players','on roster','all have contracts','match');
+    add('Cap',ti,'Payroll against the $'+CAP.toFixed(2)+' cap',(r.players||[]).length+' players',+payroll(ti).toFixed(2),room(ti)>=0?'match':'flag',room(ti)>=0?$(room(ti))+' of room':'Over the cap by '+$(-room(ti)));
+    add('Cap',ti,'Contract-years, 50 needed',(r.players||[]).length+' players',T[ti].cy,T[ti].cy>=50?'match':'info',T[ti].cy>=50?'':'Short of 50. Allowed one season in three.')});
+  return R2}
+const csvCell=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+function dl(name,text,type){const a=document.createElement('a'),u=URL.createObjectURL(new Blob([text],{type}));a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
+function auditCSV(){const rows=auditRows(),at=LIVE.raw.synced,head=['generated_at','league_id','season','week','check','team','owner','item','sleeper_value','cap_room_value','difference','status','note'];
+  return[head.map(csvCell).join(',')].concat(rows.map(r=>[at,LID,LIVE.raw.league.season,CURW,r.check,T[r.ti].n,T[r.ti].own||'',r.item,r.sl,r.cr,r.diff,r.status,r.note].map(csvCell).join(','))).join('\r\n')}
+views.audit=function(){const top=`<div class="gap"><span class="eyebrow">Parallel run · Cap Room checked against Sleeper</span><h2>Audit</h2></div>`,mode=`<button class="sm" data-act="mode">${DEMO?'Switch to live Sleeper data':'Switch to the demo simulation'}</button>`;
+  if(!LIVE.on){V.innerHTML=top+`<section class="glass"><h3>${DEMO?'Demo mode':LIVE.busy?'Connecting to Sleeper':'Not connected to Sleeper'}</h3><p style="margin:10px 0">${DEMO?'This copy is running the built-in simulation, so there is nothing to audit. Switch to live data to compare against Sleeper.':LIVE.busy?'Fetching the league, rosters and every week of matchups. This screen fills in when the sync finishes.':'The app is showing its built-in snapshot through Week '+WK+'. '+(LIVE.err?'The last sync failed: '+LIVE.err+'.':'')}</p><div class="chips">${DEMO?'':'<button class="go" data-act="sync">Sync with Sleeper now</button>'}${mode}</div></section>`;return}
+  const rows=auditRows(),n=s=>rows.filter(r=>r.status===s).length,by=c=>rows.filter(r=>r.check===c),bad=c=>by(c).filter(r=>r.status==='flag').length,pill=s=>`<span class="ast ${s}">${s==='match'?'Match':s==='flag'?'Check':'Note'}</span>`,
+  sec=(c,sub,body)=>`<details class="glass aud"${bad(c)?' open':''}><summary><h3>${c}</h3><span class="ast ${bad(c)?'flag':'match'}">${bad(c)?bad(c)+' to check':'All match'}</span><small>${sub}</small></summary>${body}</details>`,
+  tbl=(c,h1,h2)=>`<div class="scroll"><table class="at" style="min-width:560px"><thead><tr><th>Team</th><th>Item</th><th>${h1}</th><th>${h2}</th><th>Diff</th><th>Status</th></tr></thead><tbody>${by(c).map(r=>`<tr><td><span class="dealrow">${crest(r.ti,18)}<b>${T[r.ti].n}</b></span></td><td>${r.item}${r.note?`<small style="display:block">${r.note}</small>`:''}</td><td class="num">${r.sl}</td><td class="num">${r.cr}</td><td class="num">${r.diff===''?'':r.diff}</td><td>${pill(r.status)}</td></tr>`).join('')}</tbody></table></div>`,
+  wks=[...new Set(by('Weekly score').map(r=>r.item))],grid=`<div class="scroll"><table class="mx" style="min-width:560px"><thead><tr><th></th>${wks.map(w=>`<th>${w.replace('Week ','W')}</th>`).join('')}</tr></thead><tbody>${T.map((t,ti)=>`<tr><th><span class="dealrow">${crest(ti,18)}<span>${t.ab}</span></span></th>${wks.map(w=>{const r=by('Weekly score').find(x=>x.ti===ti&&x.item===w);return!r?'<td class="mute">–</td>':`<td class="num" style="background:${r.status==='match'?'rgba(74,222,155,.16)':'rgba(255,93,115,.3)'}" title="${t.n} ${w}: Sleeper ${r.sl}, Cap Room ${r.cr}">${r.status==='match'?r.sl.toFixed(1):'Δ '+r.diff}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>`;
+  V.innerHTML=top+`<section class="glass"><div class="head"><div><h3>${n('flag')?n('flag')+' item'+(n('flag')===1?'':'s')+' to check':'Everything matches Sleeper'}</h3><small>Synced ${new Date(LIVE.at).toLocaleString([], {dateStyle:'medium',timeStyle:'short'})} · Week ${CURW}${G>0&&G<1?', in progress':''} · league ${LID}</small></div><div class="chips"><button class="go" data-act="sync">Sync now</button><button data-act="csv">Download audit CSV</button><button data-act="rawj">Download raw Sleeper data</button></div></div>
+  <div class="atl"><div><b class="num">${rows.length}</b><small>checks run</small></div><div><b class="num up">${n('match')}</b><small>match</small></div><div><b class="num ${n('flag')?'down':''}">${n('flag')}</b><small>to check</small></div><div><b class="num">${n('info')}</b><small>notes</small></div></div>
+  <small style="display:block;margin-top:10px">Scores, lineups, rosters and standings come from Sleeper on every sync. Contracts, salaries and dead money come from the league sheet as of ${SHEETDATE}. A roster flag usually means a pickup, cut or trade that has not been entered in the sheet yet.</small></section>
+  ${sec('Weekly score','Sleeper\'s team total against Cap Room\'s own sum of each starter\'s points, for every team and week.',grid)}
+  ${sec('Standings','Sleeper\'s wins, losses, points for and points against, against the table Cap Room builds from the weekly results.',tbl('Standings','Sleeper','Cap Room'))}
+  ${sec('Roster and contracts','Every player on a Sleeper roster needs a contract in the sheet, and every contract needs its player on that roster.',tbl('Roster and contracts','Sleeper','League sheet'))}
+  ${sec('Lineup','Each starter has to be eligible for the slot he is in.',by('Lineup').length?tbl('Lineup','Sleeper','Cap Room'):'<p class="note" style="margin-top:10px">All eleven slots are filled with eligible players on every team.</p>')}
+  ${sec('Cap','Payroll against the cap and the 50 contract-year rule, from the league sheet.',tbl('Cap','Sleeper roster','League sheet'))}
+  ${sec('Team mapping','Which Sleeper roster each Cap Room team is reading. If a name here looks wrong, the two are crossed.',tbl('Team mapping','Sleeper team name','Cap Room team'))}
+  <div class="chips">${mode}</div>`};
+Object.assign(EX,{sync(){toast('Syncing with Sleeper…');syncAll(true)},csv(){dl('cap-room-audit-week'+CURW+'-'+LIVE.raw.synced.slice(0,10)+'.csv',auditCSV(),'text/csv');toast('Audit CSV downloaded')},rawj(){dl('sleeper-raw-week'+CURW+'-'+LIVE.raw.synced.slice(0,10)+'.json',JSON.stringify(LIVE.raw),'application/json');toast('Raw Sleeper data downloaded')},
+  mode(){try{DEMO?localStorage.removeItem('pgm-mode'):localStorage.setItem('pgm-mode','demo')}catch(e){}location.reload()},audit(){location.hash='#audit'}});
+if(!DEMO){setTimeout(()=>syncAll(false),50);setInterval(pollWeek,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&LIVE.on&&Date.now()-LIVE.at>12e4)pollWeek()})}
+
 /* ---------- boot ---------- */
 window.addEventListener('hashchange',go);
 {let s=null;try{s=localStorage.getItem('pgm-team')}catch(x){}if(s!=null&&T[+s]){ME=+s;runT=ME;if(ME===4)tr.p=1}else if(window.name!=='pgm-demo')showGate()}
-theme();renderTape();go();document.getElementById('clock').textContent='Week 13 · '+clock();
+theme();renderTape();go();setClock();
 
 /* ---------- scene: stadium at sunset. Static layers are painted once; lights, crowd flashes, palms and confetti animate. ---------- */
 (function(){const c=document.getElementById('scene');if(!c||!c.getContext)return;const x=c.getContext('2d'),bg=document.createElement('canvas'),b=bg.getContext('2d'),gr=document.createElement('canvas');
