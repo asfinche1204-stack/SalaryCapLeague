@@ -8,7 +8,9 @@ module.exports = function (app, ctx) {
   const ELIG = { QB: ['QB'], RB: ['RB'], WR: ['WR'], TE: ['TE'], K: ['K'], FX: ['RB', 'WR', 'TE'], SF: ['QB', 'RB', 'WR', 'TE'] };
   const POSQ = '&position[]=QB&position[]=RB&position[]=WR&position[]=TE&position[]=K';
   const DEF_SCORING = { pass_yd: .04, pass_td: 4, pass_int: -1, pass_2pt: 2, rush_yd: .1, rush_td: 6, rush_2pt: 2, rec: .5, rec_yd: .1, rec_td: 6, rec_2pt: 2, fum_lost: -2, fgm_0_19: 3, fgm_20_29: 3, fgm_30_39: 3, fgm_40_49: 4, fgm_50p: 5, xpm: 1, fgmiss: -1, xpmiss: -1, kr_yd: .02, pr_yd: .02 };
-  const DEF = { season: 2026, standalone: false, scoring: DEF_SCORING, rookie_scale: [16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1], waiver_min: 1, sleeper_league: '1383959517712093184', roster_max: 26, acq_max: 20, bid_clock: 25, ir: { slots: 4, out: false, doubtful: false, sus: false, na: false, cov: true, dnr: false } };
+  const DEF = { season: 2026, standalone: false, scoring: DEF_SCORING, rookie_scale: [16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1], waiver_min: 1, sleeper_league: '1383959517712093184', roster_max: 26, acq_max: 20, bid_clock: 25, ir: { slots: 4, out: false, doubtful: false, sus: false, na: false, cov: true, dnr: false }, taxi: { slots: 4, years: 1, vets: false, deadline: 0 } };
+  // taxi squad, also Sleeper's way: limited slots, only young players unless veterans are allowed, and a promoted player cannot go back
+  const TX = () => SET.taxi || DEF.taxi, taxiOk = exp => TX().vets || (exp != null && exp <= TX().years);
   // injured reserve works the way Sleeper's does: a set number of slots, and only players with a qualifying injury status may sit there
   const irOk = inj => { const s = String(inj || '').toLowerCase(), r = SET.ir || DEF.ir; return ['ir', 'pup', 'nfi'].includes(s) || (s === 'out' && r.out) || (s === 'doubtful' && r.doubtful) || (s === 'sus' && r.sus) || (s === 'na' && r.na) || (s === 'cov' && r.cov) || (s === 'dnr' && r.dnr); };
   const nrm = s => (s || '').toLowerCase().replace(/[.'’`-]/g, '').replace(/\s+(jr|sr|ii|iii|iv|v)$/, '').replace(/\s+/g, ' ').trim();
@@ -180,7 +182,7 @@ module.exports = function (app, ctx) {
       q("select * from trades where status='pending' or decided_at>now()-interval '14 days' order by id desc limit 40"),
       q("select x.id,x.player,x.pos,x.nfl,x.sid,x.salary::float,x.status,x.prev_owner,x.kind,x.tags,x.rfa_offer from contracts x where x.status in('rfa','expired') and x.season_out is null and not exists(select 1 from contracts y where y.sid=x.sid and y.status='active') order by x.salary desc"),
       q("select owner_id,count(*)::int n from claims where season=$1 and status='won' group by owner_id", [SET.season]), getKey('room')]);
-    res.json({ season: +SET.season, week: st.week, inSeason: st.inSeason, standalone: !!SET.standalone, rooms, cap: CAP, acqMax: SET.acq_max, rosterMax: SET.roster_max, waiverMin: SET.waiver_min, acq: counts.rows, claims: claims.rows, picks: picks.rows, trades: trades.rows.map(t => ({ ...t, cash: +t.cash })), pool: poolRows.rows, room: room && room.open ? { type: room.type } : null, standings: await standings(), scale: SET.rookie_scale, ir: await irInfo(me) });
+    res.json({ season: +SET.season, week: st.week, inSeason: st.inSeason, standalone: !!SET.standalone, rooms, cap: CAP, acqMax: SET.acq_max, rosterMax: SET.roster_max, waiverMin: SET.waiver_min, acq: counts.rows, claims: claims.rows, picks: picks.rows, trades: trades.rows.map(t => ({ ...t, cash: +t.cash })), pool: poolRows.rows, room: room && room.open ? { type: room.type } : null, standings: await standings(), scale: SET.rookie_scale, ir: await irInfo(me), taxi: await taxiInfo(me) });
   }));
   async function irInfo(me) { const out = { slots: (SET.ir || DEF.ir).slots, mine: [] }; if (!me) return out; const pl = await players().catch(() => ({ m: {} })), cs = (await q("select id,player,pos,sid,ir,taxi from contracts where owner_id=$1 and status='active' order by salary desc", [me.id])).rows; out.mine = cs.filter(x => !x.taxi).map(x => ({ id: x.id, player: x.player, pos: x.pos, ir: x.ir, status: (pl.m[x.sid] || {}).inj || '', ok: irOk((pl.m[x.sid] || {}).inj) })).filter(x => x.ir || x.ok); return out; }
   app.post('/api/ir/:id', wrap(async (req, res) => { // move a player onto or off injured reserve
@@ -199,6 +201,27 @@ module.exports = function (app, ctx) {
       await c.query('update contracts set ir=$1,updated_at=now() where id=$2', [on, x.id]);
       if (!on && await rosterCount(c, x.owner_id) > SET.roster_max) throw fail(400, `Activating him would put the roster over ${SET.roster_max}. Cut or move someone first`);
       await log(c, me.id, 'ir', on ? `${x.owner} placed ${x.player} on injured reserve` : `${x.owner} activated ${x.player} from injured reserve`, { contract: x.id });
+      await c.query('commit'); wkCache.clear(); res.json({ ok: true });
+    } catch (e) { await c.query('rollback'); throw e; } finally { c.release(); }
+  }));
+  async function taxiInfo(me) { const out = { slots: TX().slots, years: TX().years, vets: TX().vets, mine: [] }; if (!me) return out; const pl = await players().catch(() => ({ m: {} })), cs = (await q("select id,player,pos,sid,ir,taxi,taxi_done,salary::float from contracts where owner_id=$1 and status='active' order by salary desc", [me.id])).rows; out.mine = cs.filter(x => !x.ir).map(x => ({ id: x.id, player: x.player, pos: x.pos, taxi: x.taxi, salary: x.salary, exp: (pl.m[x.sid] || {}).exp, ok: !x.taxi_done && taxiOk((pl.m[x.sid] || {}).exp) })).filter(x => x.taxi || x.ok); return out; }
+  app.post('/api/taxi/:id', wrap(async (req, res) => { // move a player onto the taxi squad, or promote him off it
+    const me = needMe(req), on = !!req.body.on, c = await pool.connect();
+    try {
+      await c.query('begin');
+      const x = (await c.query("select c.*,o.name owner from contracts c join owners o on o.id=c.owner_id where c.id=$1 and c.status='active' for update of c", [+req.params.id])).rows[0];
+      if (!x || (x.owner_id !== me.id && !me.is_commish)) throw fail(403, 'That player is not on your roster');
+      if (!SET.standalone && !me.is_commish) throw fail(400, 'The taxi squad is still managed in Sleeper until the league switches over');
+      if (x.taxi === on) throw fail(400, on ? x.player + ' is already on the taxi squad' : x.player + ' is not on the taxi squad'); if (x.ir) throw fail(400, 'Activate him from injured reserve first');
+      const st = await nflState();
+      if (on) {
+        if (!me.is_commish) { if (x.taxi_done) throw fail(400, x.player + ' was promoted from the taxi squad and cannot go back'); const exp = ((await players()).m[x.sid] || {}).exp; if (!taxiOk(exp)) throw fail(400, `${x.player} is not eligible: the taxi squad is for players with ${TX().years} year${TX().years === 1 ? '' : 's'} of experience or less`); if (TX().deadline && st.inSeason) throw fail(400, 'Players cannot be moved onto the taxi squad once the season has started'); }
+        if ((await c.query("select count(*)::int n from contracts where owner_id=$1 and status='active' and taxi", [x.owner_id])).rows[0].n >= TX().slots) throw fail(400, 'All ' + TX().slots + ' taxi slots are full');
+        if (st.inSeason && x.sid) { const lu = (await lineupsFor(st.week, await contractsAll(c), c))[x.owner_id] || []; if (lu.includes(x.sid)) await guardMove(c, [x.id]); }
+      }
+      await c.query('update contracts set taxi=$1,taxi_done=taxi_done or $2,updated_at=now() where id=$3', [on, !on, x.id]);
+      if (!on) { if (await rosterCount(c, x.owner_id) > SET.roster_max) throw fail(400, `Promoting him would put the roster over ${SET.roster_max}. Cut or move someone first`); if (await roomFor(c, x.owner_id) < -0.005) throw fail(400, `Promoting him puts his ${money(x.salary)} salary on the cap, and there is not enough room`); }
+      await log(c, me.id, 'taxi', on ? `${x.owner} moved ${x.player} to the taxi squad` : `${x.owner} promoted ${x.player} from the taxi squad`, { contract: x.id });
       await c.query('commit'); wkCache.clear(); res.json({ ok: true });
     } catch (e) { await c.query('rollback'); throw e; } finally { c.release(); }
   }));
@@ -376,12 +399,13 @@ module.exports = function (app, ctx) {
     try {
       await c.query('begin'); await saveSet('season', +lg.season, c); await saveSet('scoring', lg.scoring_settings, c);
       const ls = lg.settings || {}; if (ls.reserve_slots != null) await saveSet('ir', { slots: +ls.reserve_slots, out: !!ls.reserve_allow_out, doubtful: !!ls.reserve_allow_doubtful, sus: !!ls.reserve_allow_sus, na: !!ls.reserve_allow_na, cov: !!ls.reserve_allow_cov, dnr: !!ls.reserve_allow_dnr }, c);
-      const onIr = new Set(); ros.forEach(r => (r.reserve || []).forEach(sid => onIr.add(sid)));
+      if (ls.taxi_slots != null) await saveSet('taxi', { slots: +ls.taxi_slots, years: +ls.taxi_years || 0, vets: !!ls.taxi_allow_vets, deadline: +ls.taxi_deadline || 0 }, c);
+      const onIr = new Set(), onTaxi = new Set(); ros.forEach(r => { (r.reserve || []).forEach(sid => onIr.add(sid)); (r.taxi || []).forEach(sid => onTaxi.add(sid)); });
       const cs = (await c.query("select id,player,pos,owner_id,sid from contracts where status='active'")).rows, taken = new Set;
       const tryMatch = (sid, pool3) => { const p = pl.m[sid]; if (!p) return; const k = nrm(p.n), x = pool3.find(v => !taken.has(v.id) && nrm(v.player) === k && v.pos === p.pos) || pool3.find(v => !taken.has(v.id) && nrm(v.player) === k); if (x) { taken.add(x.id); x.sid = sid; } };
       cs.forEach(x => { x.sid = null; }); ros.forEach(r => { const mine = cs.filter(x => x.owner_id === oid(r.roster_id)); (r.players || []).forEach(sid => tryMatch(sid, mine)); });
       cs.filter(x => !x.sid).forEach(x => { const ids = (pl.by[nrm(x.player)] || []).filter(id => !cs.some(v => v.sid === id)), id = ids.find(i => pl.m[i].pos === x.pos) || ids[0]; if (id) x.sid = id; });
-      for (const x of cs) { await c.query('update contracts set sid=$1,ir=$2 where id=$3', [x.sid, !!(x.sid && onIr.has(x.sid)), x.id]); x.sid ? out.matched++ : out.unmatched.push(x.player); }
+      for (const x of cs) { await c.query('update contracts set sid=$1,ir=$2,taxi=case when $1::text is null then taxi else $4 end where id=$3', [x.sid, !!(x.sid && onIr.has(x.sid)), x.id, !!(x.sid && onTaxi.has(x.sid))]); x.sid ? out.matched++ : out.unmatched.push(x.player); }
       await c.query('delete from games where season=$1', [+lg.season]); await c.query('delete from scores where season=$1', [+lg.season]);
       const cur = +st.week || 1, pws = (lg.settings && lg.settings.playoff_week_start) || 15;
       for (let w = 1; w <= 17; w++) {
@@ -468,6 +492,7 @@ module.exports = function (app, ctx) {
     await q(`
     alter table contracts add column if not exists sid text;
     alter table contracts add column if not exists ir boolean not null default false;
+    alter table contracts add column if not exists taxi_done boolean not null default false;
     alter table contracts add column if not exists kind text default '';
     alter table contracts add column if not exists start_season int;
     alter table contracts add column if not exists tags int default 0;
