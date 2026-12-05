@@ -308,6 +308,7 @@ details.aud{padding:0}details.aud>summary{list-style:none;cursor:pointer;display
 
 .lk{display:inline-flex;align-items:center;gap:4px;margin-left:6px;padding:2px 7px 2px 6px;border-radius:99px;font:700 9px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#1a0420;background:var(--gold);vertical-align:middle;white-space:nowrap}
 .lrw.lkd{cursor:not-allowed}.lrw.lkd .sl{opacity:.6}.lrw.lkd.no,.lrw.lkd.ok{opacity:.45}
+.tn{overflow-wrap:normal!important;word-break:keep-all;hyphens:none;text-wrap:balance;line-height:1.02}.side .id>div{min-width:0;flex:1 1 auto}
 .card u{cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px;color:var(--chalk)}
 
 body{overflow-x:hidden}h2{overflow-wrap:anywhere}.head>*,.dealrow>*,.rank>*,.mrow>*,.kv>*{min-width:0}.kv>span:last-child{text-align:right}
@@ -506,7 +507,7 @@ live(){const m=M[selM],w=wp(m),A=T[m.a],B=T[m.b],L=w>=.5?A:B;
   <div class="stack"><section class="glass gap"><h3>Around the league</h3>${M.map((x,i)=>{const v=wp(x);return`<button class="mrow ${i===selM?'on':''}" data-act="match" data-id="${i}">${crest(x.a,22)}<span>${T[x.a].n}</span><span class="num" id="ms${x.a}">${f1(score(x.a))}</span>${crest(x.b,22)}<span>${T[x.b].n}</span><span class="num" id="ms${x.b}">${f1(score(x.b))}</span><span class="mini" style="background:${T[x.b].c}"><b id="mm${i}" style="width:${v*100}%;background:${T[x.a].c}"></b></span></button>`}).join('')}</section>
     <section class="glass"><h3>Swing feed</h3><div class="feed" id="feedbox" style="margin-top:10px">${feedHTML()}</div></section></div></div>
   <div class="cols even">${side(m.a)}${side(m.b)}</div>
-  <p class="note">These are this week's real matchups. The scores are a simulation built on Sleeper's projections, and it restarts shortly after the final whistle. With the live stats feed connected, this tape runs on real plays and sends a phone alert on every swing.</p>`},
+  <p class="note">${LIVE.on?"Scores and lineups are live from Sleeper and refresh every minute. Win odds are an estimate from the score so far and each lineup's remaining projection.":"These are this week's real matchups. The scores are a simulation built on Sleeper's projections, and it restarts shortly after the final whistle."}</p>`;fitNames()},
 team(){const t=T[ME],pay=payroll(ME),dd=deadSum(ME),rm=room(ME),arc=251.3,u=Math.min(1,(pay-dd)/CAP),d=Math.min(1-u,dd/CAP);
   const SN={QB:['QB',''],RB:['RB',''],WR:['WR',''],TE:['TE',''],K:['K',''],FX:['FLEX','<i class="WR">W</i><i class="RB">R</i><i class="TE">T</i>'],SF:['SUPER FLEX','<i class="WR">W</i><i class="RB">R</i><i class="TE">T</i><i class="QB">Q</i>'],BN:['BENCH',''],TX:['TAXI','']};
   const st=starters(ME),pj=sum(st,p=>p.proj),sc=score(ME),m=M.find(x=>x.a===ME||x.b===ME)||{a:ME,b:(ME+1)%8,h:[],ev:[]},opp=m.a===ME?m.b:m.a,w=m.a===ME?wp(m):1-wp(m),opj=sum(starters(opp),p=>p.proj);
@@ -696,6 +697,9 @@ function closeDrawer(){drawer.classList.remove('open');document.getElementById('
 document.getElementById('scrim').addEventListener('click',closeDrawer);
 function toast(t){const b=document.getElementById('toasts'),d=document.createElement('div');d.className='toast';d.textContent=t;b.appendChild(d);while(b.children.length>3)b.firstChild.remove();setTimeout(()=>d.remove(),3900)}
 addEventListener('scroll',()=>document.querySelector('header').classList.toggle('scrolled',scrollY>8),{passive:true});
+function fitNames(){document.querySelectorAll('.tn').forEach(el=>{el.style.fontSize=el.style.fontStretch='';const cs=getComputedStyle(el);let fs=parseFloat(cs.fontSize),st=parseFloat(cs.fontStretch)||100,n=0;const bad=()=>el.scrollWidth>el.clientWidth+1||el.offsetHeight>fs*2.1+2;
+  while(bad()&&st>75&&n++<16){st-=5;el.style.fontStretch=st+'%'}while(bad()&&fs>9&&n++<40){fs-=.75;el.style.fontSize=fs+'px'}})}
+{let ft=0;addEventListener('resize',()=>{clearTimeout(ft);ft=setTimeout(fitNames,120)})}
 function showTip(e,html){if(!html){tip.hidden=true;return}tip.innerHTML=html;tip.hidden=false;tip.style.left=Math.min(innerWidth-250,e.clientX+14)+'px';tip.style.top=(e.clientY+14)+'px'}
 function near(list,mx,my,rad){let b=null,bd=rad*rad;list.forEach(p=>{const d=(p.x-mx)**2+(p.y-my)**2;if(d<bd){bd=d;b=p}});return b}
 function clockAt(g){if(g>=1)return'FINAL';const q=Math.min(4,Math.floor(g*4)+1),r=15*(1-(g*4%1));return'Q'+q+' '+Math.floor(r)+':'+String(Math.floor(r%1*60)).padStart(2,'0')}
