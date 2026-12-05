@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="only dark">
 <meta name="supported-color-schemes" content="dark">
 <meta name="darkreader-lock">
@@ -473,6 +473,15 @@ html[data-theme=snow] .mt{border:2.5px solid #0a1730;background:#1d478a;box-shad
 /* game day on a phone: one column, TV mode is for big screens */
 @media(max-width:1000px){body.tv .gdl{grid-template-columns:minmax(0,1fr)!important}}
 @media(max-width:700px){body:not(.tv) .gdtvb{display:none!important}body.tv nav{display:grid!important}body.tv main{padding:12px 14px}.gdgrid,body.tv .gdgrid{grid-template-columns:minmax(0,1fr)!important}.gdright .card{padding:14px}}
+
+/* iPhone home-screen app: keep everything clear of the status bar and the home bar */
+header{border-top:env(safe-area-inset-top,0px) solid transparent}
+.ovl,.gate,.pal{border-top:env(safe-area-inset-top,0px) solid transparent}
+.drawer{top:env(safe-area-inset-top,0px)}
+.drawer>.head{position:sticky;top:0;z-index:3;margin:-6px -6px 0;padding:6px;background:inherit}
+.drawer>.head button{min-height:44px;min-width:76px;font-size:15px}
+.dclose{width:100%;margin-top:10px;min-height:46px}
+@media(max-width:700px){nav{padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))!important}body{padding-bottom:env(safe-area-inset-bottom,0px)}.msheet{padding-bottom:calc(34px + env(safe-area-inset-bottom,0px))}.drawer{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}}
 .card u{cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px;color:var(--chalk)}
 
 body{overflow-x:hidden}h2{overflow-wrap:anywhere}.head>*,.dealrow>*,.rank>*,.mrow>*,.kv>*{min-width:0}.kv>span:last-child{text-align:right}
@@ -910,7 +919,7 @@ function openP(id){const p=P[id],own=p.team>=0?T[p.team]:null,h=p.hist.concat(p.
   <small id="pct">Hover the chart for the price each week.</small>
   <h3 style="margin-top:20px">Contract runway</h3><div class="run">${[2026,2027,2028,2029].map((y,k)=>`<div class="${k<p.yrs?'on':''}"><small>${y}</small><b class="num">${k<p.yrs?$(p.sal):'—'}</b></div>`).join('')}</div>
   <div style="margin-top:14px"><div class="kv"><span>This week</span><span class="num">${f1(p.pts)} pts · ${f1(p.proj)} projected</span></div><div class="kv"><span>Cut cost by season</span><span class="num down">${[.5,.35,.25,.25].slice(0,p.yrs).map(k=>$(p.sal*k)).join(' / ')}</span></div><div class="kv"><span>Value per cap dollar</span><span class="num">${f1(p.price/p.sal)}</span></div><div class="kv"><span>Extension</span><span class="num" style="white-space:normal">${p.yrs>1?'Final contract year only':/Rookie|RFA/.test(p.acq)?'Not for rookie or RFA deals':$(Math.max(p.sal*1.5,10))+' for one more year'}</span></div><div class="kv"><span>Franchise tag</span><span class="num" style="white-space:normal">${p.yrs>1?'When the contract expires':$(TAG[p.pos])+' at '+p.pos}</span></div></div>
-  ${own?`<button class="go" style="width:100%;margin-top:16px" data-act="toTrade" data-id="${id}">${p.team===ME?'Add to a trade offer':'Build an offer for him'}</button>`:''}`;drawer.classList.add('open');document.getElementById('scrim').classList.add('on')}
+  ${own?`<button class="go" style="width:100%;margin-top:16px" data-act="toTrade" data-id="${id}">${p.team===ME?'Add to a trade offer':'Build an offer for him'}</button>`:''}`;drawer.insertAdjacentHTML('beforeend','<button class="sm dclose" data-act="closeP">Close</button>');drawer.scrollTop=0;drawer.classList.add('open');document.getElementById('scrim').classList.add('on')}
 document.addEventListener('pointermove',e=>{const c=e.target,r=c.getBoundingClientRect?c.getBoundingClientRect():null,mx=r?e.clientX-r.left:0,my=r?e.clientY-r.top:0,wpc=c.closest&&c.closest('#wpc'),pch=c.closest&&c.closest('#pch');
   window._mx=e.clientX/innerWidth;
   if(c.id==='terr'){if(drag){yaw=Math.max(-1.1,Math.min(1.1,drag.y+(e.clientX-drag.x)*.006));tHover=null;showTip(e)}else{tHover=near(SP,mx,my,26);showTip(e,tHover&&`<b>${T[tHover.ti].n}</b><br>Week ${tHover.wk+1} · ${f1(S[tHover.ti][tHover.wk])} points`)}}
@@ -1408,6 +1417,11 @@ const MORE=['#trades','#exchange','#newsroom','#ledger','#rules','#audit','#offi
 function moreMark(){const b=fxEl('navmore');if(b)b.classList.toggle('on',MORE.includes('#'+route()))}
 Object.assign(EX,{more(){const o=fxEl('more');o.innerHTML=`<div class="abox msheet"><div class="head"><h3>More</h3><button data-act="morex">Close</button></div><div class="mgrid">${[...document.querySelectorAll('#nav a[href]')].filter(a=>MORE.includes(a.hash)).map(a=>`<a href="${a.hash}" class="mt${a.hash==='#'+route()?' on':''}">${a.querySelector('svg').outerHTML}<b>${a.querySelector('.l').textContent}</b></a>`).join('')}</div><div class="chips"><button class="sm" data-act="look">Switch look</button><button class="sm" data-act="pz">Personalize</button></div></div>`;o.hidden=false},morex(){fxEl('more').hidden=true}});
 addEventListener('hashchange',()=>{fxEl('more').hidden=true;moreMark()});fxEl('more').addEventListener('click',e=>{if(e.target.id==='more')e.target.hidden=true});setTimeout(moreMark,60);
+
+/* player card: close on a direct tap, a swipe to the right, or Escape */
+(()=>{let sx=null,sy=0;drawer.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+drawer.addEventListener('touchend',e=>{const t=e.changedTouches[0];if(sx!=null&&t.clientX-sx>70&&Math.abs(t.clientY-sy)<60)closeDrawer();else if(e.target.closest&&e.target.closest('[data-act=closeP]')&&Math.abs(t.clientX-sx)<12&&Math.abs(t.clientY-sy)<12){e.preventDefault();closeDrawer()}sx=null});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&drawer.classList.contains('open'))closeDrawer()})})();
 setTimeout(apiBoot,20);
 
 /* ---------- game day hub: live NFL scoreboard tied to the league's fantasy lineups ---------- */
