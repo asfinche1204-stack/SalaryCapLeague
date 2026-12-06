@@ -14,6 +14,7 @@ const seed = require('./seed.json');
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
   ssl: /localhost|127\.0\.0\.1|\/var\/run/.test(process.env.DATABASE_URL || '') || process.env.PGSSL === 'off' ? false : { rejectUnauthorized: false },
+  idleTimeoutMillis: 10000, // close idle connections so a free Neon database can scale to zero
 });
 const q = (text, params) => pool.query(text, params);
 
@@ -85,6 +86,7 @@ const app = express();
 app.set('trust proxy', 1);
 app.use(express.json({ limit: '100kb' }));
 app.use(async (req, res, next) => {
+  if (req.path.startsWith('/api/') && req.path !== '/api/health') S.lastApi = Date.now(); // the keep-awake ping does not count as use
   try { const id = readSession(req); if (id != null) { const r = await q('select id,name,team,is_commish,email,profile from owners where id=$1', [id]); req.me = r.rows[0] || null; } } catch (e) { }
   next();
 });

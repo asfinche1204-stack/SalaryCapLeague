@@ -132,9 +132,16 @@ module.exports = function (app, ctx) {
   function etNow() { const p = {}; new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'short', hour: 'numeric', hour12: false, year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date()).forEach(x => { p[x.type] = x.value; }); return { day: p.weekday, hour: +p.hour % 24, date: `${p.year}-${p.month}-${p.day}` }; }
 
   /* ---------- housekeeping: runs every minute and before office reads ---------- */
-  let ticking = false, lastTick = 0;
+  // Housekeeping only touches the database while people are using the app, at waiver time, and every six hours.
+  // A keep-awake ping on /api/health never wakes it, so a free Neon database can still scale to zero overnight.
+  let ticking = false, lastTick = 0, lastSweep = 0, waiverDay = null, waiverTry = 0;
+  const IDLE = +(process.env.IDLE_MS || 20 * 6e4);
   async function tick(force) {
-    if (ticking || (!force && Date.now() - lastTick < tt(5e4))) return; ticking = true; lastTick = Date.now();
+    if (ticking || (!force && Date.now() - lastTick < tt(5e4))) return;
+    const now = Date.now(), e0 = etNow(), busy = force || now - (S.lastApi || 0) < IDLE, sweep = now - lastSweep > 6 * 36e5,
+      waiverDue = SET.standalone && e0.hour >= 11 && e0.day !== 'Tue' && waiverDay !== e0.date && now - waiverTry > 30 * 6e4;
+    if (!busy && !sweep && !waiverDue) return;
+    ticking = true; lastTick = now; if (sweep) lastSweep = now;
     try {
       await loadSet();
       const late = (await q("select c.*,o.name owner from contracts c join owners o on o.id=c.prev_owner where c.status='rfa' and c.rfa_offer is not null and (c.rfa_offer->>'until')::bigint<$1", [Date.now()])).rows;
@@ -143,7 +150,7 @@ module.exports = function (app, ctx) {
       if (!SET.standalone) return;
       const st = await nflState();
       if (st.inSeason || st.over) { for (const w of st.over ? [14, 15, 16, 17] : [st.week - 1, st.week]) if (w >= 1) await weekData(w).catch(() => { }); await ensurePlayoffs(); }
-      const e = etNow(); if (e.hour >= 11 && e.day !== 'Tue' && await getKey('waiver_last_run') !== e.date && !(await getKey('room') || {}).open) await runWaivers();
+      const e = etNow(); if (e.hour >= 11 && e.day !== 'Tue' && waiverDay !== e.date) { waiverTry = Date.now(); if (await getKey('waiver_last_run') === e.date) waiverDay = e.date; else if (!(await getKey('room') || {}).open) { await runWaivers(); waiverDay = e.date; } }
     } catch (e) { console.error('tick', e.message || e); } finally { ticking = false; }
   }
 
