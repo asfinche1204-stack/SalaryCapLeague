@@ -189,7 +189,7 @@ module.exports = function (app, ctx) {
       q("select * from trades where status='pending' or decided_at>now()-interval '14 days' order by id desc limit 40"),
       q("select x.id,x.player,x.pos,x.nfl,x.sid,x.salary::float,x.status,x.prev_owner,x.kind,x.tags,x.rfa_offer from contracts x where x.status in('rfa','expired') and x.season_out is null and not exists(select 1 from contracts y where y.sid=x.sid and y.status='active') order by x.salary desc"),
       q("select owner_id,count(*)::int n from claims where season=$1 and status='won' group by owner_id", [SET.season]), getKey('room')]);
-    res.json({ season: +SET.season, week: st.week, inSeason: st.inSeason, standalone: !!SET.standalone, rooms, cap: CAP, acqMax: SET.acq_max, rosterMax: SET.roster_max, waiverMin: SET.waiver_min, acq: counts.rows, claims: claims.rows, picks: picks.rows, trades: trades.rows.map(t => ({ ...t, cash: +t.cash })), pool: poolRows.rows, room: room && room.open ? { type: room.type } : null, standings: await standings(), scale: SET.rookie_scale, capMoves: (await q('select owner_id,season,sum(amount)::float amount from cap_moves where season>$1 group by owner_id,season having sum(amount)<>0 order by season,owner_id', [SET.season])).rows, ir: await irInfo(me), taxi: await taxiInfo(me) });
+    res.json({ season: +SET.season, week: st.week, inSeason: st.inSeason, standalone: !!SET.standalone, rooms, cap: CAP, acqMax: SET.acq_max, rosterMax: SET.roster_max, waiverMin: SET.waiver_min, acq: counts.rows, claims: claims.rows, picks: picks.rows, trades: trades.rows.map(t => ({ ...t, cash: +t.cash })), pool: poolRows.rows, room: room && room.open ? { type: room.type } : null, standings: await standings(), scale: SET.rookie_scale, extProps: (await q("select id,owner_id,contract_id,player,years,salary::float,note,flags,status,reply,created_at from ext_proposals where status='pending' or decided_at>now()-interval '30 days' order by id desc limit 40")).rows, capMoves: (await q('select owner_id,season,sum(amount)::float amount from cap_moves where season>$1 group by owner_id,season having sum(amount)<>0 order by season,owner_id', [SET.season])).rows, ir: await irInfo(me), taxi: await taxiInfo(me) });
   }));
   async function irInfo(me) { const out = { slots: (SET.ir || DEF.ir).slots, mine: [] }; if (!me) return out; const pl = await players().catch(() => ({ m: {} })), cs = (await q("select id,player,pos,sid,ir,taxi from contracts where owner_id=$1 and status='active' order by salary desc", [me.id])).rows; out.mine = cs.filter(x => !x.taxi).map(x => ({ id: x.id, player: x.player, pos: x.pos, ir: x.ir, status: (pl.m[x.sid] || {}).inj || '', ok: irOk((pl.m[x.sid] || {}).inj) })).filter(x => x.ir || x.ok); return out; }
   app.post('/api/ir/:id', wrap(async (req, res) => { // move a player onto or off injured reserve
@@ -304,6 +304,35 @@ module.exports = function (app, ctx) {
     const price = r2(Math.max(10, +x.salary * 1.5));
     await q("update contracts set years=2,next_salary=$1,exts=exts+1,ext_season=$2,updated_at=now() where id=$3", [price, SET.season, x.id]);
     await log(pool, me.id, 'extension', `${me.name} extended ${x.player} one more year at ${money(price)}`, { contract: x.id }); res.json({ ok: true, price });
+  }));
+  // extension proposals: an owner proposes terms, the commissioner approves or declines
+  const extRule = x => r2(Math.max(10, +x.salary * 1.5));
+  app.post('/api/extensions', wrap(async (req, res) => {
+    const me = needMe(req), yrs = +req.body.years, x = (await q("select * from contracts where id=$1 and status='active' and owner_id=$2", [+req.body.contract, me.id])).rows[0];
+    if (!x) throw fail(400, 'That player is not on your roster'); if (x.years !== 1) throw fail(400, 'Extensions are for a player in the final year of his deal');
+    if (!Number.isInteger(yrs) || yrs < 1 || yrs > 3) throw fail(400, 'Propose 1 to 3 added years');
+    const sal = req.body.salary != null && req.body.salary !== '' ? r2(req.body.salary) : extRule(x); if (!(sal > 0) || sal > CAP) throw fail(400, 'Enter a salary for the added years');
+    if ((await q("select 1 from ext_proposals where contract_id=$1 and status='pending'", [x.id])).rows.length) throw fail(400, 'There is already an open proposal for ' + x.player);
+    const flags = []; if (['rookie', 'rfa'].includes(x.kind)) flags.push('He is on a ' + (x.kind === 'rookie' ? 'rookie' : 'restricted') + ' deal'); if (x.exts >= 2) flags.push('Already extended twice'); if (sal < extRule(x)) flags.push('Below the standard price of ' + money(extRule(x))); if (yrs > 1) flags.push('More than the standard one added year');
+    if ((await q('select 1 from contracts where owner_id=$1 and ext_season=$2', [me.id, SET.season])).rows.length) flags.push('This team has already used an extension this season');
+    const r = await q('insert into ext_proposals(owner_id,contract_id,player,years,salary,note,flags) values($1,$2,$3,$4,$5,$6,$7) returning id', [me.id, x.id, x.player, yrs, sal, String(req.body.note || '').slice(0, 200), JSON.stringify(flags)]);
+    await log(pool, me.id, 'extension-proposal', `${me.name} proposed extending ${x.player}: ${yrs} more year${yrs === 1 ? '' : 's'} at ${money(sal)}`, { proposal: r.rows[0].id }); res.json({ id: r.rows[0].id, flags });
+  }));
+  app.post('/api/extensions/:id/:act', wrap(async (req, res) => {
+    const me = needMe(req), act = req.params.act, c = await pool.connect();
+    try {
+      await c.query('begin');
+      const pr = (await c.query("select p.*,o.name owner from ext_proposals p join owners o on o.id=p.owner_id where p.id=$1 and p.status='pending' for update of p", [+req.params.id])).rows[0]; if (!pr) throw fail(404, 'That proposal is no longer open');
+      if (act === 'withdraw') { if (pr.owner_id !== me.id) throw fail(403, 'Only the team that proposed it can withdraw it'); await c.query("update ext_proposals set status='withdrawn',decided_at=now() where id=$1", [pr.id]); }
+      else if (act === 'decline') { needCommish(req); await c.query("update ext_proposals set status='declined',decided_at=now(),reply=$2 where id=$1", [pr.id, String(req.body.reply || '').slice(0, 200)]); await log(c, me.id, 'extension', `The commissioner declined the proposed extension for ${pr.player} (${pr.owner})`, { proposal: pr.id }); }
+      else if (act === 'approve') { needCommish(req);
+        const x = (await c.query("select * from contracts where id=$1 and status='active' and owner_id=$2 for update", [pr.contract_id, pr.owner_id])).rows[0]; if (!x) throw fail(400, pr.player + ' is no longer on that roster');
+        await c.query('update contracts set years=years+$1,next_salary=$2,exts=exts+1,ext_season=$3,updated_at=now() where id=$4', [pr.years, pr.salary, SET.season, x.id]);
+        await c.query("update ext_proposals set status='approved',decided_at=now() where id=$1", [pr.id]);
+        await log(c, me.id, 'extension', `${pr.owner} extended ${pr.player}: ${pr.years} more year${pr.years === 1 ? '' : 's'} at ${money(+pr.salary)}, approved by the commissioner`, { proposal: pr.id, contract: x.id }); }
+      else throw fail(400, 'Unknown action');
+      await c.query('commit'); res.json({ ok: true });
+    } catch (e) { await c.query('rollback'); throw e; } finally { c.release(); }
   }));
   app.post('/api/contracts/:id/years', wrap(async (req, res) => { // set the length of a deal won at this year's auction
     const me = needMe(req), y = +req.body.years; if (!await preseason()) throw fail(400, 'Contract lengths lock at Week 1');
@@ -511,6 +540,7 @@ module.exports = function (app, ctx) {
     alter table contracts add column if not exists rfa_offer jsonb;
     alter table trades add column if not exists give_picks int[] not null default '{}';
     alter table trades add column if not exists cash_seasons int[] not null default '{}';
+    create table if not exists ext_proposals(id serial primary key, owner_id int references owners(id), contract_id int, player text, years int, salary numeric, note text default '', flags jsonb default '[]', status text default 'pending', reply text default '', created_at timestamptz default now(), decided_at timestamptz);
     create table if not exists cap_moves(id serial primary key, owner_id int references owners(id), season int, amount numeric, trade_id int, at timestamptz default now());
     alter table trades add column if not exists get_picks int[] not null default '{}';
     create table if not exists games(season int, week int, a int, b int, kind text default 'reg', slot int default 0, primary key(season, week, a));
