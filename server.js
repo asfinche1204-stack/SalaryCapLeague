@@ -158,13 +158,15 @@ app.get('/api/transactions', wrap(async (req, res) => {
 app.get('/api/trades', wrap(async (req, res) => { const r = await q("select * from trades order by id desc limit 60"); res.json({ trades: r.rows.map(t => ({ ...t, cash: +t.cash })) }); }));
 app.post('/api/trades', wrap(async (req, res) => {
   const me = needMe(req), to = +req.body.to, give = (req.body.give || []).map(Number), get = (req.body.get || []).map(Number), cash = +req.body.cash || 0, gp = (req.body.givePicks || []).map(Number), tp = (req.body.getPicks || []).map(Number);
+  const cys = cash ? [...new Set((Array.isArray(req.body.cashSeasons) && req.body.cashSeasons.length ? req.body.cashSeasons : [S.season]).map(Number))].sort() : [];
+  if (cys.some(y => !Number.isInteger(y) || y < S.season || y > S.season + 3)) throw fail(400, `Cap dollars can apply to ${S.season} through ${S.season + 3}`);
   if (!Number.isInteger(to) || to === me.id) throw fail(400, 'Pick another team to trade with');
   if (!give.length && !get.length && !gp.length && !tp.length) throw fail(400, 'Add at least one player or pick');
   const pk = await q('select id,owner_id from picks where id=any($1) and used is null', [gp.concat(tp)]);
   if (pk.rows.length !== gp.length + tp.length || gp.some(id => pk.rows.find(r => r.id === id).owner_id !== me.id) || tp.some(id => pk.rows.find(r => r.id === id).owner_id !== to)) throw fail(400, 'Those draft picks are not all with the right teams');
   const own = await q("select id,owner_id from contracts where id=any($1) and status='active'", [give.concat(get)]);
   if (own.rows.length !== give.length + get.length || give.some(id => own.rows.find(r => r.id === id).owner_id !== me.id) || get.some(id => own.rows.find(r => r.id === id).owner_id !== to)) throw fail(400, 'Those players are not all on the right rosters any more');
-  const r = await q('insert into trades(from_id,to_id,give,get,cash,note,give_picks,get_picks) values($1,$2,$3,$4,$5,$6,$7,$8) returning id', [me.id, to, give, get, cash, String(req.body.note || '').slice(0, 200), gp, tp]);
+  const r = await q('insert into trades(from_id,to_id,give,get,cash,note,give_picks,get_picks,cash_seasons) values($1,$2,$3,$4,$5,$6,$7,$8,$9) returning id', [me.id, to, give, get, cash, String(req.body.note || '').slice(0, 200), gp, tp, cys]);
   await log(pool, me.id, 'trade-offer', `${me.name} sent a trade offer`, { trade: r.rows[0].id });
   res.json({ id: r.rows[0].id });
 }));
@@ -187,13 +189,18 @@ app.post('/api/trades/:id/:act', wrap(async (req, res) => {
       await c.query('update contracts set owner_id=$1,updated_at=now() where id=any($2)', [t.to_id, t.give]);
       await c.query('update contracts set owner_id=$1,updated_at=now() where id=any($2)', [t.from_id, t.get]);
       const cash = +t.cash || 0; // cap money sent by the offering team
-      if (cash) { await c.query('update owners set cap_adjust=cap_adjust+$1 where id=$2', [cash, t.from_id]); await c.query('update owners set cap_adjust=cap_adjust-$1 where id=$2', [cash, t.to_id]); }
+      const cys = cash ? ((t.cash_seasons || []).length ? t.cash_seasons : [S.season]) : []; // the seasons the cap money counts in
+      if (cys.some(y => y < S.season)) throw fail(400, 'This offer moves cap dollars in a season that has already closed. Send a new one.');
+      for (const y of cys) {
+        if (y === S.season) { await c.query('update owners set cap_adjust=cap_adjust+$1 where id=$2', [cash, t.from_id]); await c.query('update owners set cap_adjust=cap_adjust-$1 where id=$2', [cash, t.to_id]); }
+        else await c.query('insert into cap_moves(owner_id,season,amount,trade_id) values($1,$2,$3,$5),($4,$2,-$3::numeric,$5)', [t.from_id, y, cash, t.to_id, t.id]);
+      }
       const [ra, rb] = [await capRoom(c, t.from_id), await capRoom(c, t.to_id)];
       if (ra < -0.005 || rb < -0.005) throw fail(400, 'This trade would put a team over the cap');
       await c.query("update trades set status='accepted',decided_at=now() where id=$1", [t.id]);
       const names = (ids, pk2) => rows.filter(r => ids.includes(r.id)).map(r => r.player).concat(pks.filter(r => pk2.includes(r.id)).map(r => `${r.season} round ${r.round} pick`)).join(', ') || 'nothing';
       const on = (await c.query('select id,name from owners where id=any($1)', [[t.from_id, t.to_id]])).rows, nm = id => on.find(o => o.id === id).name;
-      await log(c, me.id, 'trade', `Trade: ${nm(t.to_id)} gets ${names(t.give, t.give_picks)}${cash ? ' and ' + money(cash) + ' of cap' : ''}; ${nm(t.from_id)} gets ${names(t.get, t.get_picks)}`, { trade: t.id, give: t.give, get: t.get, cash });
+      await log(c, me.id, 'trade', `Trade: ${nm(t.to_id)} gets ${names(t.give, t.give_picks)}${cash > 0 ? ' and ' + money(cash) + ' of cap in ' + cys.join(', ') : ''}; ${nm(t.from_id)} gets ${names(t.get, t.get_picks)}${cash < 0 ? ' and ' + money(-cash) + ' of cap in ' + cys.join(', ') : ''}`, { trade: t.id, give: t.give, get: t.get, cash, seasons: cys });
     } else throw fail(400, 'Unknown action');
     await c.query('commit'); res.json({ ok: true });
   } catch (e) { await c.query('rollback'); throw e; } finally { c.release(); }

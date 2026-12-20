@@ -189,7 +189,7 @@ module.exports = function (app, ctx) {
       q("select * from trades where status='pending' or decided_at>now()-interval '14 days' order by id desc limit 40"),
       q("select x.id,x.player,x.pos,x.nfl,x.sid,x.salary::float,x.status,x.prev_owner,x.kind,x.tags,x.rfa_offer from contracts x where x.status in('rfa','expired') and x.season_out is null and not exists(select 1 from contracts y where y.sid=x.sid and y.status='active') order by x.salary desc"),
       q("select owner_id,count(*)::int n from claims where season=$1 and status='won' group by owner_id", [SET.season]), getKey('room')]);
-    res.json({ season: +SET.season, week: st.week, inSeason: st.inSeason, standalone: !!SET.standalone, rooms, cap: CAP, acqMax: SET.acq_max, rosterMax: SET.roster_max, waiverMin: SET.waiver_min, acq: counts.rows, claims: claims.rows, picks: picks.rows, trades: trades.rows.map(t => ({ ...t, cash: +t.cash })), pool: poolRows.rows, room: room && room.open ? { type: room.type } : null, standings: await standings(), scale: SET.rookie_scale, ir: await irInfo(me), taxi: await taxiInfo(me) });
+    res.json({ season: +SET.season, week: st.week, inSeason: st.inSeason, standalone: !!SET.standalone, rooms, cap: CAP, acqMax: SET.acq_max, rosterMax: SET.roster_max, waiverMin: SET.waiver_min, acq: counts.rows, claims: claims.rows, picks: picks.rows, trades: trades.rows.map(t => ({ ...t, cash: +t.cash })), pool: poolRows.rows, room: room && room.open ? { type: room.type } : null, standings: await standings(), scale: SET.rookie_scale, capMoves: (await q('select owner_id,season,sum(amount)::float amount from cap_moves where season>$1 group by owner_id,season having sum(amount)<>0 order by season,owner_id', [SET.season])).rows, ir: await irInfo(me), taxi: await taxiInfo(me) });
   }));
   async function irInfo(me) { const out = { slots: (SET.ir || DEF.ir).slots, mine: [] }; if (!me) return out; const pl = await players().catch(() => ({ m: {} })), cs = (await q("select id,player,pos,sid,ir,taxi from contracts where owner_id=$1 and status='active' order by salary desc", [me.id])).rows; out.mine = cs.filter(x => !x.taxi).map(x => ({ id: x.id, player: x.player, pos: x.pos, ir: x.ir, status: (pl.m[x.sid] || {}).inj || '', ok: irOk((pl.m[x.sid] || {}).inj) })).filter(x => x.ir || x.ok); return out; }
   app.post('/api/ir/:id', wrap(async (req, res) => { // move a player onto or off injured reserve
@@ -248,8 +248,8 @@ module.exports = function (app, ctx) {
   app.get('/api/players', wrap(async (req, res) => { // free agents, or rookies for the draft
     const pl = await players(), term = nrm(String(req.query.q || '')), pos = String(req.query.pos || ''), rook = req.query.rookies === '1';
     const owned = new Set((await q("select sid from contracts where sid is not null and status in('active','rfa')")).rows.map(r => r.sid)), out = [];
-    for (const id in pl.m) { const p = pl.m[id]; if (owned.has(id) || !p.act || (pos && p.pos !== pos) || (rook ? p.exp !== 0 : !p.tm) || (term && !nrm(p.n).includes(term))) continue; out.push({ sid: id, name: p.n, pos: p.pos, nfl: p.tm, rank: p.rank }); }
-    res.json({ players: out.sort((a, b) => a.rank - b.rank).slice(0, 60) });
+    for (const id in pl.m) { const p = pl.m[id]; if (owned.has(id) || !p.act || (pos && p.pos !== pos) || (rook ? p.exp !== 0 : !p.tm) || (term && !nrm(p.n).includes(term))) continue; out.push({ sid: id, name: p.n, pos: p.pos, nfl: p.tm, rank: p.rank, inj: p.inj }); }
+    res.json({ players: out.sort((a, b) => a.rank - b.rank).slice(0, req.query.full === '1' ? 1200 : 60) });
   }));
   app.post('/api/claims', wrap(async (req, res) => {
     const me = needMe(req), sid = String(req.body.sid || ''), bid = r2(req.body.bid), drop = req.body.drop ? +req.body.drop : null, p = (await players()).m[sid];
@@ -474,7 +474,7 @@ module.exports = function (app, ctx) {
       await c.query("update contracts set years=years-1,salary=coalesce(next_salary,salary),next_salary=null,updated_at=now() where status='active'");
       out.rfa = (await c.query("update contracts set status='rfa',prev_owner=owner_id,season_out=null,taxi=false,ir=false where status='active' and years<=0 and kind='rookie' returning id")).rowCount;
       out.expired = (await c.query("update contracts set status='expired',prev_owner=owner_id,season_out=null,taxi=false,ir=false where status='active' and years<=0 returning id")).rowCount;
-      await c.query('update owners set cap_adjust=0'); await saveSet('season', next, c); await saveSet('room', null, c);
+      await c.query('update owners o set cap_adjust=coalesce((select sum(amount) from cap_moves where owner_id=o.id and season=$1),0)', [next]); await saveSet('season', next, c); await saveSet('room', null, c);
       await ensurePicks(c, next); await ensurePicks(c, next + 1);
       for (let i = 0; i < order.length; i++) await c.query('update picks set slot=$1 where season=$2 and orig=$3', [i + 1, next, order[i]]);
       await makeSchedule(c, next);
@@ -510,6 +510,8 @@ module.exports = function (app, ctx) {
     alter table contracts add column if not exists season_out int;
     alter table contracts add column if not exists rfa_offer jsonb;
     alter table trades add column if not exists give_picks int[] not null default '{}';
+    alter table trades add column if not exists cash_seasons int[] not null default '{}';
+    create table if not exists cap_moves(id serial primary key, owner_id int references owners(id), season int, amount numeric, trade_id int, at timestamptz default now());
     alter table trades add column if not exists get_picks int[] not null default '{}';
     create table if not exists games(season int, week int, a int, b int, kind text default 'reg', slot int default 0, primary key(season, week, a));
     create table if not exists lineup(season int, week int, owner_id int, slots jsonb not null, updated_at timestamptz default now(), primary key(season, week, owner_id));
