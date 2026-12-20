@@ -611,6 +611,11 @@ a.brand{color:inherit;text-decoration:none;cursor:pointer}
 @media(max-width:700px){.hmrow{grid-template-columns:22px minmax(0,1fr) 50px 64px}.hmx{display:none}.hmtiles{grid-template-columns:repeat(2,minmax(0,1fr))}.hmpl{grid-template-columns:minmax(0,1fr)}}
 html[data-theme=snow] .hmm,html[data-theme=snow] .hmtile,html[data-theme=snow] .hmdet{background:#1d478a;border:2.5px solid #0a1730}html[data-theme=snow] .hmtile,html[data-theme=snow] .hmm{box-shadow:3px 3px 0 #0a1730}
 html[data-theme=pro] .hmrow,html[data-theme=pro] .hmm,html[data-theme=pro] .hmtile,html[data-theme=pro] .hmdet{border-radius:3px}
+
+.hmact{display:grid;gap:4px;margin-top:10px;max-height:330px;overflow:auto}.hmact>div{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;padding:7px 10px;border-radius:8px;font-size:13.5px;line-height:1.45}.hmact>div:nth-child(odd){background:rgba(255,255,255,.04)}.hmact time{color:var(--mute);font:600 12px var(--mono);padding-top:1px}.hmact span{overflow-wrap:anywhere}
+.hmrow.hmpw{grid-template-columns:26px minmax(0,1fr) 40px 110px 34px}.hmbar{display:block;height:8px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden}.hmbar i{display:block;height:100%}.hmrow .num.up{color:var(--up)}
+.hmpw .hmt small{white-space:normal;line-height:1.3}
+@media(max-width:700px){.hmrow.hmpw{grid-template-columns:22px minmax(0,1fr) 34px 30px}.hmpw .hmbar{display:none}}
 .card u{cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px;color:var(--chalk)}
 
 body{overflow-x:hidden}h2{overflow-wrap:anywhere}.head>*,.dealrow>*,.rank>*,.mrow>*,.kv>*{min-width:0}.kv>span:last-child{text-align:right}
@@ -1751,6 +1756,32 @@ views.home=function(){const st=stand(),wk=LIVE.on?CURW:WK+1,opp=i=>{const m=M.fi
    ${tile('arena','Arena','Explore','Odds, replays and the fun stuff')}${tile('rules','Rulebook','Rules','The constitution, searchable')}${tile('office','Office',API.me?'Signed in':'Sign in','Lineups, claims and the commissioner desk')}</div></section>`};
 Object.assign(EX,{hometeam(el,id){HOME.open=HOME.open===id?null:id;views.home();const r=V.querySelector('.hmrow.on');if(r)r.scrollIntoView({block:'nearest',behavior:'smooth'})},homematch(el,id){selM=id;location.hash='#live'},homego(el){location.hash='#'+el.dataset.v},hometrade(el,id){tr={p:id,give:[],get:[],gp:[],tp:[]};sent='';location.hash='#trades'}});
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.hmrow[data-act],.hmm[data-act]')){e.preventDefault();e.target.click()}});
+/* league home, part two: roster moves, power rankings and the message board */
+Object.assign(HOME,{act:null,actAt:0,msgs:null,busy:false});
+async function homeLoad(force){if(HOME.busy||(!force&&Date.now()-HOME.actAt<3*6e4))return;HOME.busy=true;
+  try{if(API.on){const tx=(await api('transactions?limit=60')).transactions||[];HOME.srv=tx.filter(t=>!/offer|proposal|settings|import|schedule|links|profile|room/.test(t.kind||'')).slice(0,14).map(t=>({at:Date.parse(t.at),text:t.summary}));if(API.me)HOME.msgs=(await api('messages')).messages}
+   if(LIVE.on&&!API.sa){const nm=s=>(LIVE.pl[s]||['a player'])[0],ow=r=>{const i=RID.indexOf(r);return i>=0?a2own(i):'A team'},out=[];
+    for(const w of [CURW,CURW-1]){if(w<1)continue;const a=await jget(SAPI+'/league/'+LID+'/transactions/'+w,12000).catch(()=>[]);(a||[]).filter(t=>t.status==='complete').forEach(t=>{const ad=Object.entries(t.adds||{}),dr=Object.entries(t.drops||{});let text='';
+      if(t.type==='trade')text='Trade between '+(t.roster_ids||[]).map(ow).join(' and ')+': '+(ad.map(([s,r])=>nm(s)+' to '+ow(r)).join(', ')||'picks only');
+      else{const by={};ad.forEach(([s,r])=>(by[r]=by[r]||{a:[],d:[]}).a.push(nm(s)));dr.forEach(([s,r])=>(by[r]=by[r]||{a:[],d:[]}).d.push(nm(s)));text=Object.entries(by).map(([r,x])=>ow(+r)+(x.a.length?' added '+x.a.join(', ')+(t.settings&&t.settings.waiver_bid!=null?' for $'+t.settings.waiver_bid:''):'')+(x.d.length?(x.a.length?' and dropped ':' dropped ')+x.d.join(', '):'')).join('; ');if(t.type==='commissioner')text+=' (commissioner move)'}
+      if(text)out.push({at:t.status_updated,text})})}
+    HOME.act=out.sort((a,b)=>b.at-a.at).slice(0,14)}else HOME.act=HOME.srv||[];
+   HOME.actAt=Date.now()}catch(e){HOME.act=HOME.act||[]}
+  HOME.busy=false;if(route()==='home')views.home()}
+function powerRank(){const n=T.length,wk=Math.max(1,WK),ppg=T.map(t=>t.pf/wk),l3=T.map((t,i)=>{const a=(S[i]||[]).slice(-3);return a.length?sum(a,v=>v)/a.length:ppg[i]}),wp=T.map(t=>(t.w+(t.t||0)/2)/Math.max(1,t.w+(t.l||0)+(t.t||0))),
+  z=a=>{const m=sum(a,v=>v)/n,sd=Math.sqrt(sum(a,v=>(v-m)**2)/n)||1;return a.map(v=>(v-m)/sd)},zp=z(ppg),zl=z(l3),zw=z(wp),sc=T.map((_,i)=>.4*zp[i]+.3*zl[i]+.3*zw[i]),st=stand(),pr=x=>a=>[...a.keys()].sort((p,q)=>a[q]-a[p]).indexOf(x)+1;
+  return T.map((_,i)=>i).sort((a,b)=>sc[b]-sc[a]).map((i,k)=>({i,k,idx:Math.round(Math.max(0,Math.min(100,50+sc[i]*22))),mv:st.indexOf(i)-k,ppg:ppg[i],l3:l3[i],rp:pr(i)(ppg),rl:pr(i)(l3)}))}
+const ord=n=>n+(['th','st','nd','rd'][n%100>10&&n%100<14?0:n%10]||'th');
+{const h0=views.home;views.home=function(){h0();const secs=V.querySelectorAll(':scope>section'),stand_=secs[0],match=secs[1];if(!stand_||!match)return;V.insertBefore(match,stand_);match.querySelector('h3').textContent='Scores';
+  const pw=powerRank(),act=HOME.act,me=API.me;
+  stand_.insertAdjacentHTML('beforebegin',`<section class="glass"><div class="head"><h3>Roster moves</h3><small>${LIVE.on&&!API.sa?'From Sleeper, this week and last.':API.on?'From the league transaction log.':'Shows adds, drops and trades once the app is synced.'}</small></div><div class="hmact">${act==null?'<small>Loading…</small>':act.length?act.map(a=>`<div><time>${new Date(a.at).toLocaleDateString([], {month:'short',day:'numeric'})}</time><span>${esc(a.text)}</span></div>`).join(''):'<small>No roster moves in the last two weeks.</small>'}</div></section>`);
+  stand_.insertAdjacentHTML('afterend',`<section class="glass"><div class="head"><h3>Power rankings</h3><small>40% points per week, 30% last three weeks, 30% record. The arrow compares with the standings.</small></div>
+   ${pw.map(x=>`<div class="hmrow hmpw${x.i===ME?' me':''}" data-act="hometeam" data-id="${x.i}" tabindex="0" role="button"><span class="num">${x.k+1}</span><span class="hmt">${crest(x.i,26)}<span><b>${T[x.i].n}</b><small>${ord(x.rp)} in scoring at ${f1(x.ppg)} a week · ${f1(x.l3)} over the last three</small></span></span><span class="num ${x.mv>0?'up':x.mv<0?'down':''}">${x.mv>0?'▲'+x.mv:x.mv<0?'▼'+(-x.mv):'–'}</span><span class="hmbar"><i style="width:${x.idx}%;background:${T[x.i].c}"></i></span><span class="num">${x.idx}</span></div>`).join('')}</section>
+  <section class="glass" id="hmboard"><div class="head"><h3>Message board</h3><small>Owners only.</small></div>${!API.on?'<small style="display:block;margin-top:8px">The message board opens on the league site, where owners sign in.</small>':!me?'<small style="display:block;margin-top:8px">Sign in to read and post.</small><div class="chips" style="margin-top:8px"><button class="sm" data-act="homego" data-v="office">Sign in at the Office</button></div>':`<div class="ofchat">${(HOME.msgs||[]).length?HOME.msgs.slice(-30).map(m=>`<div><span class="dealrow">${crest(m.owner_id,18)}<b>${esc(m.name)}</b><small>${new Date(m.at).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}</small></span><p>${esc(m.body)}</p></div>`).join(''):'<small>'+(HOME.msgs?'No messages yet. Start the trash talk.':'Loading…')+'</small>'}</div><div class="pzf" style="margin-top:8px"><label style="flex:1">${ofIn('hmmsg','Say something to the league')}</label><button class="go" data-act="homesend">Post</button></div>`}</section>`);
+  const c=V.querySelector('#hmboard .ofchat');if(c)c.scrollTop=c.scrollHeight;if(!HOME.act||Date.now()-HOME.actAt>3*6e4)homeLoad()}}
+Object.assign(EX,{hometeam(el,id){HOME.open=HOME.open===id?null:id;views.home();const r=V.querySelector('.hmrow.on');if(r)r.scrollIntoView({block:'center',behavior:'smooth'})},
+  async homesend(){const v=ofV('hmmsg').trim();if(!v)return;if(await ofDo(()=>api('messages','POST',{body:v}))){HOME.msgs=(await api('messages')).messages;views.home();const b=fxEl('hmboard');if(b)b.scrollIntoView({block:'nearest'})}}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='hmmsg'){e.preventDefault();EX.homesend()}});
 {const sv=pzSave;pzSave=function(){sv();if(API.on&&API.me)api('me/profile','PUT',{crest:PREF.crest[ME]||{},motto:PREF.motto[ME]||''}).catch(()=>{})}}
 
 /* ---------- look: Stadium night or Clubhouse ---------- */
