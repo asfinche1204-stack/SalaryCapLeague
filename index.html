@@ -8,7 +8,7 @@
 <meta name="darkreader-lock">
 <meta name="theme-color" content="#140a2a">
 <title>Cap Room</title>
-<script>try{var lk=JSON.parse(localStorage.getItem("pgm-prefs")||"{}").look;document.documentElement.dataset.theme=lk==="pro"||lk==="night"||lk==="gn"?lk:"snow"}catch(e){document.documentElement.dataset.theme="snow"}</script>
+<script>try{var lk=JSON.parse(localStorage.getItem("pgm-prefs")||"{}").look;document.documentElement.dataset.theme=lk==="pro"||lk==="night"||lk==="gn"||lk==="au"?lk:"snow"}catch(e){document.documentElement.dataset.theme="snow"}</script>
 <link rel="stylesheet" href="snow-fonts.css" id="snowfonts">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Cap Room"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="artifact-thumbnail" href="og.jpg">
@@ -174,6 +174,59 @@ html[data-theme=gn] h3{font:800 24px/1 var(--disp);letter-spacing:.08em;text-tra
 html[data-theme=gn] button,html[data-theme=gn] a.btn,html[data-theme=gn] .btn{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:700;letter-spacing:.12em;text-transform:uppercase;border-radius:4px}
 html[data-theme=gn] #snowband{display:none!important}
 html[data-theme=gn] .brand{font:800 32px/.9 "Sofia Sans Extra Condensed","Arial Narrow",Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em}html[data-theme=gn] .neon{text-transform:uppercase;font-weight:800}html[data-theme=gn] .stats b{font:800 clamp(30px,3.4vw,44px)/.9 "Sofia Sans Extra Condensed","Arial Narrow",Impact,sans-serif}
+html[data-theme=au]{--night:#05070d;--chalk:#eef2f8;--mute:#8e97ab;--flare:#7cf5d0;--sun:#a78bfa;--ice:#6ee7f9;--gold:#7cf5d0;--edge:rgba(255,255,255,.14);--disp:"Archivo","Helvetica Neue",Arial,sans-serif;--body:"Archivo","Helvetica Neue",Arial,sans-serif;--script:"Bricolage Grotesque","Avenir Next","Segoe UI",sans-serif;background:#05070d}
+html[data-theme=au] #scene,html[data-theme=au] .veil,html[data-theme=au] .yard,html[data-theme=au] h2::before{display:none!important}
+html[data-theme=au] *{text-shadow:none!important;font-stretch:100%!important}
+html[data-theme=au] body{background:#05070d}
+html[data-theme=au] h1,html[data-theme=au] h2{font-family:"Bricolage Grotesque","Avenir Next","Segoe UI",sans-serif;font-weight:500;text-transform:none;letter-spacing:-.01em;line-height:1.05;filter:none}
+html[data-theme=au] h3{font:700 13px/1.2 var(--body);letter-spacing:.16em;color:var(--flare)}
+html[data-theme=au] .neon{font-family:"Bricolage Grotesque","Avenir Next","Segoe UI",sans-serif;font-style:normal;transform:none;color:var(--flare);animation:none;font-size:1em!important;margin:0!important;top:0;display:inline}
+html[data-theme=au] .hero h1 .neon{display:block}
+html[data-theme=au] .brand{font:600 22px/1 "Bricolage Grotesque","Avenir Next","Segoe UI",sans-serif}
+html[data-theme=au] .brand .neon{margin-left:.2em!important}
+html[data-theme=au] .top{background:#05070d;-webkit-backdrop-filter:none;backdrop-filter:none}
+html[data-theme=au] .top nav a{font:600 12px var(--body);letter-spacing:.08em;border-radius:0;color:var(--mute)}
+html[data-theme=au] .top nav a:hover{background:none;color:var(--chalk)}
+html[data-theme=au] .btn{font:600 13px var(--body);letter-spacing:.04em;text-transform:none;border-radius:4px;background:none;border-color:var(--edge);transform:none!important}
+html[data-theme=au] .btn.go{background:var(--flare);color:#05070d;box-shadow:none;border-color:var(--flare)}
+html[data-theme=au] .eyebrow{font-family:var(--body);color:var(--mute);letter-spacing:.18em}
+html[data-theme=au] .head p,html[data-theme=au] .feat p,html[data-theme=au] .cap p,html[data-theme=au] .real ul{color:#cfcabb}
+html[data-theme=au] .glass{background:none;border:0;border-top:1px solid var(--edge);border-radius:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+html[data-theme=au] .stage{border:1px solid var(--edge)}
+html[data-theme=au] .feat,html[data-theme=au] .real .glass{padding:22px 0}
+html[data-theme=au] .feat:hover{transform:none}
+html[data-theme=au] .feat svg{color:var(--flare)}
+html[data-theme=au] .stats{border-radius:0;background:var(--edge)}
+html[data-theme=au] .stats div{background:#05070d;-webkit-backdrop-filter:none;backdrop-filter:none}
+html[data-theme=au] .stats b{font:600 clamp(18px,2vw,26px)/1.1 "Bricolage Grotesque","Avenir Next","Segoe UI",sans-serif;font-style:normal}
+html[data-theme=au] .stats span{font-family:var(--body)}
+html[data-theme=au] .steps button{border-radius:3px;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;transform:none!important}
+html[data-theme=au] .steps button.on{background:rgba(212,178,106,.08);border-color:var(--flare)}
+html[data-theme=au] .steps button i{font:600 20px "Bricolage Grotesque","Avenir Next","Segoe UI",sans-serif;transform:none}
+html[data-theme=au] .steps button u{background:var(--flare)}
+html[data-theme=au] .bar .rec::before{box-shadow:none}
+html[data-theme=au] iframe{background:#05070d}
+html[data-theme=au] .ctl button{border-radius:4px}
+html[data-theme=au] .cap li::before{background:var(--flare);width:8px;height:8px;top:7px;left:8px;transform:none;border-radius:1px}
+html[data-theme=au] .real li::before{transform:none;background:var(--flare)}
+html[data-theme=au] .play{filter:none;opacity:.85}
+html[data-theme=au] footer{font-family:var(--body)}
+html[data-theme=au]{--night:#05070d;--chalk:#eef2f8;--mute:#8e97ab;--flare:#7cf5d0;--sun:#a78bfa;--gold:#f5d67c;--ice:#6ee7f9;--up:#5ee6a8;--down:#ff7a90;--edge:rgba(255,255,255,.08);--disp:"Bricolage Grotesque","Avenir Next","Segoe UI",sans-serif;--serif:"Bricolage Grotesque","Avenir Next","Segoe UI",sans-serif;--lab:"Onest","Segoe UI",system-ui,sans-serif;--body:"Onest","Segoe UI",system-ui,sans-serif;--mono:"Onest","Segoe UI",system-ui,sans-serif;background:#05070d}
+html[data-theme=au] body{background:transparent;font-variant-numeric:tabular-nums}
+html[data-theme=au] body::before{content:"";position:fixed;inset:-30vmax;z-index:-1;pointer-events:none;background:radial-gradient(34vmax 30vmax at 28% 30%,rgba(124,245,208,.5),transparent 70%),radial-gradient(38vmax 34vmax at 72% 26%,rgba(167,139,250,.55),transparent 70%),radial-gradient(40vmax 30vmax at 55% 74%,rgba(110,231,249,.22),transparent 70%),radial-gradient(30vmax 26vmax at 20% 78%,rgba(255,122,144,.14),transparent 70%);filter:blur(30px);animation:auDrift 38s ease-in-out infinite alternate;will-change:transform}
+html[data-theme=au] body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(5,7,13,.1),rgba(5,7,13,.62) 70%,rgba(5,7,13,.9))}
+@keyframes auDrift{0%{transform:translate3d(-6%,-3%,0) rotate(0deg) scale(1)}50%{transform:translate3d(5%,4%,0) rotate(14deg) scale(1.12)}100%{transform:translate3d(-3%,6%,0) rotate(-10deg) scale(1.04)}}
+@media(prefers-reduced-motion:reduce){html[data-theme=au] body::before{animation:none}}
+
+html[data-theme=au] h1,html[data-theme=au] h2{font-family:"Bricolage Grotesque","Avenir Next","Segoe UI",sans-serif;font-weight:700;letter-spacing:-.035em;line-height:.98;font-style:normal;text-transform:none}
+html[data-theme=au] h1{font-size:clamp(50px,8.4vw,112px)}
+html[data-theme=au] .brand{font:700 24px/1 "Bricolage Grotesque","Avenir Next","Segoe UI",sans-serif;letter-spacing:-.02em}
+html[data-theme=au] .neon{font-family:"Bricolage Grotesque","Avenir Next","Segoe UI",sans-serif!important;font-style:normal!important;font-weight:700;background:linear-gradient(100deg,#7cf5d0,#6ee7f9 45%,#a78bfa);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+html[data-theme=au] h3{font:650 20px/1.15 "Bricolage Grotesque","Avenir Next","Segoe UI",sans-serif;letter-spacing:-.01em;text-transform:none}
+html[data-theme=au] button,html[data-theme=au] a.btn,html[data-theme=au] .btn{font-family:"Onest","Segoe UI",system-ui,sans-serif;font-weight:600;letter-spacing:.01em;text-transform:none;border-radius:999px}
+html[data-theme=au] .btn.go{background:linear-gradient(100deg,#7cf5d0,#6ee7f9 45%,#a78bfa);color:#05070d;border-color:transparent}
+html[data-theme=au] .stats{border-radius:22px;overflow:hidden}html[data-theme=au] .stats b{font:700 clamp(26px,3vw,38px)/1 "Bricolage Grotesque","Avenir Next","Segoe UI",sans-serif;letter-spacing:-.03em;font-style:normal}
+html[data-theme=au] #snowband{display:none!important}
 </style>
 <canvas id="scene" aria-hidden="true"></canvas><div class="veil"></div>
 <header class="top">
@@ -333,8 +386,8 @@ show(0);
 
 
 /* look: the landing page and the walkthrough follow the look chosen in the app */
-const LOOKS=[['night','Stadium night'],['pro','Clubhouse'],['snow','Snow Day'],['gn','Game night']],nextLook=v=>LOOKS[(LOOKS.findIndex(l=>l[0]===v)+1)%LOOKS.length];
-function lookApply(v){if(!LOOKS.some(l=>l[0]===v))v='snow';document.documentElement.dataset.theme=v;if(v!=='night'&&!document.getElementById(v+'fonts')){const l=document.createElement('link');l.id=v+'fonts';l.rel='stylesheet';l.href=v+'-fonts.css';document.head.appendChild(l)}const b=document.getElementById('lookb');if(b)b.textContent=nextLook(v)[1]+' look';const m=document.querySelector('meta[name="theme-color"]');if(m)m.content={night:'#140a2a',pro:'#0a0f1a',snow:'#184fa0',gn:'#0a0b0d'}[v]}
+const LOOKS=[['night','Stadium night'],['pro','Clubhouse'],['snow','Snow Day'],['gn','Game night'],['au','Aurora']],nextLook=v=>LOOKS[(LOOKS.findIndex(l=>l[0]===v)+1)%LOOKS.length];
+function lookApply(v){if(!LOOKS.some(l=>l[0]===v))v='snow';document.documentElement.dataset.theme=v;if(v!=='night'&&!document.getElementById(v+'fonts')){const l=document.createElement('link');l.id=v+'fonts';l.rel='stylesheet';l.href=v+'-fonts.css';document.head.appendChild(l)}const b=document.getElementById('lookb');if(b)b.textContent=nextLook(v)[1]+' look';const m=document.querySelector('meta[name="theme-color"]');if(m)m.content={night:'#140a2a',pro:'#0a0f1a',snow:'#184fa0',gn:'#0a0b0d',au:'#05070d'}[v]}
 function lookGet(){try{const v=JSON.parse(localStorage.getItem('pgm-prefs')||'{}').look;return LOOKS.some(l=>l[0]===v)?v:'snow'}catch(e){return'snow'}}
 function syncLook(v){lookApply(v)}
 lookApply(lookGet());
