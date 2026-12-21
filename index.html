@@ -8,7 +8,7 @@
 <meta name="darkreader-lock">
 <meta name="theme-color" content="#140a2a">
 <title>Cap Room</title>
-<script>try{var lk=JSON.parse(localStorage.getItem("pgm-prefs")||"{}").look;document.documentElement.dataset.theme=lk==="pro"||lk==="night"?lk:"snow"}catch(e){document.documentElement.dataset.theme="snow"}</script>
+<script>try{var lk=JSON.parse(localStorage.getItem("pgm-prefs")||"{}").look;document.documentElement.dataset.theme=lk==="pro"||lk==="night"||lk==="gn"?lk:"snow"}catch(e){document.documentElement.dataset.theme="snow"}</script>
 <link rel="stylesheet" href="snow-fonts.css" id="snowfonts">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Cap Room"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="artifact-thumbnail" href="og.jpg">
@@ -128,6 +128,52 @@ html[data-theme=snow] .stats{border:3px solid #0a1730;border-radius:14px;backgro
 html[data-theme=snow] .steps button{background:#14305c;border-radius:12px;-webkit-backdrop-filter:none;backdrop-filter:none;font-family:var(--disp)}html[data-theme=snow] .steps button.on{background:var(--flare);color:#0a1730}html[data-theme=snow] .steps button.on i,html[data-theme=snow] .steps button.on small{color:#0a1730}html[data-theme=snow] .steps button i{font:700 20px var(--disp);transform:none}html[data-theme=snow] .steps button u{background:#0a1730}
 html[data-theme=snow] .bar .rec::before{box-shadow:none}html[data-theme=snow] iframe{background:#1a5db5}html[data-theme=snow] .ctl button{border-radius:10px}html[data-theme=snow] .real li::before{transform:none;border-radius:50%}html[data-theme=snow] .play{filter:none}html[data-theme=snow] footer{color:#0a1730;font-family:var(--disp)}
 #snowband{display:none}html[data-theme=snow] #snowband{display:block;height:clamp(118px,15vw,176px);overflow:hidden;border-bottom:3px solid #0a1730;background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.12))}html[data-theme=snow] #snowband{position:relative}#snowband svg{display:block;position:absolute;left:50%;top:0;height:100%;width:auto;aspect-ratio:1200/190;transform:translateX(-50%);overflow:visible}
+html[data-theme=gn]{--night:#0a0b0d;--chalk:#f3f5f7;--mute:#8b939c;--flare:#e11d2e;--sun:#ff5a68;--ice:#c9ced3;--gold:#e11d2e;--edge:rgba(255,255,255,.14);--disp:"Archivo","Helvetica Neue",Arial,sans-serif;--body:"Archivo","Helvetica Neue",Arial,sans-serif;--script:"Sofia Sans Extra Condensed","Arial Narrow",Impact,sans-serif;background:#0a0b0d}
+html[data-theme=gn] #scene,html[data-theme=gn] .veil,html[data-theme=gn] .yard,html[data-theme=gn] h2::before{display:none!important}
+html[data-theme=gn] *{text-shadow:none!important;font-stretch:100%!important}
+html[data-theme=gn] body{background:#0a0b0d}
+html[data-theme=gn] h1,html[data-theme=gn] h2{font-family:"Sofia Sans Extra Condensed","Arial Narrow",Impact,sans-serif;font-weight:500;text-transform:none;letter-spacing:-.01em;line-height:1.05;filter:none}
+html[data-theme=gn] h3{font:700 13px/1.2 var(--body);letter-spacing:.16em;color:var(--flare)}
+html[data-theme=gn] .neon{font-family:"Sofia Sans Extra Condensed","Arial Narrow",Impact,sans-serif;font-style:normal;transform:none;color:var(--flare);animation:none;font-size:1em!important;margin:0!important;top:0;display:inline}
+html[data-theme=gn] .hero h1 .neon{display:block}
+html[data-theme=gn] .brand{font:600 22px/1 "Sofia Sans Extra Condensed","Arial Narrow",Impact,sans-serif}
+html[data-theme=gn] .brand .neon{margin-left:.2em!important}
+html[data-theme=gn] .top{background:#0a0b0d;-webkit-backdrop-filter:none;backdrop-filter:none}
+html[data-theme=gn] .top nav a{font:600 12px var(--body);letter-spacing:.08em;border-radius:0;color:var(--mute)}
+html[data-theme=gn] .top nav a:hover{background:none;color:var(--chalk)}
+html[data-theme=gn] .btn{font:600 13px var(--body);letter-spacing:.04em;text-transform:none;border-radius:4px;background:none;border-color:var(--edge);transform:none!important}
+html[data-theme=gn] .btn.go{background:var(--flare);color:#0a0b0d;box-shadow:none;border-color:var(--flare)}
+html[data-theme=gn] .eyebrow{font-family:var(--body);color:var(--mute);letter-spacing:.18em}
+html[data-theme=gn] .head p,html[data-theme=gn] .feat p,html[data-theme=gn] .cap p,html[data-theme=gn] .real ul{color:#cfcabb}
+html[data-theme=gn] .glass{background:none;border:0;border-top:1px solid var(--edge);border-radius:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+html[data-theme=gn] .stage{border:1px solid var(--edge)}
+html[data-theme=gn] .feat,html[data-theme=gn] .real .glass{padding:22px 0}
+html[data-theme=gn] .feat:hover{transform:none}
+html[data-theme=gn] .feat svg{color:var(--flare)}
+html[data-theme=gn] .stats{border-radius:0;background:var(--edge)}
+html[data-theme=gn] .stats div{background:#0a0b0d;-webkit-backdrop-filter:none;backdrop-filter:none}
+html[data-theme=gn] .stats b{font:600 clamp(18px,2vw,26px)/1.1 "Sofia Sans Extra Condensed","Arial Narrow",Impact,sans-serif;font-style:normal}
+html[data-theme=gn] .stats span{font-family:var(--body)}
+html[data-theme=gn] .steps button{border-radius:3px;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;transform:none!important}
+html[data-theme=gn] .steps button.on{background:rgba(212,178,106,.08);border-color:var(--flare)}
+html[data-theme=gn] .steps button i{font:600 20px "Sofia Sans Extra Condensed","Arial Narrow",Impact,sans-serif;transform:none}
+html[data-theme=gn] .steps button u{background:var(--flare)}
+html[data-theme=gn] .bar .rec::before{box-shadow:none}
+html[data-theme=gn] iframe{background:#0a0b0d}
+html[data-theme=gn] .ctl button{border-radius:4px}
+html[data-theme=gn] .cap li::before{background:var(--flare);width:8px;height:8px;top:7px;left:8px;transform:none;border-radius:1px}
+html[data-theme=gn] .real li::before{transform:none;background:var(--flare)}
+html[data-theme=gn] .play{filter:none;opacity:.85}
+html[data-theme=gn] footer{font-family:var(--body)}
+html[data-theme=gn]{--night:#0a0b0d;--chalk:#f3f5f7;--mute:#8b939c;--flare:#e11d2e;--sun:#ff5a68;--gold:#e11d2e;--ice:#c9ced3;--edge:rgba(255,255,255,.1);--disp:"Sofia Sans Extra Condensed","Arial Narrow",Impact,sans-serif;--serif:"Sofia Sans Extra Condensed","Arial Narrow",Impact,sans-serif;--body:"Sofia Sans","Segoe UI",system-ui,sans-serif;--mono:"Sofia Sans Condensed","Arial Narrow",sans-serif}
+html[data-theme=gn] body{background:#0a0b0d radial-gradient(95% 60vh at 50% -12vh,rgba(225,29,46,.42),rgba(225,29,46,.08) 55%,transparent 75%) fixed no-repeat}
+html[data-theme=gn] body::before{content:"";position:fixed;left:0;top:0;bottom:0;width:6px;background:#e11d2e;z-index:60;pointer-events:none}
+html[data-theme=gn] h1,html[data-theme=gn] h2{font-family:var(--disp);font-weight:800;text-transform:uppercase;letter-spacing:.005em;line-height:.9;font-style:normal}
+html[data-theme=gn] h1{font-size:clamp(56px,10vw,128px)}html[data-theme=gn] h1 i,html[data-theme=gn] h1 em,html[data-theme=gn] h2 i,html[data-theme=gn] h2 em{font-style:normal;color:#e11d2e}
+html[data-theme=gn] h3{font:800 24px/1 var(--disp);letter-spacing:.08em;text-transform:uppercase}
+html[data-theme=gn] button,html[data-theme=gn] a.btn,html[data-theme=gn] .btn{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:700;letter-spacing:.12em;text-transform:uppercase;border-radius:4px}
+html[data-theme=gn] #snowband{display:none!important}
+html[data-theme=gn] .brand{font:800 32px/.9 "Sofia Sans Extra Condensed","Arial Narrow",Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em}html[data-theme=gn] .neon{text-transform:uppercase;font-weight:800}html[data-theme=gn] .stats b{font:800 clamp(30px,3.4vw,44px)/.9 "Sofia Sans Extra Condensed","Arial Narrow",Impact,sans-serif}
 </style>
 <canvas id="scene" aria-hidden="true"></canvas><div class="veil"></div>
 <header class="top">
@@ -287,8 +333,8 @@ show(0);
 
 
 /* look: the landing page and the walkthrough follow the look chosen in the app */
-const LOOKS=[['night','Stadium night'],['pro','Clubhouse'],['snow','Snow Day']],nextLook=v=>LOOKS[(LOOKS.findIndex(l=>l[0]===v)+1)%LOOKS.length];
-function lookApply(v){if(!LOOKS.some(l=>l[0]===v))v='snow';document.documentElement.dataset.theme=v;if(v!=='night'&&!document.getElementById(v+'fonts')){const l=document.createElement('link');l.id=v+'fonts';l.rel='stylesheet';l.href=v+'-fonts.css';document.head.appendChild(l)}const b=document.getElementById('lookb');if(b)b.textContent=nextLook(v)[1]+' look';const m=document.querySelector('meta[name="theme-color"]');if(m)m.content={night:'#140a2a',pro:'#0a0f1a',snow:'#184fa0'}[v]}
+const LOOKS=[['night','Stadium night'],['pro','Clubhouse'],['snow','Snow Day'],['gn','Game night']],nextLook=v=>LOOKS[(LOOKS.findIndex(l=>l[0]===v)+1)%LOOKS.length];
+function lookApply(v){if(!LOOKS.some(l=>l[0]===v))v='snow';document.documentElement.dataset.theme=v;if(v!=='night'&&!document.getElementById(v+'fonts')){const l=document.createElement('link');l.id=v+'fonts';l.rel='stylesheet';l.href=v+'-fonts.css';document.head.appendChild(l)}const b=document.getElementById('lookb');if(b)b.textContent=nextLook(v)[1]+' look';const m=document.querySelector('meta[name="theme-color"]');if(m)m.content={night:'#140a2a',pro:'#0a0f1a',snow:'#184fa0',gn:'#0a0b0d'}[v]}
 function lookGet(){try{const v=JSON.parse(localStorage.getItem('pgm-prefs')||'{}').look;return LOOKS.some(l=>l[0]===v)?v:'snow'}catch(e){return'snow'}}
 function syncLook(v){lookApply(v)}
 lookApply(lookGet());
